@@ -130,8 +130,8 @@ namespace Fodinha.EditorTools
                     var menu = UiKit.Rect("Menu", root).Fill().gameObject.AddComponent<Fodinha.Game.Menu.MenuScreen>();
                     menu.ShowPage(page);
                     if (page == Fodinha.Game.Menu.MenuScreen.Page.JoinRoom) menu.CodeField.text = "k7m2q";
-                    if (page == Fodinha.Game.Menu.MenuScreen.Page.CreateRoom) // partida alta: mostra o aviso
-                        menu.RoomRules.Load(Fodinha.Core.RuleSet.CreateDefault(), 8, true, 1000);
+                    if (page == Fodinha.Game.Menu.MenuScreen.Page.CreateRoom) // pública valendo: mostra o valor e o aviso
+                        menu.RoomRules.Load(Fodinha.Core.RuleSet.CreateDefault(), 8, true, 200);
                     if (page == Fodinha.Game.Menu.MenuScreen.Page.Home) menu.SetCoins(350, true);
                     if (page == Fodinha.Game.Menu.MenuScreen.Page.Shop) menu.SetCoins(1250, false);
                     if (page == Fodinha.Game.Menu.MenuScreen.Page.Ranking)
@@ -151,6 +151,14 @@ namespace Fodinha.EditorTools
                         });
                 });
             }
+
+            // Sala privada: sempre grátis, sem a opção de valor.
+            RenderToPng(Path.Combine(folder, "menu_2b_CreateRoom_privada.png"), width, height, root =>
+            {
+                var menu = UiKit.Rect("Menu", root).Fill().gameObject.AddComponent<Fodinha.Game.Menu.MenuScreen>();
+                menu.ShowPage(Fodinha.Game.Menu.MenuScreen.Page.CreateRoom);
+                menu.RoomRules.Load(Fodinha.Core.RuleSet.CreateDefault(), 8, false, 0);
+            });
         }
 
         /// <summary>Monta um Canvas que desenha numa textura, deixa <paramref name="build"/> preencher e salva o PNG.</summary>

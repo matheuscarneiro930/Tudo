@@ -591,15 +591,9 @@ namespace Fodinha.Server
                 return;
             }
 
-            // Partida alta (acima de 500): só em sala pública e com mais um jogador de verdade (bots não contam).
-            int stake = room.Options.Stake;
+            // O valor só vale em sala pública e com mais um jogador de verdade (bots não contam): só com bots é grátis.
             int humans = room.Members.Count(m => !m.IsBot);
-            if (!room.Options.CanStartWith(humans))
-            {
-                player.SendError(ErrorCodes.NeedPlayers,
-                    room.Options.IsPublic ? RoomOptions.HighStakeNeedsRival(stake) : RoomOptions.HighStakeNeedsPublic);
-                return;
-            }
+            int stake = room.Options.EffectiveStakeWith(humans);
 
             // Sala valendo moedas: todo humano precisa ter o valor; ele sai do saldo agora e vai para o pote.
             if (stake > 0)
@@ -1080,9 +1074,9 @@ namespace Fodinha.Server
 
         private string NewId(string prefix) => prefix + (++idCounter).ToString("x") + rng.Next(1 << 20).ToString("x");
 
-        /// <summary>Explica o motivo quando é a regra da partida alta; senão, a mensagem genérica.</summary>
+        /// <summary>Explica o motivo quando é sala privada com valor; senão, a mensagem genérica.</summary>
         private static string InvalidOptionsMessage(RoomOptions opts, string fallback) =>
-            opts != null && RoomOptions.IsHighStake(opts.Stake) && !opts.IsPublic ? RoomOptions.HighStakeNeedsPublic : fallback;
+            opts != null && opts.Stake > 0 && !opts.IsPublic ? RoomOptions.StakeNeedsPublic : fallback;
 
         /// <summary>Opções da sala com as regras oficiais forçadas (o app não consegue criar sala com outras regras).</summary>
         private static RoomOptions OfficialOptions(RoomOptions options)

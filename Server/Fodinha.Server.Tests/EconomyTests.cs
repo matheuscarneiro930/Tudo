@@ -80,11 +80,28 @@ namespace Fodinha.Server.Tests
             var ana = Client("Ana");
             ana.Create(new RoomOptions { MaxPlayers = 3, Stake = 200 });
             ana.Do(Protocol.ToServer.AddBot);
+            var bia = Client("Bia");
+            bia.Join(ana.Room.code);
+            ana.Do(Protocol.ToServer.StartMatch);
+            Assert.That(ana.Room.pot, Is.EqualTo(400), "Só as entradas da Ana e da Bia.");
+            PlayUntilOver(new[] { ana, bia });
+            Assert.That(Coins(ana) + Coins(bia), Is.EqualTo(1000).Or.EqualTo(600), "Um humano leva o pote, ou o bot vence e ele some.");
+        }
+
+        [Test]
+        public void SoComBots_PartidaGratis_NinguemPagaNemGanha()
+        {
+            var ana = Client("Ana");
+            ana.Create(new RoomOptions { MaxPlayers = 3, Stake = 500 });
+            ana.Do(Protocol.ToServer.AddBot);
             ana.Do(Protocol.ToServer.AddBot);
             ana.Do(Protocol.ToServer.StartMatch);
-            Assert.That(ana.Room.pot, Is.EqualTo(200), "Só a entrada da Ana.");
+            Assert.That(ana.Room.inMatch, Is.True, "A partida começa normalmente...");
+            Assert.That(ana.Room.pot, Is.EqualTo(0), "...mas grátis: o valor só vale com outro jogador de verdade.");
+            Assert.That(Coins(ana), Is.EqualTo(500));
             PlayUntilOver(new[] { ana });
-            Assert.That(Coins(ana), Is.EqualTo(300).Or.EqualTo(500), "Perde a entrada ou recebe só o que pôs.");
+            Assert.That(Coins(ana), Is.EqualTo(500));
+            Assert.That(ana.Profile.games, Is.EqualTo(1), "A partida conta no histórico.");
         }
 
         [Test]
@@ -118,53 +135,36 @@ namespace Fodinha.Server.Tests
         }
 
         [Test]
-        public void PartidaAlta_SalaPrivada_EhRecusada()
+        public void SalaPrivada_NaoTemValor()
         {
             var ana = Client("Ana");
-            SetCoins(ana, 3000);
-            ana.Create(new RoomOptions { IsPublic = false, Stake = 1000 });
+            ana.Create(new RoomOptions { IsPublic = false, Stake = 50 });
             Assert.That(ana.Room, Is.Null);
             Assert.That(ana.LastError.code, Is.EqualTo(ErrorCodes.InvalidOptions));
-            Assert.That(ana.LastError.message, Is.EqualTo(RoomOptions.HighStakeNeedsPublic));
+            Assert.That(ana.LastError.message, Is.EqualTo(RoomOptions.StakeNeedsPublic));
 
-            ana.Create(new RoomOptions { IsPublic = false, Stake = 500 });
-            Assert.That(ana.Room, Is.Not.Null, "Privada valendo 500 pode.");
+            ana.Create(new RoomOptions { IsPublic = false });
+            Assert.That(ana.Room, Is.Not.Null, "Privada grátis pode.");
         }
 
         [Test]
-        public void PartidaAlta_NaoViraPrivada()
+        public void SalaValendo_NaoViraPrivada()
         {
             var ana = Client("Ana");
-            SetCoins(ana, 3000);
-            ana.Create(new RoomOptions { IsPublic = true, Stake = 1000 });
-            Assert.That(ana.Room.stake, Is.EqualTo(1000));
+            ana.Create(new RoomOptions { IsPublic = true, Stake = 200 });
+            Assert.That(ana.Room.stake, Is.EqualTo(200));
 
-            ana.Do(Protocol.ToServer.UpdateOptions, new UpdateOptionsMsg { options = new RoomOptions { IsPublic = false, Stake = 1000 } });
-            Assert.That(ana.LastError.message, Is.EqualTo(RoomOptions.HighStakeNeedsPublic));
+            ana.Do(Protocol.ToServer.UpdateOptions, new UpdateOptionsMsg { options = new RoomOptions { IsPublic = false, Stake = 200 } });
+            Assert.That(ana.LastError.message, Is.EqualTo(RoomOptions.StakeNeedsPublic));
             Assert.That(ana.Room.isPublic, Is.True);
 
-            ana.Do(Protocol.ToServer.UpdateOptions, new UpdateOptionsMsg { options = new RoomOptions { IsPublic = false, Stake = 500 } });
-            Assert.That(ana.Room.isPublic, Is.False, "Baixando para 500, pode ser privada.");
-            Assert.That(ana.Room.stake, Is.EqualTo(500));
+            ana.Do(Protocol.ToServer.UpdateOptions, new UpdateOptionsMsg { options = new RoomOptions { IsPublic = false, Stake = 0 } });
+            Assert.That(ana.Room.isPublic, Is.False, "Grátis, pode ser privada.");
+            Assert.That(ana.Room.stake, Is.EqualTo(0));
         }
 
         [Test]
-        public void PartidaAlta_SoComBots_NaoComeca_NinguemPaga()
-        {
-            var ana = Client("Ana");
-            SetCoins(ana, 3000);
-            ana.Create(new RoomOptions { MaxPlayers = 4, Stake = 1000 });
-            ana.Do(Protocol.ToServer.AddBot);
-            ana.Do(Protocol.ToServer.AddBot);
-            ana.Do(Protocol.ToServer.StartMatch);
-            Assert.That(ana.Room.inMatch, Is.False);
-            Assert.That(ana.LastError.code, Is.EqualTo(ErrorCodes.NeedPlayers));
-            Assert.That(ana.LastError.message, Is.EqualTo(RoomOptions.HighStakeNeedsRival(1000)));
-            Assert.That(Coins(ana), Is.EqualTo(3000));
-        }
-
-        [Test]
-        public void PartidaAlta_ComOutroHumano_Comeca()
+        public void Valendo1000_ComOutroHumano_Cobra()
         {
             var ana = Client("Ana");
             SetCoins(ana, 3000);
@@ -181,14 +181,18 @@ namespace Fodinha.Server.Tests
         }
 
         [Test]
-        public void Valendo500_ContraBots_ContinuaPodendo()
+        public void OutroHumanoSaiu_PartidaSaiGratis()
         {
             var ana = Client("Ana");
-            ana.Create(new RoomOptions { IsPublic = false, MaxPlayers = 3, Stake = 500 });
+            ana.Create(new RoomOptions { MaxPlayers = 3, Stake = 100 });
             ana.Do(Protocol.ToServer.AddBot);
+            var bia = Client("Bia");
+            bia.Join(ana.Room.code);
+            bia.Do(Protocol.ToServer.LeaveRoom); // a Bia desiste antes de começar
             ana.Do(Protocol.ToServer.StartMatch);
             Assert.That(ana.Room.inMatch, Is.True);
-            Assert.That(ana.Room.pot, Is.EqualTo(500));
+            Assert.That(ana.Room.pot, Is.EqualTo(0));
+            Assert.That(Coins(ana), Is.EqualTo(500), "Sobrou só a Ana com bot: ninguém paga.");
         }
 
         [Test]
@@ -282,14 +286,18 @@ namespace Fodinha.Server.Tests
             core = new ServerCore(new ServerOptions { AbandonedMatchSeconds = 30f, MatchReconnectSeconds = 300f }, new SystemRandomSource(6));
             var ana = Client("Ana");
             ana.Create(new RoomOptions { Stake = 100 });
-            ana.Do(Protocol.ToServer.AddBot);
+            var bia = Client("Bia");
+            bia.Join(ana.Room.code);
             ana.Do(Protocol.ToServer.StartMatch);
             Assert.That(Coins(ana), Is.EqualTo(400));
+            Assert.That(Coins(bia), Is.EqualTo(400));
 
             core.OnDisconnected(ana);
+            core.OnDisconnected(bia);
             for (int i = 0; i < 40; i++) core.Tick(1f);
             Assert.That(core.RoomCount, Is.EqualTo(0));
             Assert.That(Coins(ana), Is.EqualTo(500), "Partida encerrada sem terminar: entrada devolvida.");
+            Assert.That(Coins(bia), Is.EqualTo(500));
         }
 
         [Test]

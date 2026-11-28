@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Fodinha.Core;
 using Fodinha.Game.UI;
 using Fodinha.Hosting;
@@ -266,26 +267,22 @@ namespace Fodinha.Online.Tests
         }
 
         [Test]
-        public void PartidaAlta_SoComeca_ComOutroJogadorDeVerdade()
+        public void Valendo_SoComBots_AvisaQueSaiGratis()
         {
             var state = Room("dono");
-            state.stake = 1000;
+            state.stake = 200;
             state.members.RemoveAt(2); // sai a Bia: só o dono e um bot
             lobby.Render(state);
-            Assert.That(lobby.StartButton.interactable, Is.False);
-            Assert.That(UiKit.ButtonLabel(lobby.StartButton).text, Does.Contain("falta mais um jogador de verdade"));
+            Assert.That(lobby.StartButton.interactable, Is.True, "Pode jogar contra bots...");
+            Assert.That(UiKit.ButtonLabel(lobby.StartButton).text, Is.EqualTo("Iniciar grátis (só com bots)"), "...de graça.");
+            var info = lobby.transform.GetComponentsInChildren<UnityEngine.UI.Text>(true).First(t => t.name == "Visibilidade");
+            Assert.That(info.text, Does.Contain("só vale com outro jogador de verdade"));
 
             var withBia = Room("dono");
-            withBia.stake = 1000;
+            withBia.stake = 200;
             lobby.Render(withBia);
-            Assert.That(lobby.StartButton.interactable, Is.True);
             Assert.That(UiKit.ButtonLabel(lobby.StartButton).text, Does.StartWith("Iniciar partida"));
-
-            var cheap = Room("dono");
-            cheap.stake = 500;
-            cheap.members.RemoveAt(2);
-            lobby.Render(cheap);
-            Assert.That(lobby.StartButton.interactable, Is.True, "Até 500 começa contra bots.");
+            Assert.That(info.text, Does.Not.Contain("só vale com outro jogador"));
         }
 
         [Test]

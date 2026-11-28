@@ -21,7 +21,7 @@ namespace Fodinha.Game.UI
         private OptionStepper turnTime;
         private OptionStepper timeouts;
         private OptionStepper stake;
-        private Text highStakeHint;
+        private Text stakeHint;
 
         public Mode EditorMode => mode;
 
@@ -43,16 +43,16 @@ namespace Fodinha.Game.UI
             else
             {
                 visibility = OptionStepper.Create(content, "Sala", new[] { "Privada", "Pública" }, 1);
-                players = OptionStepper.Create(content, "Máx. jogadores", Range(RuleSet.MinPlayers, RuleSet.MaxPlayers, ""), 6);
+                // Valor da partida só aparece em sala pública (sala privada é sempre grátis).
                 stake = OptionStepper.Create(content, "Valor da partida",
                                              Map(Hosting.RoomOptions.AllowedStakes, v => v == 0 ? "Grátis" : v + " moedas"), 0);
-                highStakeHint = UiKit.Label("AvisoValorAlto", content, HighStakeHint, 30, Palette.Accent, TextAnchor.MiddleLeft, FontStyle.Normal, true);
-                UiControls.SetHeight(highStakeHint, 100f);
+                stakeHint = UiKit.Label("AvisoValor", content, StakeHint, 30, Palette.Accent, TextAnchor.MiddleLeft, FontStyle.Normal, true);
+                UiControls.SetHeight(stakeHint, 100f);
+                players = OptionStepper.Create(content, "Máx. jogadores", Range(RuleSet.MinPlayers, RuleSet.MaxPlayers, ""), 6);
 
-                // Partida alta só em sala pública: escolher 1000 deixa a sala pública; escolher privada baixa para 500.
-                stake.Changed += _ => { if (Hosting.RoomOptions.IsHighStake(Stake)) visibility.SetIndex(1); RefreshHint(); };
-                visibility.Changed += _ => { if (!IsPublic) LimitPrivateStake(); RefreshHint(); };
-                RefreshHint();
+                visibility.Changed += _ => RefreshStake();
+                stake.Changed += _ => RefreshStake();
+                RefreshStake();
             }
 
             turnTime = OptionStepper.Create(content, "Tempo para jogar a carta", Map(TurnTimes, v => v + " s"), 2);
@@ -87,8 +87,7 @@ namespace Fodinha.Game.UI
                 players.SetIndex(playerOrBotCount - RuleSet.MinPlayers);
                 visibility.SetIndex(isPublic ? 1 : 0);
                 stake.SetIndex(IndexOf(Hosting.RoomOptions.AllowedStakes, stakeValue, 0));
-                if (!isPublic) LimitPrivateStake(); // escolha antiga (privada valendo 1000) não vale mais
-                RefreshHint();
+                RefreshStake(); // escolha antiga (privada valendo moedas) volta para grátis
             }
 
             turnTime.SetIndex(IndexOf(TurnTimes, rules.TurnTimeSeconds, 2));
@@ -119,22 +118,20 @@ namespace Fodinha.Game.UI
 
         public OptionStepper VisibilityStepper => visibility;
 
-        /// <summary>Aviso da partida alta (só aparece com valor acima de 500).</summary>
-        public Text HighStakeHintLabel => highStakeHint;
+        /// <summary>Aviso de que o valor só vale contra gente (aparece em sala pública valendo moedas).</summary>
+        public Text StakeHintLabel => stakeHint;
 
-        public static readonly string HighStakeHint =
-            "Acima de " + Hosting.RoomOptions.MaxStakeWithoutRivals + " moedas: só sala pública, e a partida só começa " +
-            "com mais um jogador de verdade (bots não contam).";
+        public const string StakeHint =
+            "Só vale moedas com mais um jogador de verdade na sala. Só com bots, a partida é grátis.";
 
-        private void LimitPrivateStake()
+        /// <summary>Sala privada: sem valor (grátis) e sem a opção na tela. Pública: mostra o valor e o aviso.</summary>
+        private void RefreshStake()
         {
-            if (Hosting.RoomOptions.IsHighStake(Stake))
-                stake.SetIndex(IndexOf(Hosting.RoomOptions.AllowedStakes, Hosting.RoomOptions.MaxStakeWithoutRivals, 0));
-        }
-
-        private void RefreshHint()
-        {
-            if (highStakeHint != null) highStakeHint.gameObject.SetActive(Hosting.RoomOptions.IsHighStake(Stake));
+            if (stake == null) return;
+            bool isPublic = IsPublic;
+            if (!isPublic) stake.SetIndex(0);
+            stake.gameObject.SetActive(isPublic);
+            stakeHint.gameObject.SetActive(isPublic && Stake > 0);
         }
 
         public OptionStepper PlayersStepper => players;

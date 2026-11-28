@@ -212,32 +212,36 @@ namespace Fodinha.Game.Tests
         }
 
         [Test]
-        public void CriarSala_PartidaAlta_SoPublica_ComAviso()
+        public void CriarSala_ValorSoAparece_EmSalaPublica()
         {
             menu.ShowPage(MenuScreen.Page.CreateRoom);
             var rules = menu.RoomRules;
-            rules.Load(RuleSet.CreateDefault(), 4, false, 500);
-            Assert.That(rules.IsPublic, Is.False);
-            Assert.That(rules.HighStakeHintLabel.gameObject.activeSelf, Is.False, "Até 500 não tem aviso.");
+            rules.Load(RuleSet.CreateDefault(), 4, true, 0);
+            Assert.That(rules.StakeStepper.gameObject.activeSelf, Is.True, "Pública: mostra o valor da partida.");
+            Assert.That(rules.StakeHintLabel.gameObject.activeSelf, Is.False, "Grátis: sem aviso.");
 
-            rules.StakeStepper.Step(1); // 1000
-            Assert.That(rules.Stake, Is.EqualTo(1000));
-            Assert.That(rules.IsPublic, Is.True, "Escolher 1000 deixa a sala pública.");
-            Assert.That(rules.HighStakeHintLabel.gameObject.activeSelf, Is.True);
+            rules.StakeStepper.Step(2); // 100
+            Assert.That(rules.Stake, Is.EqualTo(100));
+            Assert.That(rules.StakeHintLabel.gameObject.activeSelf, Is.True, "Avisa que só vale contra gente.");
 
             rules.VisibilityStepper.Step(-1); // privada
             Assert.That(rules.IsPublic, Is.False);
-            Assert.That(rules.Stake, Is.EqualTo(500), "Sala privada baixa o valor para 500.");
-            Assert.That(rules.HighStakeHintLabel.gameObject.activeSelf, Is.False);
+            Assert.That(rules.StakeStepper.gameObject.activeSelf, Is.False, "Privada: o valor some.");
+            Assert.That(rules.StakeHintLabel.gameObject.activeSelf, Is.False);
+            Assert.That(rules.Stake, Is.EqualTo(0), "Sala privada é sempre grátis.");
 
-            // Escolha antiga salva no celular (privada valendo 1000) não vale mais.
+            rules.VisibilityStepper.Step(1); // pública de novo
+            Assert.That(rules.StakeStepper.gameObject.activeSelf, Is.True);
+            Assert.That(rules.Stake, Is.EqualTo(0), "Volta grátis; o dono escolhe de novo.");
+
+            // Escolha antiga salva no celular (privada valendo moedas) volta para grátis.
             rules.Load(RuleSet.CreateDefault(), 4, false, 1000);
-            Assert.That(rules.Stake, Is.EqualTo(500));
+            Assert.That(rules.Stake, Is.EqualTo(0));
             RoomOptions received = null;
             menu.CreateRoomRequested += o => received = o;
             FooterOf(MenuScreen.Page.CreateRoom).onClick.Invoke();
             Assert.That(received.IsPublic, Is.False);
-            Assert.That(received.Stake, Is.EqualTo(500));
+            Assert.That(received.Stake, Is.EqualTo(0));
         }
 
         [Test]

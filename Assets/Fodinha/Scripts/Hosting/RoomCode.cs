@@ -52,34 +52,28 @@ namespace Fodinha.Hosting
         public int MaxPlayers = 8;
         public RuleSet Rules = RuleSet.CreateDefault();
 
-        /// <summary>Valor da partida em moedas fictícias (cada jogador humano paga ao começar; o vencedor leva o pote).</summary>
+        /// <summary>
+        /// Valor da partida em moedas fictícias (cada jogador humano paga ao começar; o vencedor leva o pote).
+        /// Só em sala pública, e só vale com mais um jogador de verdade na mesa (ver <see cref="EffectiveStake"/>).
+        /// </summary>
         public int Stake = 0;
 
         /// <summary>Valores que o dono da sala pode escolher (0 = grátis).</summary>
         public static readonly int[] AllowedStakes = { 0, 50, 100, 200, 500, 1000 };
 
+        /// <summary>Jogadores de verdade (não bots) para a partida valer moedas. Com menos (só o dono e bots), é grátis.</summary>
+        public const int MinHumansForStake = 2;
+
+        public static readonly string StakeNeedsPublic = "Sala privada é sempre grátis. Valor da partida só em sala pública.";
+
         /// <summary>
-        /// Acima deste valor a partida é "alta": só em sala pública e só começa com pelo menos mais um
-        /// jogador de verdade além do dono (bots não contam). Partida alta é contra gente.
+        /// Quanto cada jogador de verdade paga ao começar: o valor da sala, mas só em sala pública e com pelo menos
+        /// mais um jogador de verdade além do dono. Só com bots a partida é grátis (ninguém paga nem ganha).
         /// </summary>
-        public const int MaxStakeWithoutRivals = 500;
+        public static int EffectiveStake(int stake, bool isPublic, int humans) =>
+            isPublic && humans >= MinHumansForStake ? stake : 0;
 
-        /// <summary>Jogadores de verdade (não bots) para começar uma partida alta.</summary>
-        public const int MinHumansForHighStake = 2;
-
-        public static bool IsHighStake(int stake) => stake > MaxStakeWithoutRivals;
-
-        public static readonly string HighStakeNeedsPublic =
-            "Partida valendo mais de " + MaxStakeWithoutRivals + " moedas só em sala pública.";
-
-        public static string HighStakeNeedsRival(int stake) =>
-            "Partida valendo " + stake + " moedas precisa de mais um jogador de verdade (bots não contam).";
-
-        /// <summary>A partida pode começar com <paramref name="humans"/> jogadores de verdade na sala?</summary>
-        public bool CanStartWith(int humans) => CanStart(Stake, IsPublic, humans);
-
-        public static bool CanStart(int stake, bool isPublic, int humans) =>
-            !IsHighStake(stake) || (isPublic && humans >= MinHumansForHighStake);
+        public int EffectiveStakeWith(int humans) => EffectiveStake(Stake, IsPublic, humans);
 
         public RoomOptions Clone()
         {
@@ -95,8 +89,8 @@ namespace Fodinha.Hosting
                 errors.Add("A sala deve ter entre " + RuleSet.MinPlayers + " e " + RuleSet.MaxPlayers + " jogadores.");
             if (Array.IndexOf(AllowedStakes, Stake) < 0)
                 errors.Add("Valor da partida inválido.");
-            else if (IsHighStake(Stake) && !IsPublic)
-                errors.Add(HighStakeNeedsPublic);
+            else if (Stake > 0 && !IsPublic)
+                errors.Add(StakeNeedsPublic);
             return errors;
         }
     }

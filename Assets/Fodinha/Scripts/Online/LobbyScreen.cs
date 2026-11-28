@@ -156,8 +156,13 @@ namespace Fodinha.Online
             visibilityText.text = state.isPublic
                 ? "Sala pública: aparece na lista e qualquer um pode entrar"
                 : "Sala privada: só entra quem tiver o código";
+            // O valor só vale com mais um jogador de verdade na sala; só com bots a partida sai grátis.
+            int humans = 0;
+            foreach (var m in state.members) if (!m.bot) humans++;
+            bool paid = RoomOptions.EffectiveStake(state.stake, state.isPublic, humans) > 0;
             visibilityText.text += state.stake > 0
-                ? "  ·  " + UiKit.Colored("valendo " + state.stake + " moedas (o vencedor leva tudo)", Palette.Accent)
+                ? "  ·  " + UiKit.Colored("valendo " + state.stake + " moedas (o vencedor leva tudo)", Palette.Accent) +
+                  (paid ? "" : "  ·  só vale com outro jogador de verdade")
                 : "  ·  grátis";
             playersTitle.text = "Jogadores  " + UiKit.Colored(state.members.Count + "/" + state.maxPlayers, Palette.TextMuted);
             rulesText.text = RulesSummary(state.rules);
@@ -171,14 +176,10 @@ namespace Fodinha.Online
             startButton.gameObject.SetActive(owner);
             waitingText.gameObject.SetActive(!owner);
             botButton.interactable = state.members.Count < state.maxPlayers;
-            int humans = 0;
-            foreach (var m in state.members) if (!m.bot) humans++;
             bool enoughPlayers = state.members.Count >= RuleSet.MinPlayers;
-            // Partida alta (acima de 500) só começa com mais um jogador de verdade (o servidor confere de novo).
-            bool rivalOk = RoomOptions.CanStart(state.stake, state.isPublic, humans);
-            startButton.interactable = enoughPlayers && rivalOk;
+            startButton.interactable = enoughPlayers;
             UiKit.ButtonLabel(startButton).text = !enoughPlayers ? "Precisa de 2 jogadores (adicione um bot)"
-                : !rivalOk ? "Valendo " + state.stake + ": falta mais um jogador de verdade"
+                : state.stake > 0 && !paid ? "Iniciar grátis (só com bots)"
                 : "Iniciar partida (" + state.members.Count + " jogadores)";
         }
 
