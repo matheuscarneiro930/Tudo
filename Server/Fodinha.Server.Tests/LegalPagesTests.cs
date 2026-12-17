@@ -53,6 +53,8 @@ namespace Fodinha.Server.Tests
             Assert.That(html, Does.Contain("Política de Privacidade"));
             Assert.That(html, Does.Contain("não personalizados"));
             Assert.That(html, Does.Contain("Não guardamos o seu IP"));
+            Assert.That(html, Does.Contain("Sugestões que você escrever"), "Diz que guarda as sugestões e para quê.");
+            Assert.That(html, Does.Contain("apagadas sozinhas depois de 12 meses"));
             Assert.That(html, Does.Contain("ANPD"));
             Assert.That(html, Does.Contain("mailto:contato@exemplo.com"));
             Assert.That(html, Does.Contain("Fulano &lt;Teste&gt;"), "Nome vem do Render e é escapado.");
@@ -75,6 +77,7 @@ namespace Fodinha.Server.Tests
             Assert.That(html, Does.Contain("Fodinha Online"));
             Assert.That(html, Does.Contain("Excluir minha conta"));
             Assert.That(html, Does.Contain("14 dias"));
+            Assert.That(html, Does.Contain("as sugestões que você mandou"));
             Assert.That(html, Does.Contain("contato@exemplo.com"));
         }
 
@@ -83,6 +86,7 @@ namespace Fodinha.Server.Tests
         {
             string html = await Get(LegalPages.SafetyPath);
             Assert.That(html, Does.Contain("Sem bate-papo livre"));
+            Assert.That(html, Does.Contain("nenhum outro jogador vê"));
             Assert.That(html, Does.Contain("Family Link"));
         }
 

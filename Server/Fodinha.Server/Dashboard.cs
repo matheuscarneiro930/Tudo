@@ -154,7 +154,7 @@ namespace Fodinha.Server
                 }
             }
 
-            app.MapGet(Path, async (HttpContext ctx, GameHost host, StatsBook stats, BackupService backups) =>
+            app.MapGet(Path, async (HttpContext ctx, GameHost host, StatsBook stats, BackupService backups, ISuggestionStore suggestionStore) =>
             {
                 var deny = Deny(ctx);
                 if (deny != null) return deny;
@@ -173,7 +173,38 @@ namespace Fodinha.Server
                 string message = ctx.Request.Query["msg"];
                 string search = ctx.Request.Query["busca"];
                 var found = string.IsNullOrWhiteSpace(search) ? null : await host.Query(core => core.FindAccounts(search));
-                return Results.Content(Page(stats, now, list, backupError, message, found, search), "text/html; charset=utf-8");
+                var box = new SuggestionPanel();
+                try
+                {
+                    box.Latest = await suggestionStore.ListAsync(SuggestionPanel.Shown, ctx.RequestAborted);
+                    box.Total = await suggestionStore.CountAsync(ctx.RequestAborted);
+                }
+                catch (Exception e) { box.Error = e.Message; }
+                return Results.Content(Page(stats, now, list, backupError, message, found, search, box), "text/html; charset=utf-8");
+            });
+
+            // Todas as sugestões numa planilha (abre no Excel e no Google Planilhas).
+            app.MapGet(Path + "/sugestoes.csv", async (HttpContext ctx, ISuggestionStore suggestionStore) =>
+            {
+                var deny = Deny(ctx);
+                if (deny != null) return deny;
+                var all = await suggestionStore.ListAsync(0, ctx.RequestAborted);
+                string day = StatsBook.DayOf(DateTime.UtcNow).ToString("yyyy-MM-dd");
+                return Results.File(SuggestionCsv.Build(all, StatsBook.UtcOffsetHours), "text/csv; charset=utf-8", "fodinha-sugestoes-" + day + ".csv");
+            });
+
+            // Apaga uma sugestão (spam, ofensa ou já resolvida).
+            app.MapPost(Path + "/apagar-sugestao", async (HttpContext ctx, ISuggestionStore suggestionStore) =>
+            {
+                var deny = Deny(ctx);
+                if (deny != null) return deny;
+                if (!SameOrigin(ctx.Request)) return Results.StatusCode(403);
+                if (!ctx.Request.HasFormContentType) return Back("Pedido inválido.");
+                var form = await ctx.Request.ReadFormAsync(ctx.RequestAborted);
+                if (!long.TryParse(form["id"].ToString().Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out long id))
+                    return Back("Sugestão não encontrada. Nada foi alterado.");
+                bool ok = await suggestionStore.DeleteAsync(id, ctx.RequestAborted);
+                return Back(ok ? "Sugestão nº " + id + " apagada." : "Sugestão não encontrada. Nada foi alterado.", "#sugestoes");
             });
 
             app.MapGet(Path + "/dados.json", (HttpContext ctx, StatsBook stats) =>
@@ -262,7 +293,18 @@ namespace Fodinha.Server
             });
         }
 
-        private static IResult Back(string message) => Results.Redirect(Path + "?msg=" + Uri.EscapeDataString(message));
+        private static IResult Back(string message, string anchor = "") =>
+            Results.Redirect(Path + "?msg=" + Uri.EscapeDataString(message) + anchor);
+
+        /// <summary>O que a seção "Sugestões" do painel mostra.</summary>
+        internal sealed class SuggestionPanel
+        {
+            /// <summary>Quantas aparecem na página (o resto, na planilha).</summary>
+            public const int Shown = 50;
+            public List<Suggestion> Latest = new List<Suggestion>();
+            public int Total;
+            public string Error;
+        }
 
         public static bool SameOrigin(HttpRequest r)
         {
@@ -290,7 +332,7 @@ namespace Fodinha.Server
             d[metric + "_site-iphone"] + d[metric + "_site-android"] + d[metric + "_site-pc"];
 
         internal static string Page(StatsBook stats, Now now, List<BackupInfo> backups, string backupError, string message,
-                                     List<ServerCore.AccountRow> found = null, string search = null)
+                                     List<ServerCore.AccountRow> found = null, string search = null, SuggestionPanel box = null)
         {
             var days = stats.Recent(30);
             var today = days[0];
@@ -326,8 +368,12 @@ namespace Fodinha.Server
             Tile(sb, "Partidas online", today[Metric.Matches], yesterday[Metric.Matches]);
             Tile(sb, "Vídeos assistidos", today[Metric.Rewards], yesterday[Metric.Rewards]);
             Tile(sb, "Mensagens prontas", today[Metric.Chats], yesterday[Metric.Chats]);
+            Tile(sb, "Sugestões", today[Metric.Suggestions], yesterday[Metric.Suggestions]);
             Tile(sb, "Pico de conectados", today[Metric.PeakOnline], yesterday[Metric.PeakOnline]);
             sb.Append("</div></section>");
+
+            // ---- sugestões dos jogadores (só o dono vê)
+            if (box != null) SuggestionsSection(sb, box);
 
             // ---- de onde vêm
             sb.Append("<section><h2>De onde vêm (hoje)</h2><div class=\"scroll\"><table><thead><tr><th>Onde</th>")
@@ -399,7 +445,7 @@ namespace Fodinha.Server
               .Append("Antes de restaurar, o servidor guarda uma cópia de como estava (para desfazer).</p></section>");
 
             // ---- contas: moderação (nome ofensivo denunciado) e pedidos de exclusão por e-mail
-            sb.Append("<section><h2>Procurar conta</h2>")
+            sb.Append("<section id=\"contas\"><h2>Procurar conta</h2>")
               .Append("<form method=\"get\" action=\"").Append(Path).Append("\"><label>Nome (ou código) da conta")
               .Append("<input name=\"busca\" autocomplete=\"off\" maxlength=\"40\" value=\"").Append(H(search)).Append("\"></label>")
               .Append("<button class=\"btn\" type=\"submit\">Procurar</button></form>")
@@ -428,6 +474,41 @@ namespace Fodinha.Server
 
             sb.Append("</main><div id=\"tip\" role=\"tooltip\" hidden></div><script>").Append(Script).Append("</script></body></html>");
             return sb.ToString();
+        }
+
+        private static void SuggestionsSection(StringBuilder sb, SuggestionPanel box)
+        {
+            sb.Append("<section id=\"sugestoes\"><h2>Sugestões dos jogadores</h2>");
+            if (!string.IsNullOrEmpty(box.Error))
+            {
+                sb.Append("<p class=\"status bad\"><span aria-hidden=\"true\">●</span> Não deu para ler as sugestões agora: ")
+                  .Append(H(box.Error)).Append("</p></section>");
+                return;
+            }
+            sb.Append("<p class=\"sub\">").Append(N(box.Total)).Append(box.Total == 1 ? " sugestão" : " sugestões")
+              .Append(" guardada").Append(box.Total == 1 ? "" : "s").Append(". Só você vê. Cada uma fica guardada por até ")
+              .Append(SuggestionRules.RetentionDays / 30).Append(" meses e some se o jogador excluir a conta.</p>")
+              .Append("<p><a class=\"btn\" href=\"").Append(Path).Append("/sugestoes.csv\">Baixar todas (planilha)</a></p>");
+            if (box.Latest.Count == 0)
+            {
+                sb.Append("<p class=\"sub\">Nenhuma sugestão ainda. Os jogadores mandam em Configurações → Enviar sugestão.</p></section>");
+                return;
+            }
+            if (box.Total > box.Latest.Count)
+                sb.Append("<p class=\"sub\">Aqui aparecem as ").Append(box.Latest.Count).Append(" mais novas; todas estão na planilha.</p>");
+            sb.Append("<ol class=\"sugs\">");
+            foreach (var s in box.Latest)
+            {
+                sb.Append("<li class=\"sug\"><p class=\"txt\">").Append(H(s.Text)).Append("</p><p class=\"sub\">")
+                  .Append(H(s.Name)).Append(" · ").Append(H(SuggestionCsv.PlatformName(s.Platform))).Append(" · ")
+                  .Append(s.CreatedAt.AddHours(StatsBook.UtcOffsetHours).ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+                  .Append(" · <a href=\"").Append(Path).Append("?busca=").Append(Uri.EscapeDataString(s.AccountId ?? "")).Append("#contas\">conta ")
+                  .Append(H(s.AccountId)).Append("</a> · nº ").Append(s.Id.ToString(CultureInfo.InvariantCulture)).Append("</p>")
+                  .Append("<details><summary>Apagar</summary><form method=\"post\" action=\"").Append(Path).Append("/apagar-sugestao\">")
+                  .Append("<input type=\"hidden\" name=\"id\" value=\"").Append(s.Id.ToString(CultureInfo.InvariantCulture)).Append("\">")
+                  .Append("<button class=\"btn danger\" type=\"submit\">Apagar esta sugestão</button></form></details></li>");
+            }
+            sb.Append("</ol></section>");
         }
 
         private static void RestoreForm(StringBuilder sb, string field)
@@ -594,6 +675,9 @@ form{display:grid;gap:8px;margin:8px 0;max-width:340px;white-space:normal}
 label{display:grid;gap:4px;font-size:13px;color:var(--ink2)}
 input{font:inherit;padding:7px 9px;border:1px solid var(--axis);border-radius:8px;background:var(--page);color:var(--ink)}
 .upload{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:10px}
+.sugs{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-height:40rem;overflow-y:auto}
+.sug{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.sug .txt{margin:0 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12px;font-weight:600;padding:5px 8px;border-radius:6px;white-space:nowrap}
 ";
 

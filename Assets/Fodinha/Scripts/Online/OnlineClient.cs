@@ -78,6 +78,8 @@ namespace Fodinha.Online
         public event Action<ChatDto> ChatReceived;
         /// <summary>A conta foi excluída no servidor (o token já foi esquecido).</summary>
         public event Action AccountDeleted;
+        /// <summary>A sugestão chegou ao servidor.</summary>
+        public event Action SuggestionReceived;
         /// <summary>Não foi possível conectar (mensagem para o jogador).</summary>
         public event Action<string> ConnectFailed;
 
@@ -321,6 +323,10 @@ namespace Fodinha.Online
                     AccountDeleted?.Invoke();
                     break;
 
+                case Protocol.ToClient.SuggestionReceived:
+                    SuggestionReceived?.Invoke();
+                    break;
+
                 case Protocol.ToClient.LeftRoom:
                     Room = null;
                     LastMatch = null;
@@ -338,6 +344,9 @@ namespace Fodinha.Online
 
         /// <summary>Pede a exclusão da conta (moedas, itens, vitórias e nome no ranking somem para sempre).</summary>
         public void DeleteAccount() => Send(Protocol.ToServer.DeleteAccount);
+
+        /// <summary>Manda uma sugestão (só o dono do jogo lê, no painel).</summary>
+        public void SendSuggestion(string text) => Send(Protocol.ToServer.Suggestion, new SuggestionMsg { text = text });
 
         /// <summary>Sai da sala atual (e da partida, se houver).</summary>
         public void LeaveRoom()

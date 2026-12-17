@@ -30,10 +30,22 @@ namespace Fodinha.Online
                 client.ProfileReceived += OnProfile;
                 client.RankingReceived += OnRanking;
                 client.AccountDeleted += OnAccountDeleted;
-                client.ConnectFailed += _ => { if (current != null) current.SetCoins(null, false); };
+                client.SuggestionReceived += () => { if (current != null) current.SuggestionSent(); };
+                client.ConnectFailed += _ =>
+                {
+                    if (current == null) return;
+                    current.SetCoins(null, false);
+                    if (current.SuggestionPending)
+                        current.SuggestionFailed("Não deu para enviar a sugestão agora. Verifique a internet e tente de novo: o seu texto ficou guardado.");
+                };
                 client.ErrorReceived += e =>
                 {
                     if (current == null) return;
+                    if ((e.code == ErrorCodes.Suggestion || e.code == ErrorCodes.TooMany) && current.SuggestionPending)
+                    {
+                        current.SuggestionFailed(OnlineClient.Describe(e));
+                        return;
+                    }
                     if (e.code == ErrorCodes.RewardUnavailable || e.code == ErrorCodes.Shop || e.code == ErrorCodes.Code ||
                         e.code == ErrorCodes.TooMany ||
                         (e.code == ErrorCodes.NotEnoughCoins && current.CurrentPage == MenuScreen.Page.Shop))
@@ -86,6 +98,22 @@ namespace Fodinha.Online
         {
             current = screen;
             OnlineClient.Instance.DeleteAccount();
+        }
+
+        private int suggestionSeq;
+
+        public void SendSuggestion(MenuScreen screen, string text)
+        {
+            current = screen;
+            var client = OnlineClient.Instance;
+            int seq = ++suggestionSeq;
+            client.SendSuggestion(text);
+            // Sem resposta (servidor acordando e caiu, internet sumiu no meio): avisa e o texto continua guardado.
+            client.StartCoroutine(Timeout(() =>
+            {
+                if (seq == suggestionSeq && screen != null && screen.SuggestionPending)
+                    screen.SuggestionFailed("O servidor não respondeu. Tente de novo: o seu texto ficou guardado.");
+            }));
         }
 
         private void OnAccountDeleted()

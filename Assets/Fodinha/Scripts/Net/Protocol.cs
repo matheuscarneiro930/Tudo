@@ -46,6 +46,8 @@ namespace Fodinha.Net
             public const string Chat = "chat";
             /// <summary>Excluir a própria conta (moedas, itens, vitórias e nome no ranking) para sempre.</summary>
             public const string DeleteAccount = "delete_account";
+            /// <summary>Sugestão escrita pelo jogador (<see cref="SuggestionMsg"/>). Vai só para o dono do jogo, ninguém mais vê.</summary>
+            public const string Suggestion = "suggestion";
         }
 
         /// <summary>Mensagens do servidor para o cliente.</summary>
@@ -64,6 +66,8 @@ namespace Fodinha.Net
             public const string Chat = "chat";
             /// <summary>A conta foi excluída: o app esquece o token (a próxima conexão cria uma conta nova).</summary>
             public const string AccountDeleted = "account_deleted";
+            /// <summary>A sugestão chegou e foi guardada.</summary>
+            public const string SuggestionReceived = "suggestion_received";
         }
 
         private static readonly JsonSerializerSettings Settings = new JsonSerializerSettings
@@ -140,5 +144,7 @@ namespace Fodinha.Net
         public const string Code = "code";
         /// <summary>Limite de segurança atingido (muitas contas, tentativas ou mensagens). Tente mais tarde.</summary>
         public const string TooMany = "too_many";
+        /// <summary>Sugestão vazia ou curta demais.</summary>
+        public const string Suggestion = "suggestion";
     }
 }

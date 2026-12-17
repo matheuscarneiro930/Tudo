@@ -294,6 +294,69 @@ namespace Fodinha.Game.Tests
         }
 
         [Test]
+        public void Configuracoes_EnviarSugestao_EscreveEEnvia_EAgradece()
+        {
+            menu.ShowPage(MenuScreen.Page.Settings);
+            var sent = new List<string>();
+            menu.SuggestionRequested += sent.Add;
+
+            FindButton("Sugestao").onClick.Invoke();
+            var dialog = menu.transform.Find("AreaSegura/DialogoSugestao");
+            Assert.That(dialog, Is.Not.Null, "Abre a janela de escrever.");
+            Assert.That(dialog.Find("Caixa/Ajuda").GetComponent<Text>().text, Does.Contain("dados pessoais"));
+            Assert.That(menu.SuggestionField.characterLimit, Is.EqualTo(SuggestionLimits.MaxLength));
+            Assert.That(menu.SuggestionField.lineType, Is.EqualTo(InputField.LineType.MultiLineNewline));
+
+            menu.SuggestionField.text = "  Coloquem torneio no sábado!  ";
+            Assert.That(menu.SuggestionCounter.text, Is.EqualTo("31/500"));
+            dialog.Find("Caixa/Enviar").GetComponent<Button>().onClick.Invoke();
+
+            Assert.That(sent, Is.EqualTo(new[] { "Coloquem torneio no sábado!" }));
+            Assert.That(menu.transform.Find("AreaSegura/DialogoSugestao"), Is.Null, "A janela fecha.");
+            Assert.That(menu.SuggestionPending, Is.True);
+            Assert.That(menu.SuggestionDraft, Is.EqualTo("  Coloquem torneio no sábado!  "), "Só apaga quando o servidor confirmar.");
+
+            menu.SuggestionSent();
+            Assert.That(menu.SuggestionPending, Is.False);
+            Assert.That(menu.SuggestionDraft, Is.Empty);
+            Assert.That(menu.LastToast, Is.EqualTo(MenuScreen.SuggestionThanks));
+        }
+
+        [Test]
+        public void Sugestao_Curta_NaoEnvia_EAvisa()
+        {
+            menu.ShowPage(MenuScreen.Page.Settings);
+            int sent = 0;
+            menu.SuggestionRequested += _ => sent++;
+            menu.ShowSuggestionDialog();
+            menu.SuggestionField.text = " oi ";
+            menu.SubmitSuggestion();
+            Assert.That(sent, Is.EqualTo(0));
+            Assert.That(menu.LastToast, Is.EqualTo(MenuScreen.SuggestionTooShort));
+            Assert.That(menu.SuggestionDialog, Is.Not.Null, "Continua aberta para escrever mais.");
+        }
+
+        [Test]
+        public void Sugestao_FecharOuFalhar_NaoPerdeOTexto()
+        {
+            menu.ShowPage(MenuScreen.Page.Settings);
+            menu.ShowSuggestionDialog();
+            menu.SuggestionField.text = "Rascunho de uma ideia";
+            menu.SuggestionDialog.transform.Find("Caixa/Cancelar").GetComponent<Button>().onClick.Invoke();
+            Assert.That(menu.SuggestionDialog, Is.Null);
+
+            menu.ShowSuggestionDialog();
+            Assert.That(menu.SuggestionField.text, Is.EqualTo("Rascunho de uma ideia"), "Reabriu com o que tinha escrito.");
+            menu.SubmitSuggestion();
+            menu.SuggestionFailed("Sem internet.");
+            Assert.That(menu.SuggestionPending, Is.False);
+            Assert.That(menu.LastToast, Is.EqualTo("Sem internet."));
+
+            menu.ShowSuggestionDialog();
+            Assert.That(menu.SuggestionField.text, Is.EqualTo("Rascunho de uma ideia"), "Falhou: o texto continua lá.");
+        }
+
+        [Test]
         public void Configuracoes_TemTermosEPrivacidade()
         {
             menu.ShowPage(MenuScreen.Page.Settings);

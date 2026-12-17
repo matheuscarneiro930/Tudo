@@ -70,6 +70,7 @@ namespace Fodinha.Server
               .Append(Li("<b>Dados do jogo</b>: moedas, partidas, vitórias, itens comprados com moedas e itens em uso."))
               .Append(Li("<b>Código da conta e uma chave secreta</b> criados automaticamente. A chave fica guardada no seu aparelho; no servidor guardamos só uma versão embaralhada (hash), que não permite descobrir a chave."))
               .Append(Li("<b>Tipo de aparelho</b> (Android, iPhone pelo site ou computador), para estatísticas gerais."))
+              .Append(Li("<b>Sugestões que você escrever</b> (Configurações › Enviar sugestão): o texto, com o seu apelido, o código da conta, o tipo de aparelho e a data. Só o desenvolvedor lê; nenhum outro jogador vê. Mandar é opcional. Não escreva dados pessoais na sugestão."))
               .Append(Li("<b>Endereço IP</b>: usado na hora da conexão para proteger o jogo contra abuso (limites de tentativas) e, de forma embaralhada e sem como recuperar, para contar quantas pessoas diferentes entraram no dia. <b>Não guardamos o seu IP.</b>"))
               .Append("</ul>");
             sb.Append(P("<b>Não pedimos</b> nome real, e-mail, telefone, data de nascimento, documentos, localização precisa, contatos, fotos ou microfone. Não existe bate-papo livre: só mensagens prontas, que não são guardadas."));
@@ -81,6 +82,7 @@ namespace Fodinha.Server
             sb.Append("<ul>")
               .Append(Li("Fazer o jogo funcionar (conta, moedas, mesas, ranking): execução dos termos de uso que você aceita (LGPD, art. 7º, V)."))
               .Append(Li("Segurança, prevenção de fraude e estatísticas gerais sem identificar ninguém: legítimo interesse (art. 7º, IX)."))
+              .Append(Li("Ler as sugestões e denúncias que você manda, para melhorar o jogo e mantê-lo seguro: legítimo interesse (art. 7º, IX), só quando você decide mandar."))
               .Append(Li("Anúncios: legítimo interesse, com anúncios não personalizados, e consentimento onde a lei exigir."))
               .Append(Li("Cumprir a lei e ordens de autoridades: obrigação legal (art. 7º, II)."))
               .Append("</ul>");
@@ -89,7 +91,7 @@ namespace Fodinha.Server
             sb.Append(P("Só com os serviços que fazem o jogo funcionar: hospedagem do servidor (Render), banco de dados (Neon), rede e proteção contra ataques (Cloudflare), anúncios e loja (Google). Esses serviços podem guardar dados fora do Brasil (por exemplo, nos Estados Unidos), com contratos e medidas de segurança próprios, como permite a LGPD (art. 33). <b>Não vendemos dados.</b> Podemos informar dados a autoridades quando a lei ou uma ordem judicial exigir."));
 
             sb.Append(H2("6. Por quanto tempo"));
-            sb.Append(P("Enquanto a conta existir. Ao excluir a conta, ela some do banco na hora; as cópias de segurança são apagadas em até 14 dias. Guardamos apenas o código da conta excluída (sem nenhum outro dado) por até 400 dias, só para impedir que uma cópia de segurança a traga de volta."));
+            sb.Append(P("Enquanto a conta existir. Ao excluir a conta, ela some do banco na hora, junto com as sugestões que você mandou; as cópias de segurança são apagadas em até 14 dias. Guardamos apenas o código da conta excluída (sem nenhum outro dado) por até 400 dias, só para impedir que uma cópia de segurança a traga de volta. As sugestões são apagadas sozinhas depois de " + SuggestionRules.RetentionDays / 30 + " meses."));
 
             sb.Append(H2("7. Seus direitos"));
             sb.Append(P("Você pode: saber quais dados temos, corrigir (troque o apelido no próprio jogo), excluir a conta (no jogo: Configurações › Excluir minha conta, ou veja " + Link(DeletePath, "como excluir sua conta") + "), pedir informações sobre compartilhamento e reclamar à Autoridade Nacional de Proteção de Dados (ANPD, " + Link("https://www.gov.br/anpd", "gov.br/anpd") + "). " + ContactSentence(c) + " Respondemos em até 15 dias."));
@@ -122,7 +124,7 @@ namespace Fodinha.Server
               .Append(Li("Não trapaceie, não use programas para jogar por você e não explore falhas. Achou uma falha? Avise-nos."))
               .Append(Li("Não tente atacar, sobrecarregar ou invadir o jogo e o servidor."))
               .Append("</ul>");
-            sb.Append(P("Quem descumprir pode ter o apelido removido ou a conta excluída. Denúncias: " + ContactOrGame(c) + "."));
+            sb.Append(P("Quem descumprir pode ter o apelido removido ou a conta excluída. Denúncias: no próprio jogo (Configurações › Enviar sugestão) ou pelo " + ContactOrGame(c) + "."));
 
             sb.Append(H2("4. Conta"));
             sb.Append(P("A conta é criada automaticamente e fica ligada ao seu aparelho ou navegador. Se você desinstalar o app ou limpar os dados do navegador, pode perder o acesso a ela. Você pode excluir a conta quando quiser: veja " + Link(DeletePath, "como excluir sua conta") + "."));
@@ -160,7 +162,7 @@ namespace Fodinha.Server
                 : "Reinstale o jogo e siga os passos acima. Se não conseguir, use o contato da página do jogo na loja, informando o seu apelido, que excluímos em até 15 dias."));
 
             sb.Append(H2("O que é apagado"));
-            sb.Append(P("Tudo da conta: apelido, avatar, moedas, itens, partidas, vitórias e o nome no ranking. Não há como desfazer."));
+            sb.Append(P("Tudo da conta: apelido, avatar, moedas, itens, partidas, vitórias, o nome no ranking e as sugestões que você mandou. Não há como desfazer."));
 
             sb.Append(H2("O que fica guardado, e por quanto tempo"));
             sb.Append("<ul>")
@@ -177,7 +179,8 @@ namespace Fodinha.Server
 
             sb.Append(H2("O que o jogo tem e o que não tem"));
             sb.Append("<ul>")
-              .Append(Li("<b>Sem bate-papo livre</b>: na mesa, só existem mensagens prontas (como \"Boa jogada!\"). Ninguém consegue mandar texto, foto, áudio ou link."))
+              .Append(Li("<b>Sem bate-papo livre</b>: na mesa, só existem mensagens prontas (como \"Boa jogada!\"). Ninguém consegue mandar texto, foto, áudio ou link para outro jogador."))
+              .Append(Li("<b>Sugestões</b>: o jogador pode escrever uma sugestão ou denúncia em Configurações › Enviar sugestão. Ela vai só para o desenvolvedor; nenhum outro jogador vê."))
               .Append(Li("<b>Sem mensagens privadas</b> e sem lista de amigos."))
               .Append(Li("<b>Sem compras com dinheiro</b> e sem caixas-surpresa."))
               .Append(Li("<b>Moedas fictícias</b>: não se compram, não se vendem e não viram dinheiro. Uma partida \"valendo moedas\" não envolve dinheiro de verdade."))
@@ -196,8 +199,8 @@ namespace Fodinha.Server
             sb.Append(P("Combine horários e pausas. As moedas são só um placar: perder moedas não custa nada de verdade."));
 
             sb.Append(H2("Denúncias"));
-            sb.Append(P("Viu um apelido ofensivo ou algo que ponha uma criança ou adolescente em risco? " +
-                        (c.Email != null ? "Mande um e-mail para " + Mail(c.Email) + " com o apelido e o que aconteceu. " : "Use o contato da página do jogo na loja, com o apelido e o que aconteceu. ") +
+            sb.Append(P("Viu um apelido ofensivo ou algo que ponha uma criança ou adolescente em risco? Conte no próprio jogo, em Configurações › Enviar sugestão, com o apelido e o que aconteceu" +
+                        (c.Email != null ? ", ou mande um e-mail para " + Mail(c.Email) + ". " : ", ou use o contato da página do jogo na loja. ") +
                         "Analisamos rápido e removemos o que viola a lei ou estes termos. Em caso de crime, procure também a polícia ou o Disque 100."));
             return End(sb);
         }

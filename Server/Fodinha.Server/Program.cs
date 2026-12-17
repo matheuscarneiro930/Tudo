@@ -74,7 +74,7 @@ namespace Fodinha.Server
 
         public static WebApplication BuildApp(string[] args, ServerOptions options = null, string urls = null, IAccountStore store = null,
                                               AdMobVerifier verifier = null, IStatsStore statsStore = null, IBackupStore backupStore = null,
-                                              LegalPages.Contact contact = null)
+                                              LegalPages.Contact contact = null, ISuggestionStore suggestionStore = null)
         {
             var builder = WebApplication.CreateBuilder(args);
             string port = Environment.GetEnvironmentVariable("PORT") ?? "5080";
@@ -118,6 +118,7 @@ namespace Fodinha.Server
             // Números do painel e cópias de segurança: no mesmo banco.
             statsStore ??= useDb ? new PostgresStatsStore(databaseUrl) : new MemoryStatsStore();
             backupStore ??= useDb ? new PostgresBackupStore(databaseUrl) : new MemoryBackupStore();
+            suggestionStore ??= useDb ? new PostgresSuggestionStore(databaseUrl) : new MemorySuggestionStore();
             var stats = new StatsBook();
             LoadStats(stats, statsStore);
 
@@ -129,13 +130,17 @@ namespace Fodinha.Server
             builder.Services.AddSingleton(statsStore);
             builder.Services.AddSingleton<StatsWriter>();
             builder.Services.AddHostedService(sp => sp.GetRequiredService<StatsWriter>());
+            // Sugestões dos jogadores: gravadas em segundo plano; o dono lê e baixa no painel.
+            builder.Services.AddSingleton(suggestionStore);
+            builder.Services.AddSingleton<SuggestionWriter>();
+            builder.Services.AddHostedService(sp => sp.GetRequiredService<SuggestionWriter>());
             builder.Services.AddSingleton(sp =>
             {
                 var book = new AccountBook(loaded);
                 book.DeletedIds.UnionWith(deletedIds);
                 var writer = sp.GetRequiredService<AccountWriter>();
                 book.Persist = writer.Enqueue;
-                return new ServerCore(sp.GetRequiredService<ServerOptions>(), null, book, stats);
+                return new ServerCore(sp.GetRequiredService<ServerOptions>(), null, book, stats, sp.GetRequiredService<SuggestionWriter>());
             });
             builder.Services.AddSingleton<GameHost>();
             builder.Services.AddSingleton(verifier ?? new AdMobVerifier());

@@ -66,6 +66,12 @@ namespace Fodinha.Server
         /// <summary>Códigos de sala errados por jogador por minuto (chute de sala privada).</summary>
         public int MaxJoinFailuresPerMinute = 15;
 
+        /// <summary>Sugestões: intervalo mínimo entre duas da mesma conta e máximos por conta, por IP e no servidor a cada 24 h.</summary>
+        public float SuggestionCooldownSeconds = 30f;
+        public int MaxSuggestionsPerAccountPerDay = 5;
+        public int MaxSuggestionsPerAddressPerDay = 20;
+        public int MaxSuggestionsPerDay = 1000;
+
         /// <summary>Quem conecta tem este tempo para se identificar ("hello").</summary>
         public float HelloTimeoutSeconds = 15f;
 
@@ -115,15 +121,20 @@ namespace Fodinha.Server
         private readonly Dictionary<string, AddressGuard> addresses = new Dictionary<string, AddressGuard>();
         private readonly Dictionary<string, SlidingCounter> rewardsByAccount = new Dictionary<string, SlidingCounter>();
         private readonly SlidingCounter newAccountsGlobal = new SlidingCounter();
+        private readonly Dictionary<string, SuggestionQuota> suggestionsByAccount = new Dictionary<string, SuggestionQuota>();
+        private readonly SlidingCounter suggestionsGlobal = new SlidingCounter();
+        private readonly ISuggestionSink suggestions;
         private double nextCleanup;
         private const double Day = 86400.0, Hour = 3600.0;
 
-        public ServerCore(ServerOptions options = null, IRandomSource rng = null, AccountBook accounts = null, StatsBook stats = null)
+        public ServerCore(ServerOptions options = null, IRandomSource rng = null, AccountBook accounts = null, StatsBook stats = null,
+                          ISuggestionSink suggestions = null)
         {
             this.options = options ?? new ServerOptions();
             this.rng = rng ?? new SystemRandomSource();
             this.accounts = accounts ?? new AccountBook();
             this.stats = stats ?? new StatsBook();
+            this.suggestions = suggestions ?? NoSuggestions.Instance;
         }
 
         public int RoomCount => rooms.Count;
@@ -225,6 +236,7 @@ namespace Fodinha.Server
                 case Protocol.ToServer.RedeemCode: HandleRedeemCode(player, Protocol.Payload<CodeMsg>(env)); break;
                 case Protocol.ToServer.Chat: HandleChat(player, Protocol.Payload<ChatMsg>(env)); break;
                 case Protocol.ToServer.DeleteAccount: HandleDeleteAccount(player); break;
+                case Protocol.ToServer.Suggestion: HandleSuggestion(player, Protocol.Payload<SuggestionMsg>(env)); break;
                 default: SendError(link, ErrorCodes.BadMessage, "Tipo de mensagem desconhecido."); break;
             }
         }
@@ -298,12 +310,16 @@ namespace Fodinha.Server
                     g.NewAccounts.Count(now, options.NewAccountWindowSeconds);
                     g.Rewards.Count(now, Day);
                     g.CodeFailures.Count(now, Hour);
-                    if (g.NewAccounts.IsEmpty && g.Rewards.IsEmpty && g.CodeFailures.IsEmpty && now - g.LastSeen > Hour)
+                    g.Suggestions.Count(now, Day);
+                    if (g.NewAccounts.IsEmpty && g.Rewards.IsEmpty && g.CodeFailures.IsEmpty && g.Suggestions.IsEmpty && now - g.LastSeen > Hour)
                         addresses.Remove(kv.Key);
                 }
                 foreach (var kv in rewardsByAccount.ToList())
                     if (kv.Value.Count(now, Day) == 0) rewardsByAccount.Remove(kv.Key);
+                foreach (var kv in suggestionsByAccount.ToList())
+                    if (kv.Value.Day.Count(now, Day) == 0) suggestionsByAccount.Remove(kv.Key);
                 newAccountsGlobal.Count(now, options.NewAccountWindowSeconds);
+                suggestionsGlobal.Count(now, Day);
             }
         }
 
@@ -393,6 +409,7 @@ namespace Fodinha.Server
             player.Link = link;
             byLink[link] = player;
             awaitingHello.Remove(link);
+            player.Platform = Metric.NormalizePlatform(msg.platform);
             CountPlayer(player.Account, msg.platform);
 
             link.Send(Protocol.Encode(Protocol.ToClient.Welcome, new WelcomeMsg
@@ -422,6 +439,8 @@ namespace Fodinha.Server
             LeaveCurrentRoom(player);
             accounts.Delete(player.Account);
             rewardsByAccount.Remove(player.Id);
+            suggestionsByAccount.Remove(player.Account.Id);
+            suggestions.ForgetAccount(player.Account.Id);
             byToken.Remove(player.Token);
             stats.Add(Metric.DeletedAccounts);
             player.Link = null;
@@ -478,8 +497,53 @@ namespace Fodinha.Server
             }
             if (!accounts.Delete(account)) return false;
             rewardsByAccount.Remove(account.Id);
+            suggestionsByAccount.Remove(account.Id);
+            suggestions.ForgetAccount(account.Id);
             stats.Add(Metric.DeletedAccounts);
             return true;
+        }
+
+        /// <summary>
+        /// Sugestão do jogador: texto limpo, guardada para o dono ler no painel (ninguém mais vê). Limites contra
+        /// quem tenta lotar o banco: uma a cada 30 s, 5 por conta e 20 por rede a cada 24 h.
+        /// </summary>
+        private void HandleSuggestion(Player player, SuggestionMsg msg)
+        {
+            string text = SuggestionText.Clean(msg?.text);
+            if (text.Length < SuggestionText.MinLength)
+            {
+                player.SendError(ErrorCodes.Suggestion, "Escreva um pouco mais para a gente entender a sua ideia.");
+                return;
+            }
+            var guard = GuardFor(player.Link);
+            if (!suggestionsByAccount.TryGetValue(player.Account.Id, out var mine))
+                suggestionsByAccount[player.Account.Id] = mine = new SuggestionQuota();
+            if (now - mine.Last < options.SuggestionCooldownSeconds)
+            {
+                player.SendError(ErrorCodes.TooMany, "Espere um pouquinho antes de mandar outra sugestão.");
+                return;
+            }
+            if (mine.Day.Count(now, Day) >= options.MaxSuggestionsPerAccountPerDay ||
+                guard.Suggestions.Count(now, Day) >= options.MaxSuggestionsPerAddressPerDay ||
+                suggestionsGlobal.Count(now, Day) >= options.MaxSuggestionsPerDay)
+            {
+                player.SendError(ErrorCodes.TooMany, "Você já mandou várias sugestões hoje. Obrigado! Mande as próximas amanhã.");
+                return;
+            }
+            mine.Last = now;
+            mine.Day.Add(now);
+            guard.Suggestions.Add(now);
+            suggestionsGlobal.Add(now);
+            suggestions.Add(new Suggestion
+            {
+                AccountId = player.Account.Id,
+                Name = player.Name ?? "",
+                Text = text,
+                Platform = player.Platform ?? "outro",
+                CreatedAt = DateTime.UtcNow
+            });
+            stats.Add(Metric.Suggestions);
+            player.Send(Protocol.Encode(Protocol.ToClient.SuggestionReceived));
         }
 
         /// <summary>Painel: contas diferentes que jogaram hoje (no total e por plataforma) e o pico de conectados.</summary>
@@ -1172,6 +1236,7 @@ namespace Fodinha.Server
             public string Id;
             public string Token;
             public string Name;
+            public string Platform;   // de onde joga (vai junto com as sugestões)
             public IClientLink Link;
             public Room Room;
             public double DisconnectedAt;
@@ -1183,6 +1248,13 @@ namespace Fodinha.Server
 
             public void SendError(string code, string message) =>
                 Send(Protocol.Encode(Protocol.ToClient.Error, new ErrorMsg { code = code, message = message }));
+        }
+
+        /// <summary>Sugestões de uma conta nas últimas 24 h e a hora da última (intervalo mínimo entre duas).</summary>
+        private sealed class SuggestionQuota
+        {
+            public readonly SlidingCounter Day = new SlidingCounter();
+            public double Last = double.NegativeInfinity;
         }
 
         internal sealed class Member

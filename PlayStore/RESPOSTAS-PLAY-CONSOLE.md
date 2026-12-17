@@ -18,7 +18,7 @@ https://fodinha-server-0ccs.onrender.com/privacidade
 - **Linguagem imprópria / vulgar: Sim, leve.** O nome tradicional do jogo ("Fodinha") vem de um palavrão. As mensagens prontas não têm palavrão.
 - **Jogo de azar simulado: Sim.** Explicação, se pedirem: partidas podem "valer" moedas fictícias, que não se compram, não se vendem e não viram dinheiro.
 - Jogo de azar com dinheiro real: **Não**.
-- Os usuários interagem entre si? **Sim** (partidas online e 16 mensagens prontas; não há chat livre, nem troca de fotos, áudio ou links).
+- Os usuários interagem entre si? **Sim** (partidas online e 16 mensagens prontas; não há chat livre, nem troca de fotos, áudio ou links). A caixa de sugestões vai só para você, então não conta como interação entre usuários.
 - Compartilha localização com outros usuários? Não.
 - Compras digitais? **Não** (hoje não vende nada).
 - Acesso irrestrito à internet (navegador dentro do app)? Não.
@@ -43,6 +43,7 @@ A classificação sai automática; o esperado é algo como 12 anos, ou 14 anos n
 |---|---|---|---|---|
 | Informações pessoais › **Nome** (o apelido) | Sim | Não | Opcional | Funcionalidade do app; Gerenciamento da conta |
 | Atividade no app › **Outras ações** (moedas, partidas, vitórias, itens) | Sim | Não | Obrigatório | Funcionalidade do app |
+| Atividade no app › **Outro conteúdo gerado pelo usuário** (as sugestões escritas em Configurações › Enviar sugestão) | Sim | Não | Opcional | Funcionalidade do app; Análise |
 | **IDs do dispositivo ou outros** (código da conta + ID de publicidade usado pelo AdMob) | Sim | Sim | Obrigatório | Funcionalidade do app; Gerenciamento da conta; Publicidade ou marketing; Prevenção de fraudes e segurança; Análise |
 | Local › **Local aproximado** (pelo IP, usado pelo AdMob) | Sim | Sim | Obrigatório | Publicidade ou marketing; Análise; Prevenção de fraudes e segurança |
 | Atividade no app › **Interações no app** (com os anúncios, pelo AdMob) | Sim | Sim | Obrigatório | Publicidade ou marketing; Análise |
@@ -50,7 +51,7 @@ A classificação sai automática; o esperado é algo como 12 anos, ou 14 anos n
 
 As linhas "pelo AdMob" seguem a orientação do próprio Google para quem usa o AdMob: https://developers.google.com/admob/android/privacy/play-data-disclosure
 
-Não marque: e-mail, telefone, endereço, fotos, contatos, localização precisa, informações financeiras, saúde, mensagens.
+Não marque: e-mail, telefone, endereço, fotos, contatos, localização precisa, informações financeiras, saúde, mensagens. (As sugestões entram em "Outro conteúdo gerado pelo usuário", não em "Mensagens": vão só para você, nenhum jogador manda texto para outro.)
 
 ## 7. Exclusão de conta
 - O app permite criar conta? **Sim** (a conta é criada automaticamente).

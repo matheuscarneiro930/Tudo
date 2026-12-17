@@ -66,6 +66,7 @@ namespace Fodinha.Server
         public readonly SlidingCounter NewAccounts = new SlidingCounter();
         public readonly SlidingCounter Rewards = new SlidingCounter();
         public readonly SlidingCounter CodeFailures = new SlidingCounter();
+        public readonly SlidingCounter Suggestions = new SlidingCounter();
         public double LastSeen;
     }
 

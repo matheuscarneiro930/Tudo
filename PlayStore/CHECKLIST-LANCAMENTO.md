@@ -58,5 +58,11 @@ Render › fodinha-server › **Environment** › Add variable:
 - [ ] Dinheiro do AdMob = renda do exterior. Recolha pelo **Carnê-Leão** todo mês (e-CAC) e declare no imposto anual. Na dúvida, um contador resolve em uma consulta.
 - [ ] Busque "Fodinha" e "Fodinha Online" em https://busca.inpi.gov.br (grátis) para conferir que ninguém registrou.
 
+## Toda semana (5 min)
+- [ ] Abra o painel (https://fodinha-server-0ccs.onrender.com/painel) › **Sugestões dos jogadores** › **Baixar todas (planilha)**. Abre direto no Excel ou no Google Planilhas.
+  - Denúncia de apelido ofensivo? Toque em "conta …" na sugestão: o painel já procura a conta para você excluir.
+  - Apague as que já resolveu ou que são spam ("Apagar").
+  - As sugestões somem sozinhas depois de 12 meses e quando o jogador exclui a conta.
+
 ## Toda nova versão
 Me peça: eu subo o número da versão, gero o .aab novo e você só envia no Play Console.

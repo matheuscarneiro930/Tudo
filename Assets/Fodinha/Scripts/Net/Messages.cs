@@ -70,6 +70,15 @@ namespace Fodinha.Net
         public string code;
     }
 
+    /// <summary>Sugestão para o jogo (Configurações → Enviar sugestão). Texto livre, só o dono do jogo lê.</summary>
+    public sealed class SuggestionMsg
+    {
+        public const int MaxLength = SuggestionLimits.MaxLength;
+        public const int MinLength = SuggestionLimits.MinLength;
+
+        public string text;
+    }
+
     public sealed class AvatarMsg
     {
         public string avatar;

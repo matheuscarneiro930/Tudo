@@ -14,18 +14,34 @@
 
 **Resultado:** cada jogador ativo por dia rende cerca de **R$ 0,60 a R$ 0,90 por mês**.
 
-Para o número de jogadores, usei como comparação jogos de cartas brasileiros parecidos na Play Store:
+### Como foram os jogos parecidos (números de sites que estimam lojas, não oficiais)
 
-- Pontinho e Cacheta (Bodega): cerca de 320 mil e 180 mil instalações acumuladas ([Pontinho](https://appgoblin.info/apps/com.tobias.pontinho), [Cacheta](https://appgoblin.info/apps/com.tobias.cacheta)).
-- Os truco grandes falam em milhões de jogadores ([Truco Brasil](https://apps.apple.com/BR/app/id1123052458)).
-
-Em jogos assim, os jogadores ativos por dia costumam ficar em torno de 5% das instalações acumuladas.
-
-| Cenário (após cerca de 6 meses) | Downloads | Ativos por dia (Android) | Ganho com anúncios por mês |
+| Jogo | Instalações | Como está hoje | O que ensina |
 |---|---|---|---|
-| Devagar (só amigos e família) | 3 mil | ~150 | R$ 90 a 140 |
-| **Realista** (WhatsApp + busca "fodinha" na loja) | 20 mil | ~1.000 | **R$ 600 a 900** |
-| Muito bom (vira "a" Fodinha da Play Store) | 100 mil | ~5.000 | R$ 3.000 a 4.500 |
+| Pontinho (Bodega) | ~319 mil no total | ~290 novas por mês, "estável" | Jogo de cartas brasileiro chega a centenas de milhares, mas para de crescer sem novidade e divulgação ([AppGoblin](https://appgoblin.info/apps/com.tobias.pontinho)) |
+| Cacheta (Bodega) | ~180 mil no total | ~60 novas por mês | Mesmo padrão ([AppGoblin](https://appgoblin.info/apps/com.tobias.cacheta)) |
+| Truco Brasil | 1 milhão+ (diz ter 4 milhões de jogadores) | ativo | O teto de um jogo tradicional brasileiro bem divulgado ([App Store](https://apps.apple.com/BR/app/id1123052458)) |
+| Buraco Jogatina | ~16 milhões no total | ~40 mil novas por mês | Empresa grande, com marketing pago. Não é a nossa comparação ([AppBrain](https://www.appbrain.com/app/buraco-canasta-jogatina-card-games-for-free/com.jogatina.buraco)) |
+| "Fodinha: Jogo de Cartas" (outro desenvolvedor) | 100+ | — | **A busca "fodinha" na Play Store está praticamente vazia**: dá para ser "o" Fodinha da loja ([Google Play](https://play.google.com/store/apps/details?id=br.app.fodinha)) |
+
+Jogos de cartas seguram jogadores melhor que a média dos jogos (estudos da GameAnalytics). Usei: 35% voltam no dia seguinte, 7% ainda jogam depois de 1 mês e cerca de 2% depois de 1 ano.
+
+### Previsão mês a mês (1º ano, só anúncios no Android)
+
+| Cenário | Mês 1 | Mês 3 | Mês 6 | Mês 12 | **Total do 1º ano** |
+|---|---|---|---|---|---|
+| Devagar (só amigos e família, ~300 instalações por mês, como o Pontinho hoje) | R$ 30–50 | R$ 50–70 | R$ 60–90 | R$ 85–130 | **R$ 750 a 1.100** |
+| **Realista** (WhatsApp + evento semanal + busca "fodinha"; 1.500 subindo para 4 mil instalações por mês) | R$ 120–180 | R$ 280–420 | R$ 540–810 | R$ 960–1.430 | **R$ 6.700 a 10.000** |
+| Muito bom (vídeo que viraliza; até 15 mil instalações por mês) | R$ 230–350 | R$ 1.000–1.500 | R$ 2.350–3.500 | R$ 3.800–5.700 | **R$ 27 mil a 41 mil** |
+
+Jogadores ativos por dia no mês 12: ~140 (devagar), ~1.600 (realista), ~6.300 (muito bom). Instalações no fim do ano: ~3.750, ~37 mil e ~150 mil.
+
+**O que decide o cenário não é o jogo, é a divulgação.** Fodinha se joga em grupo: cada pessoa que chama a turma para uma sala traz de 3 a 8 jogadores. Por isso o convite pelo WhatsApp e o horário marcado valem mais que qualquer anúncio pago.
+
+**Lembretes práticos:**
+
+- O AdMob só paga quando junta US$ 100 (cerca de R$ 550). No cenário devagar, o primeiro pagamento leva uns 6 meses.
+- Lucro do 1º ano, já tirando os custos (cerca de R$ 640): devagar, de R$ 100 a 500; realista, de R$ 6 mil a 9.400; muito bom, de R$ 26 mil a 39 mil (aí o servidor precisa de um plano maior).
 
 **Custos por mês:**
 
@@ -33,7 +49,7 @@ Em jogos assim, os jogadores ativos por dia costumam ficar em torno de 5% das in
 - Banco Neon: grátis até 0,5 GB.
 - Play Console: US$ 25 uma vez só.
 
-**Somando os extras da lista abaixo** (tirar anúncios + mediação), o cenário realista vai para algo como **R$ 1.000 a 1.400 por mês**.
+**Somando os extras da lista abaixo** (tirar anúncios + mediação), o cenário realista no mês 12 vai para algo como **R$ 1.300 a 2.300 por mês**.
 
 ## O que mais aumenta o faturamento (sem risco legal)
 
@@ -68,4 +84,6 @@ Em jogos assim, os jogadores ativos por dia costumam ficar em torno de 5% das in
 7. **Desafio diário** (ex.: "acerte 3 apostas seguidas") com moedas fictícias de prêmio: aumenta a volta no dia seguinte. *Posso implementar.*
    - Sem prêmio por tempo de jogo, para não esbarrar no ECA Digital.
 8. **Responda todos os comentários da loja**, principalmente os ruins. O Google mostra isso e as pessoas confiam mais.
+   - Use a caixa de sugestões do jogo: quando fizer algo que pediram, escreva nas novidades da versão "Vocês pediram, a gente fez: …". Quem sugeriu volta e conta para os amigos.
+   - Quem reclama pela caixa de sugestões reclama menos com nota 1 na loja.
 9. **Abrir para outros países de língua portuguesa** (Portugal, Angola, Moçambique) depois do Brasil: custa só marcar os países no Play Console.

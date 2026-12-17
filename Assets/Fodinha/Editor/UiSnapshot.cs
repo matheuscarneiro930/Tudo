@@ -159,6 +159,21 @@ namespace Fodinha.EditorTools
                 menu.ShowPage(Fodinha.Game.Menu.MenuScreen.Page.CreateRoom);
                 menu.RoomRules.Load(Fodinha.Core.RuleSet.CreateDefault(), 8, false, 0);
             });
+
+            // Configurações → Enviar sugestão: vazia e com texto.
+            RenderToPng(Path.Combine(folder, "menu_5b_Sugestao_vazia.png"), width, height, root =>
+            {
+                var menu = UiKit.Rect("Menu", root).Fill().gameObject.AddComponent<Fodinha.Game.Menu.MenuScreen>();
+                menu.ShowPage(Fodinha.Game.Menu.MenuScreen.Page.Settings);
+                menu.ShowSuggestionDialog();
+            });
+            RenderToPng(Path.Combine(folder, "menu_5c_Sugestao_texto.png"), width, height, root =>
+            {
+                var menu = UiKit.Rect("Menu", root).Fill().gameObject.AddComponent<Fodinha.Game.Menu.MenuScreen>();
+                menu.ShowPage(Fodinha.Game.Menu.MenuScreen.Page.Settings);
+                menu.ShowSuggestionDialog();
+                menu.SuggestionField.text = "Seria legal ter um torneio toda sexta à noite, valendo moedas, com ranking só da semana.\n\nE um modo de 2 contra 2!";
+            });
         }
 
         /// <summary>Monta um Canvas que desenha numa textura, deixa <paramref name="build"/> preencher e salva o PNG.</summary>

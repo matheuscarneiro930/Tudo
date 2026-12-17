@@ -8,6 +8,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
 using Fodinha.Hosting;
+using Fodinha.Net;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
@@ -224,6 +225,62 @@ namespace Fodinha.Server.Tests
         }
 
         [Test]
+        public async Task Sugestoes_ChegamPeloJogo_AparecemNoPainel_BaixamNaPlanilha_EApagam()
+        {
+            var store = app.Services.GetRequiredService<ISuggestionStore>();
+            const string text = "<script>alert(1)</script> ideia boa";
+            await Host.Query(core =>
+            {
+                var c = new FakeClient(core, "Sugeridor").Hello(platform: "android");
+                c.Do(Protocol.ToServer.Suggestion, new SuggestionMsg { text = text });
+                return c.SuggestionsReceived;
+            });
+
+            // A fila em segundo plano grava no banco.
+            Suggestion mine = null;
+            for (int i = 0; i < 100 && mine == null; i++)
+            {
+                mine = (await store.ListAsync(0)).FirstOrDefault(s => s.Name == "Sugeridor");
+                if (mine == null) await Task.Delay(50);
+            }
+            Assert.That(mine, Is.Not.Null, "A sugestão chegou ao banco.");
+            Assert.That(mine.Text, Is.EqualTo(text));
+            Assert.That(mine.Platform, Is.EqualTo("android"));
+
+            // No painel: aparece, sem virar código na página.
+            string html = await (await http.SendAsync(Req(HttpMethod.Get, Dashboard.Path))).Content.ReadAsStringAsync();
+            Assert.That(html, Does.Contain("Sugestões dos jogadores"));
+            Assert.That(html, Does.Contain("&lt;script&gt;alert(1)&lt;/script&gt; ideia boa"));
+            Assert.That(html, Does.Not.Contain("<script>alert(1)"));
+            Assert.That(html, Does.Contain(Dashboard.Path + "/sugestoes.csv"));
+
+            // Planilha: só com a senha.
+            Assert.That((await http.SendAsync(Req(HttpMethod.Get, Dashboard.Path + "/sugestoes.csv", password: null))).StatusCode,
+                        Is.EqualTo(HttpStatusCode.Unauthorized));
+            var csvRes = await http.SendAsync(Req(HttpMethod.Get, Dashboard.Path + "/sugestoes.csv"));
+            Assert.That(csvRes.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            Assert.That(csvRes.Content.Headers.ContentType.MediaType, Is.EqualTo("text/csv"));
+            Assert.That(csvRes.Content.Headers.ContentDisposition.ToString(), Does.Contain("fodinha-sugestoes-"));
+            Assert.That(csvRes.Headers.CacheControl?.NoStore, Is.True, "Planilha não fica guardada em cache.");
+            string csv = Encoding.UTF8.GetString(await csvRes.Content.ReadAsByteArrayAsync());
+            Assert.That(csv, Does.Contain(";Sugeridor;" + mine.AccountId + ";App Android;" + text));
+
+            // Apagar: só pelo próprio painel.
+            HttpRequestMessage Delete(string origin)
+            {
+                var r = Req(HttpMethod.Post, Dashboard.Path + "/apagar-sugestao");
+                if (origin != null) r.Headers.TryAddWithoutValidation("Origin", origin);
+                r.Content = new FormUrlEncodedContent(new Dictionary<string, string> { ["id"] = mine.Id.ToString() });
+                return r;
+            }
+            Assert.That((await http.SendAsync(Delete("https://site-malicioso.example"))).StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+            Assert.That((await store.ListAsync(0)).Any(s => s.Id == mine.Id), Is.True);
+            var ok = await http.SendAsync(Delete(baseUrl));
+            Assert.That(Uri.UnescapeDataString(ok.Headers.Location.ToString()), Does.Contain("apagada"));
+            Assert.That((await store.ListAsync(0)).Any(s => s.Id == mine.Id), Is.False);
+        }
+
+        [Test]
         public async Task Restaurar_ArquivoInvalido_NaoMexeEmNada()
         {
             await Host.Query(core => core.Accounts.Create("p-inval", "t-inval", "Inval"));
@@ -348,7 +405,14 @@ namespace Fodinha.Server.Tests
                 new BackupInfo { Name = StatsBook.DayOf(utc.AddDays(-1)).ToString("yyyy-MM-dd"), CreatedAt = utc.AddDays(-1), Accounts = 1251, Bytes = 177_000 }
             };
             var now = new Dashboard.Now { Connected = 23, Rooms = 6, Matches = 4, Humans = 11, Accounts = 1284 };
-            System.IO.File.WriteAllText(path, Dashboard.Page(stats, now, backups, null, null), Encoding.UTF8);
+            var box = new Dashboard.SuggestionPanel { Total = 3 };
+            box.Latest.Add(new Suggestion { Id = 3, AccountId = "p1a2b3c4", Name = "Bia", Platform = "android", CreatedAt = DateTime.UtcNow.AddMinutes(-20),
+                                            Text = "Seria legal ter um torneio toda sexta à noite, valendo moedas, com ranking só da semana.\n\nE um modo de 2 contra 2!" });
+            box.Latest.Add(new Suggestion { Id = 2, AccountId = "p9f8e7d6", Name = "Zé", Platform = "site-pc", CreatedAt = DateTime.UtcNow.AddHours(-5),
+                                            Text = "Deixa escolher a cor do verso da carta." });
+            box.Latest.Add(new Suggestion { Id = 1, AccountId = "p5e5e5e5", Name = "Tião", Platform = "site-iphone", CreatedAt = DateTime.UtcNow.AddDays(-1),
+                                            Text = "O apelido 'xxx' na sala ABC234 é ofensivo." });
+            System.IO.File.WriteAllText(path, Dashboard.Page(stats, now, backups, null, null, null, null, box), Encoding.UTF8);
         }
     }
 }

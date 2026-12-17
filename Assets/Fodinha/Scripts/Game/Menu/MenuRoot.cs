@@ -50,6 +50,7 @@ namespace Fodinha.Game.Menu
             screen.PrivacyRequested += () => Application.OpenURL(GamePrefs.PrivacyUrl);
             screen.TermsRequested += () => Application.OpenURL(GamePrefs.TermsUrl);
             screen.DeleteAccountRequested += () => WithOnline(h => h.DeleteAccount(screen));
+            screen.SuggestionRequested += text => WithOnline(h => h.SendSuggestion(screen, text));
             OnlineHandler?.OnMenuOpened(screen);
 
             // Primeira vez (ou termos novos): aceitar os Termos e a Privacidade antes de jogar.
@@ -112,5 +113,7 @@ namespace Fodinha.Game.Menu
         void RedeemCode(MenuScreen screen, string code);
         /// <summary>Excluir a conta do jogador (já confirmado na tela).</summary>
         void DeleteAccount(MenuScreen screen);
+        /// <summary>Sugestão escrita pelo jogador (vai só para o dono do jogo).</summary>
+        void SendSuggestion(MenuScreen screen, string text);
     }
 }

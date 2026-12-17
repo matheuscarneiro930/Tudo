@@ -206,6 +206,15 @@ namespace Fodinha.Online.Tests
         }
 
         [Test]
+        public void SugestaoRecebida_Avisa()
+        {
+            int received = 0;
+            client.SuggestionReceived += () => received++;
+            client.Dispatch(Protocol.Encode(Protocol.ToClient.SuggestionReceived));
+            Assert.That(received, Is.EqualTo(1));
+        }
+
+        [Test]
         public void Perfil_AtualizaSaldo_ERanking()
         {
             ProfileMsg got = null;

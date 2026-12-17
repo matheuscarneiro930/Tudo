@@ -335,6 +335,8 @@ namespace Fodinha.Game.Menu
 
             var how = UiKit.Button("ComoJogar", content, "Como jogar", () => ShowPage(Page.HowToPlay), Palette.ButtonSecondary, Palette.Text, 40);
             UiControls.SetHeight(how, 104f);
+            var suggest = UiKit.Button("Sugestao", content, "Enviar sugestão", ShowSuggestionDialog, Palette.ButtonSecondary, Palette.Accent, 40);
+            UiControls.SetHeight(suggest, 104f);
 
             BuildVipSection(content);
 
