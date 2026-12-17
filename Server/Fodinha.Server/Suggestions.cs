@@ -177,6 +177,7 @@ namespace Fodinha.Server
     public sealed class PostgresSuggestionStore : ISuggestionStore
     {
         private readonly string connectionString;
+        private readonly SemaphoreSlim tableGate = new SemaphoreSlim(1, 1);
         private volatile bool ready;
 
         public PostgresSuggestionStore(string databaseUrl)
@@ -187,9 +188,26 @@ namespace Fodinha.Server
         private async Task<NpgsqlConnection> OpenAsync(CancellationToken ct)
         {
             var conn = new NpgsqlConnection(connectionString);
-            await conn.OpenAsync(ct);
-            if (!ready)
+            try
             {
+                await conn.OpenAsync(ct);
+                if (!ready) await EnsureTableAsync(conn, ct);
+                return conn;
+            }
+            catch
+            {
+                await conn.DisposeAsync(); // não deixa a conexão presa se o banco falhar
+                throw;
+            }
+        }
+
+        /// <summary>Cria a tabela na primeira vez (uma de cada vez: duas criações juntas dariam erro no Postgres).</summary>
+        private async Task EnsureTableAsync(NpgsqlConnection conn, CancellationToken ct)
+        {
+            await tableGate.WaitAsync(ct);
+            try
+            {
+                if (ready) return;
                 const string sql = @"
 create table if not exists suggestions (
   id bigserial primary key,
@@ -204,7 +222,10 @@ create index if not exists suggestions_account on suggestions (account_id);";
                 await cmd.ExecuteNonQueryAsync(ct);
                 ready = true;
             }
-            return conn;
+            finally
+            {
+                tableGate.Release();
+            }
         }
 
         public async Task AddAsync(Suggestion s, CancellationToken ct = default)
