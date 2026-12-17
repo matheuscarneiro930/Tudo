@@ -38,23 +38,43 @@ namespace Fodinha.EditorTools
         }
 
         public const string AndroidOutput = "Builds/Android/FodinhaOnline.apk";
-        public const string Version = "0.1.0";
-        public const int VersionCode = 1;
+        public const string Version = "1.0.0";
+        /// <summary>Sobe 1 a cada pacote enviado para a Play Store (ela recusa número repetido).</summary>
+        public const int VersionCode = 2;
 
         /// <summary>
-        /// APK para instalar direto no celular (assinado com a chave de depuração; para a Play Store será preciso
-        /// uma chave própria e o formato .aab).
+        /// APK para instalar direto no celular (assinado com a chave de depuração). Para a Play Store, use
+        /// <see cref="BuildPlayStore"/>.
         ///   -executeMethod Fodinha.EditorTools.BuildTool.BuildAndroid
         /// </summary>
         [MenuItem("Fodinha/Gerar APK Android")]
         public static void BuildAndroid()
+        {
+            if (!PrepareAndroid()) { if (Application.isBatchMode) EditorApplication.Exit(1); return; }
+            EditorUserBuildSettings.buildAppBundle = false;
+
+            var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
+            string output = ArgValue("-buildOutput") ?? AndroidOutput;
+            Directory.CreateDirectory(Path.GetDirectoryName(output));
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = scenes,
+                locationPathName = output,
+                target = BuildTarget.Android,
+                options = BuildOptions.None
+            });
+            Report(report);
+        }
+
+        /// <summary>Configuração comum do APK e do pacote da Play Store (ferramentas, AdMob, versão, IL2CPP 64 e 32 bits).</summary>
+        private static bool PrepareAndroid()
         {
             ProjectConfigurator.Apply();
             SceneBuilder.UpdateBuildSettings();
 
             if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
                 EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
-            if (!ValidateScenes()) { if (Application.isBatchMode) EditorApplication.Exit(1); return; }
+            if (!ValidateScenes()) return false;
 
             // Usa as ferramentas Android instaladas junto com o Unity (módulos do Hub).
             string androidPlayer = Path.Combine(EditorApplication.applicationContentsPath, "PlaybackEngines", "AndroidPlayer");
@@ -75,21 +95,78 @@ namespace Fodinha.EditorTools
             PlayerSettings.SetScriptingBackend(android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel25;
+            PlayerSettings.Android.targetSdkVersion = (AndroidSdkVersions)PlayTargetSdk;
             PlayerSettings.Android.forceInternetPermission = true;
             PlayerSettings.SetManagedStrippingLevel(android, ManagedStrippingLevel.Minimal);
-            EditorUserBuildSettings.buildAppBundle = false;
+            return true;
+        }
 
-            var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
-            string output = ArgValue("-buildOutput") ?? AndroidOutput;
-            Directory.CreateDirectory(Path.GetDirectoryName(output));
-            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+        /// <summary>Pacote da Play Store (.aab assinado com a chave de envio). Fica fora do git, em Builds/PlayStore.</summary>
+        public const string PlayStoreOutput = "Builds/PlayStore/FodinhaOnline-" + Version + ".aab";
+
+        /// <summary>
+        /// Pasta da chave de envio da Play Store: fora do projeto (nunca vai para o git), sincronizada pelo OneDrive.
+        /// Dentro: upload.keystore e senha.txt (uma linha). Outra pasta: variável FODINHA_KEYSTORE_DIR.
+        /// </summary>
+        public static string KeystoreDir =>
+            System.Environment.GetEnvironmentVariable("FODINHA_KEYSTORE_DIR") is string dir && dir.Length > 0
+                ? dir
+                : Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.UserProfile), "OneDrive", "Fodinha-chave-play");
+
+        public const string KeystoreAlias = "upload";
+
+        /// <summary>API exigida pelo Google Play para apps novos desde 31/08/2026 (Android 16).</summary>
+        public const int PlayTargetSdk = 36;
+
+        /// <summary>
+        /// Gera o .aab para a Play Store: mesmo jogo do APK, mas assinado com a chave de envio, Android 16 (API 36)
+        /// e em formato App Bundle. Linha de comando:
+        ///   -executeMethod Fodinha.EditorTools.BuildTool.BuildPlayStore
+        /// </summary>
+        [MenuItem("Fodinha/Gerar pacote da Play Store (.aab)")]
+        public static void BuildPlayStore()
+        {
+            string keystore = Path.Combine(KeystoreDir, "upload.keystore");
+            string passwordFile = Path.Combine(KeystoreDir, "senha.txt");
+            if (!File.Exists(keystore) || !File.Exists(passwordFile))
             {
-                scenes = scenes,
-                locationPathName = output,
-                target = BuildTarget.Android,
-                options = BuildOptions.None
-            });
-            Report(report);
+                Debug.LogError("[Fodinha] Chave de envio não encontrada em " + KeystoreDir + " (upload.keystore + senha.txt).");
+                if (Application.isBatchMode) EditorApplication.Exit(1);
+                return;
+            }
+            string password = File.ReadAllText(passwordFile).Trim();
+
+            if (!PrepareAndroid()) { if (Application.isBatchMode) EditorApplication.Exit(1); return; }
+            EditorUserBuildSettings.buildAppBundle = true;
+            PlayerSettings.Android.useCustomKeystore = true;
+            PlayerSettings.Android.keystoreName = keystore;
+            PlayerSettings.Android.keystorePass = password;
+            PlayerSettings.Android.keyaliasName = KeystoreAlias;
+            PlayerSettings.Android.keyaliasPass = password;
+            try
+            {
+                string output = ArgValue("-buildOutput") ?? PlayStoreOutput;
+                Directory.CreateDirectory(Path.GetDirectoryName(output));
+                var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+                {
+                    scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray(),
+                    locationPathName = output,
+                    target = BuildTarget.Android,
+                    options = BuildOptions.None
+                });
+                Report(report);
+            }
+            finally
+            {
+                // O caminho da chave e a senha não ficam gravados no projeto (que vai para o git).
+                PlayerSettings.Android.useCustomKeystore = false;
+                PlayerSettings.Android.keystoreName = "";
+                PlayerSettings.Android.keystorePass = "";
+                PlayerSettings.Android.keyaliasName = "";
+                PlayerSettings.Android.keyaliasPass = "";
+                EditorUserBuildSettings.buildAppBundle = false;
+                AssetDatabase.SaveAssets();
+            }
         }
 
         /// <summary>A versão web vai direto para o servidor, que a publica em "/".</summary>

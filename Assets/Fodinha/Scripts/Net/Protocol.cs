@@ -44,6 +44,8 @@ namespace Fodinha.Net
             public const string RedeemCode = "redeem_code";
             /// <summary>Mensagem pronta na partida (<see cref="ChatMsg"/>: só o número da mensagem).</summary>
             public const string Chat = "chat";
+            /// <summary>Excluir a própria conta (moedas, itens, vitórias e nome no ranking) para sempre.</summary>
+            public const string DeleteAccount = "delete_account";
         }
 
         /// <summary>Mensagens do servidor para o cliente.</summary>
@@ -60,6 +62,8 @@ namespace Fodinha.Net
             public const string Ranking = "ranking";
             /// <summary>Alguém da sala mandou uma mensagem pronta (<see cref="ChatDto"/>).</summary>
             public const string Chat = "chat";
+            /// <summary>A conta foi excluída: o app esquece o token (a próxima conexão cria uma conta nova).</summary>
+            public const string AccountDeleted = "account_deleted";
         }
 
         private static readonly JsonSerializerSettings Settings = new JsonSerializerSettings

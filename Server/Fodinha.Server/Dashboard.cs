@@ -171,7 +171,9 @@ namespace Fodinha.Server
                 try { list = await backups.Store.ListAsync(ctx.RequestAborted); }
                 catch (Exception e) { list = new List<BackupInfo>(); backupError = e.Message; }
                 string message = ctx.Request.Query["msg"];
-                return Results.Content(Page(stats, now, list, backupError, message), "text/html; charset=utf-8");
+                string search = ctx.Request.Query["busca"];
+                var found = string.IsNullOrWhiteSpace(search) ? null : await host.Query(core => core.FindAccounts(search));
+                return Results.Content(Page(stats, now, list, backupError, message, found, search), "text/html; charset=utf-8");
             });
 
             app.MapGet(Path + "/dados.json", (HttpContext ctx, StatsBook stats) =>
@@ -242,6 +244,22 @@ namespace Fodinha.Server
                     return Back("Arquivo recusado: " + e.Message + " Nada foi alterado.");
                 }
             });
+
+            // Moderação e pedidos por e-mail: exclui uma conta pelo código (achado na busca do painel).
+            app.MapPost(Path + "/excluir-conta", async (HttpContext ctx, GameHost host) =>
+            {
+                var deny = Deny(ctx);
+                if (deny != null) return deny;
+                if (!SameOrigin(ctx.Request)) return Results.StatusCode(403);
+                if (!ctx.Request.HasFormContentType) return Back("Pedido inválido.");
+                var form = await ctx.Request.ReadFormAsync(ctx.RequestAborted);
+                string id = form["conta"].ToString().Trim();
+                if (form["confirmar"].ToString().Trim().ToUpperInvariant() != "EXCLUIR")
+                    return Back("Digite EXCLUIR para confirmar. Nada foi alterado.");
+                bool ok = await host.Query(core => core.AdminDeleteAccount(id));
+                return Back(ok ? "Conta " + id + " excluída (some do banco agora; das cópias de segurança em até " + BackupService.KeepDays + " dias)."
+                               : "Conta " + id + " não encontrada. Nada foi alterado.");
+            });
         }
 
         private static IResult Back(string message) => Results.Redirect(Path + "?msg=" + Uri.EscapeDataString(message));
@@ -271,7 +289,8 @@ namespace Fodinha.Server
         private static long SiteSum(DayStats d, string metric) =>
             d[metric + "_site-iphone"] + d[metric + "_site-android"] + d[metric + "_site-pc"];
 
-        internal static string Page(StatsBook stats, Now now, List<BackupInfo> backups, string backupError, string message)
+        internal static string Page(StatsBook stats, Now now, List<BackupInfo> backups, string backupError, string message,
+                                     List<ServerCore.AccountRow> found = null, string search = null)
         {
             var days = stats.Recent(30);
             var today = days[0];
@@ -378,6 +397,34 @@ namespace Fodinha.Server
             RestoreForm(sb, "<input type=\"file\" name=\"arquivo\" accept=\".gz,application/gzip\" required>");
             sb.Append("</details><p class=\"sub\">Restaurar volta moedas, itens e avatares das contas da cópia. Contas criadas depois dela continuam como estão. ")
               .Append("Antes de restaurar, o servidor guarda uma cópia de como estava (para desfazer).</p></section>");
+
+            // ---- contas: moderação (nome ofensivo denunciado) e pedidos de exclusão por e-mail
+            sb.Append("<section><h2>Procurar conta</h2>")
+              .Append("<form method=\"get\" action=\"").Append(Path).Append("\"><label>Nome (ou código) da conta")
+              .Append("<input name=\"busca\" autocomplete=\"off\" maxlength=\"40\" value=\"").Append(H(search)).Append("\"></label>")
+              .Append("<button class=\"btn\" type=\"submit\">Procurar</button></form>")
+              .Append("<p class=\"sub\">Use para denúncias de nome ofensivo e para pedidos de exclusão de quem já desinstalou o jogo. Excluir apaga moedas, itens, vitórias e o nome no ranking, para sempre.</p>");
+            if (found != null)
+            {
+                if (found.Count == 0) sb.Append("<p class=\"sub\">Nenhuma conta com esse nome.</p>");
+                else
+                {
+                    sb.Append("<div class=\"scroll\"><table><thead><tr><th>Conta</th><th class=\"n\">Moedas</th><th class=\"n\">Partidas</th><th>Desde</th><th></th></tr></thead><tbody>");
+                    foreach (var a in found)
+                    {
+                        sb.Append("<tr><td>").Append(H(a.Name)).Append(a.Online ? " <span class=\"sub\">(jogando agora)</span>" : "")
+                          .Append("<br><span class=\"sub\">código ").Append(H(a.Id)).Append("</span></td>")
+                          .Append("<td class=\"n\">").Append(N(a.Coins)).Append("</td><td class=\"n\">").Append(N(a.Games)).Append("</td><td>")
+                          .Append(a.CreatedAt.AddHours(StatsBook.UtcOffsetHours).ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)).Append("</td><td class=\"actions\">")
+                          .Append("<details><summary>Excluir</summary><form method=\"post\" action=\"").Append(Path).Append("/excluir-conta\">")
+                          .Append("<input type=\"hidden\" name=\"conta\" value=\"").Append(H(a.Id)).Append("\">")
+                          .Append("<label>Para confirmar, digite EXCLUIR<input name=\"confirmar\" autocomplete=\"off\" required></label>")
+                          .Append("<button class=\"btn danger\" type=\"submit\">Excluir conta</button></form></details></td></tr>");
+                    }
+                    sb.Append("</tbody></table></div>");
+                }
+            }
+            sb.Append("</section>");
 
             sb.Append("</main><div id=\"tip\" role=\"tooltip\" hidden></div><script>").Append(Script).Append("</script></body></html>");
             return sb.ToString();

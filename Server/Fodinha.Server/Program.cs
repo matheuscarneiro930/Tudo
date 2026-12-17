@@ -39,6 +39,17 @@ namespace Fodinha.Server
             throw new InvalidOperationException("Não foi possível carregar as contas do banco.", last);
         }
 
+        /// <summary>Códigos das contas excluídas (para restaurar cópia sem trazê-las de volta). Falha aqui não impede o servidor de subir.</summary>
+        private static System.Collections.Generic.List<string> LoadDeletedIds(IAccountStore store)
+        {
+            try { return store.LoadDeletedIdsAsync().GetAwaiter().GetResult(); }
+            catch (Exception e)
+            {
+                Console.WriteLine("[Fodinha] Falha ao carregar contas excluídas: " + e.Message);
+                return new System.Collections.Generic.List<string>();
+            }
+        }
+
         /// <summary>
         /// Monta o servidor. Porta: variável PORT (padrão 5080). Para testes, <paramref name="options"/> permite
         /// trocar o ritmo (ex.: sem pausas) e <paramref name="urls"/> a porta.
@@ -62,7 +73,8 @@ namespace Fodinha.Server
         }
 
         public static WebApplication BuildApp(string[] args, ServerOptions options = null, string urls = null, IAccountStore store = null,
-                                              AdMobVerifier verifier = null, IStatsStore statsStore = null, IBackupStore backupStore = null)
+                                              AdMobVerifier verifier = null, IStatsStore statsStore = null, IBackupStore backupStore = null,
+                                              LegalPages.Contact contact = null)
         {
             var builder = WebApplication.CreateBuilder(args);
             string port = Environment.GetEnvironmentVariable("PORT") ?? "5080";
@@ -101,6 +113,7 @@ namespace Fodinha.Server
             bool useDb = !string.IsNullOrWhiteSpace(databaseUrl);
             store ??= useDb ? new PostgresAccountStore(databaseUrl) : new MemoryAccountStore();
             var loaded = LoadAccounts(store);
+            var deletedIds = LoadDeletedIds(store);
 
             // Números do painel e cópias de segurança: no mesmo banco.
             statsStore ??= useDb ? new PostgresStatsStore(databaseUrl) : new MemoryStatsStore();
@@ -119,6 +132,7 @@ namespace Fodinha.Server
             builder.Services.AddSingleton(sp =>
             {
                 var book = new AccountBook(loaded);
+                book.DeletedIds.UnionWith(deletedIds);
                 var writer = sp.GetRequiredService<AccountWriter>();
                 book.Persist = writer.Enqueue;
                 return new ServerCore(sp.GetRequiredService<ServerOptions>(), null, book, stats);
@@ -174,6 +188,9 @@ namespace Fodinha.Server
                 }
             });
             app.UseRouting();
+
+            // Privacidade, termos, exclusão de conta, segurança para pais e app-ads.txt (Google Play, LGPD, ECA Digital).
+            LegalPages.Map(app, contact ?? LegalPages.Contact.FromEnvironment());
 
             app.MapGet("/info", () => "Fodinha Online - servidor no ar. Protocolo v" + Protocol.Version);
             // Mostra a quem pergunta o PRÓPRIO IP, como o servidor o enxerga (confere os limites por IP).

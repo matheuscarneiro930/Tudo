@@ -35,6 +35,9 @@ namespace Fodinha.Server
         /// <summary>Última vez que ganhou moedas por vídeo (só em memória; limita a frequência).</summary>
         [NonSerialized] public double LastRewardAt = double.NegativeInfinity;
 
+        /// <summary>Marca, na cópia enviada para gravação, que a conta foi excluída (o banco apaga a linha).</summary>
+        [NonSerialized] public bool Deleted;
+
         public Account Snapshot()
         {
             var copy = (Account)MemberwiseClone();
@@ -183,6 +186,24 @@ namespace Fodinha.Server
             return true;
         }
 
+        /// <summary>Contas excluídas pelo próprio jogador (só o código): uma restauração de cópia não as traz de volta.</summary>
+        public readonly HashSet<string> DeletedIds = new HashSet<string>();
+
+        /// <summary>
+        /// Exclui a conta a pedido do jogador: some da memória e do banco (moedas, itens, vitórias, nome no ranking).
+        /// O token antigo deixa de valer; se o aparelho voltar com ele, ganha uma conta nova.
+        /// </summary>
+        public bool Delete(Account a)
+        {
+            if (a?.Id == null || !byId.TryGetValue(a.Id, out var cur) || cur != a) return false;
+            byId.Remove(a.Id);
+            byTokenHash.Remove(a.TokenHash);
+            DeletedIds.Add(a.Id);
+            a.Deleted = true; // fim de partida/reembolso que ainda segurem a conta não a gravam de novo
+            Persist(a.Snapshot());
+            return true;
+        }
+
         /// <summary>Cópia de todas as contas (para a cópia de segurança).</summary>
         public List<Account> All() => byId.Values.Select(a => a.Snapshot()).ToList();
 
@@ -196,6 +217,7 @@ namespace Fodinha.Server
             foreach (var b in backup)
             {
                 if (b?.Id == null || b.TokenHash == null) { result.Skipped++; continue; }
+                if (DeletedIds.Contains(b.Id)) { result.Skipped++; continue; } // o jogador pediu para apagar: não volta
                 byTokenHash.TryGetValue(b.TokenHash, out var holder);
                 if (byId.TryGetValue(b.Id, out var cur))
                 {
@@ -238,6 +260,7 @@ namespace Fodinha.Server
 
         private void Changed(Account a)
         {
+            if (a.Deleted) return;
             a.UpdatedAt = DateTime.UtcNow;
             Persist(a.Snapshot());
         }

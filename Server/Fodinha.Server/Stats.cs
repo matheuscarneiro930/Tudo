@@ -30,6 +30,7 @@ namespace Fodinha.Server
         public const string Chats = "mensagens";
         public const string ShopPurchases = "compras_loja";
         public const string Vip = "vip";
+        public const string DeletedAccounts = "contas_excluidas";
 
         /// <summary>Números que guardam o MAIOR valor do dia (não somam).</summary>
         public static bool IsPeak(string metric) => metric == PeakOnline;

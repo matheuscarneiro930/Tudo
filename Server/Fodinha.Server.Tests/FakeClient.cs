@@ -23,6 +23,7 @@ namespace Fodinha.Server.Tests
         public ProfileMsg Profile;
         public RankingMsg LastRanking;
         public WelcomeMsg Welcome;
+        public bool AccountDeleted;
         public int MatchUpdates;
         public readonly List<ChatDto> Chats = new List<ChatDto>();
 
@@ -63,6 +64,7 @@ namespace Fodinha.Server.Tests
                 case Protocol.ToClient.Profile: Profile = Protocol.Payload<ProfileMsg>(env); break;
                 case Protocol.ToClient.Ranking: LastRanking = Protocol.Payload<RankingMsg>(env); break;
                 case Protocol.ToClient.Chat: Chats.Add(Protocol.Payload<ChatDto>(env)); break;
+                case Protocol.ToClient.AccountDeleted: AccountDeleted = true; break;
             }
         }
 

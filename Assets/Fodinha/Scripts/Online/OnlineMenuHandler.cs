@@ -29,6 +29,7 @@ namespace Fodinha.Online
                 subscribed = true;
                 client.ProfileReceived += OnProfile;
                 client.RankingReceived += OnRanking;
+                client.AccountDeleted += OnAccountDeleted;
                 client.ConnectFailed += _ => { if (current != null) current.SetCoins(null, false); };
                 client.ErrorReceived += e =>
                 {
@@ -79,6 +80,20 @@ namespace Fodinha.Online
         {
             current = screen;
             OnlineClient.Instance.Send(Protocol.ToServer.RedeemCode, new CodeMsg { code = code });
+        }
+
+        public void DeleteAccount(MenuScreen screen)
+        {
+            current = screen;
+            OnlineClient.Instance.DeleteAccount();
+        }
+
+        private void OnAccountDeleted()
+        {
+            if (current == null) return;
+            current.SetCoins(null, false);
+            current.RefreshCosmetics();
+            current.ShowToast("Sua conta foi excluída. Se jogar de novo, começa uma conta nova.", 4.5f);
         }
 
         private void OnRanking(RankingMsg r)

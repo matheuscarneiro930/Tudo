@@ -224,6 +224,7 @@ namespace Fodinha.Server
                 case Protocol.ToServer.EquipItem: HandleEquip(player, Protocol.Payload<ItemMsg>(env)); break;
                 case Protocol.ToServer.RedeemCode: HandleRedeemCode(player, Protocol.Payload<CodeMsg>(env)); break;
                 case Protocol.ToServer.Chat: HandleChat(player, Protocol.Payload<ChatMsg>(env)); break;
+                case Protocol.ToServer.DeleteAccount: HandleDeleteAccount(player); break;
                 default: SendError(link, ErrorCodes.BadMessage, "Tipo de mensagem desconhecido."); break;
             }
         }
@@ -409,6 +410,76 @@ namespace Fodinha.Server
             }
             BroadcastRoom(room);
             if (room.InMatch) PublishMatch(room, force: true);
+        }
+
+        /// <summary>
+        /// Exclusão de conta pedida pelo jogador (exigência do Google Play): sai da sala, a conta some da memória e do
+        /// banco e a conexão é encerrada. O app esquece o token; se voltar, começa uma conta nova.
+        /// </summary>
+        private void HandleDeleteAccount(Player player)
+        {
+            var link = player.Link;
+            LeaveCurrentRoom(player);
+            accounts.Delete(player.Account);
+            rewardsByAccount.Remove(player.Id);
+            byToken.Remove(player.Token);
+            stats.Add(Metric.DeletedAccounts);
+            player.Link = null;
+            if (link == null) return;
+            byLink.Remove(link);
+            link.Send(Protocol.Encode(Protocol.ToClient.AccountDeleted));
+            link.Close();
+        }
+
+        /// <summary>Linha da busca de contas do painel (moderação e pedidos de exclusão por e-mail).</summary>
+        public sealed class AccountRow
+        {
+            public string Id;
+            public string Name;
+            public int Coins;
+            public int Games;
+            public int Wins;
+            public DateTime CreatedAt;
+            public DateTime UpdatedAt;
+            public bool Online;
+        }
+
+        /// <summary>Painel: contas cujo nome contém o texto (ou com esse código exato). No máximo <paramref name="max"/>.</summary>
+        public List<AccountRow> FindAccounts(string text, int max = 30)
+        {
+            text = (text ?? "").Trim();
+            if (text.Length == 0) return new List<AccountRow>();
+            var online = new HashSet<string>(byToken.Values.Where(p => p.Link != null && p.Account != null).Select(p => p.Account.Id));
+            return accounts.All()
+                .Where(a => a.Id == text || (a.Name ?? "").IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0)
+                .OrderByDescending(a => a.UpdatedAt)
+                .Take(max)
+                .Select(a => new AccountRow
+                {
+                    Id = a.Id, Name = a.Name, Coins = a.Coins, Games = a.Games, Wins = a.Wins,
+                    CreatedAt = a.CreatedAt, UpdatedAt = a.UpdatedAt, Online = online.Contains(a.Id)
+                })
+                .ToList();
+        }
+
+        /// <summary>
+        /// Painel: exclui a conta pelo código (denúncia de nome ofensivo ou pedido de exclusão de quem já desinstalou).
+        /// Se o dono estiver jogando, sai da sala e a conexão é encerrada, como na exclusão pelo próprio jogo.
+        /// </summary>
+        public bool AdminDeleteAccount(string id)
+        {
+            var account = accounts.FindById((id ?? "").Trim());
+            if (account == null) return false;
+            var player = byToken.Values.FirstOrDefault(p => p.Account == account);
+            if (player != null)
+            {
+                HandleDeleteAccount(player);
+                return true;
+            }
+            if (!accounts.Delete(account)) return false;
+            rewardsByAccount.Remove(account.Id);
+            stats.Add(Metric.DeletedAccounts);
+            return true;
         }
 
         /// <summary>Painel: contas diferentes que jogaram hoje (no total e por plataforma) e o pico de conectados.</summary>

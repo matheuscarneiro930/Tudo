@@ -189,6 +189,41 @@ namespace Fodinha.Server.Tests
         }
 
         [Test]
+        public async Task ProcurarEExcluirConta_ProtegidoEConfirmado_ENaoVoltaNaRestauracao()
+        {
+            var backups = app.Services.GetRequiredService<BackupService>();
+            await Host.Query(core => core.Accounts.Create("p-ofensa", "t-ofensa", "NomeFeioDemais"));
+            await backups.TakeAsync("teste-antes-de-excluir");
+
+            var search = await http.SendAsync(Req(HttpMethod.Get, Dashboard.Path + "?busca=feiodem"));
+            string html = await search.Content.ReadAsStringAsync();
+            Assert.That(html, Does.Contain("NomeFeioDemais"));
+            Assert.That(html, Does.Contain("p-ofensa"));
+
+            HttpRequestMessage Post(string confirm, string origin)
+            {
+                var r = Req(HttpMethod.Post, Dashboard.Path + "/excluir-conta");
+                if (origin != null) r.Headers.TryAddWithoutValidation("Origin", origin);
+                r.Content = new FormUrlEncodedContent(new Dictionary<string, string> { ["conta"] = "p-ofensa", ["confirmar"] = confirm });
+                return r;
+            }
+
+            Assert.That((await http.SendAsync(Post("EXCLUIR", "https://site-malicioso.example"))).StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+            var anon = Req(HttpMethod.Post, Dashboard.Path + "/excluir-conta", password: null);
+            Assert.That((await http.SendAsync(anon)).StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
+            await http.SendAsync(Post("sim", baseUrl));
+            Assert.That(await Host.Query(core => core.Accounts.FindById("p-ofensa") != null), Is.True, "Sem digitar EXCLUIR: nada muda.");
+
+            var ok = await http.SendAsync(Post("excluir", baseUrl));
+            Assert.That(Uri.UnescapeDataString(ok.Headers.Location.ToString()), Does.Contain("excluída"));
+            Assert.That(await Host.Query(core => core.Accounts.FindById("p-ofensa")), Is.Null);
+
+            // Restaurar a cópia de antes NÃO traz a conta excluída de volta (LGPD: excluída é excluída).
+            await backups.RestoreAsync(await backups.Store.GetAsync("teste-antes-de-excluir"));
+            Assert.That(await Host.Query(core => core.Accounts.FindById("p-ofensa")), Is.Null);
+        }
+
+        [Test]
         public async Task Restaurar_ArquivoInvalido_NaoMexeEmNada()
         {
             await Host.Query(core => core.Accounts.Create("p-inval", "t-inval", "Inval"));

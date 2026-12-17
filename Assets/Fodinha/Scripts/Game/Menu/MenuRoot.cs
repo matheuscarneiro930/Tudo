@@ -47,7 +47,13 @@ namespace Fodinha.Game.Menu
             screen.EquipRequested += item => WithOnline(h => h.EquipItem(screen, item), quiet: true);
             screen.VipCodeSubmitted += code => WithOnline(h => h.RedeemCode(screen, code));
             screen.InviteIosRequested += InviteIos;
+            screen.PrivacyRequested += () => Application.OpenURL(GamePrefs.PrivacyUrl);
+            screen.TermsRequested += () => Application.OpenURL(GamePrefs.TermsUrl);
+            screen.DeleteAccountRequested += () => WithOnline(h => h.DeleteAccount(screen));
             OnlineHandler?.OnMenuOpened(screen);
+
+            // Primeira vez (ou termos novos): aceitar os Termos e a Privacidade antes de jogar.
+            if (!GamePrefs.TermsAccepted) screen.ShowTermsNotice(() => GamePrefs.TermsAccepted = true);
         }
 
         public void Configure(MenuScreen menuScreen, string offlineSceneName)
@@ -104,5 +110,7 @@ namespace Fodinha.Game.Menu
         void EquipItem(MenuScreen screen, string itemId);
         /// <summary>Código VIP: conta sem anúncios.</summary>
         void RedeemCode(MenuScreen screen, string code);
+        /// <summary>Excluir a conta do jogador (já confirmado na tela).</summary>
+        void DeleteAccount(MenuScreen screen);
     }
 }

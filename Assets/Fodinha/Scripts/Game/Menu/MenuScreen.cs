@@ -47,6 +47,15 @@ namespace Fodinha.Game.Menu
         /// <summary>Botão "Convidar amigos iOS": compartilhar o link do site.</summary>
         public event Action InviteIosRequested;
 
+        /// <summary>Configurações: abrir a política de privacidade.</summary>
+        public event Action PrivacyRequested;
+
+        /// <summary>Configurações ou aviso de boas-vindas: abrir os termos de uso.</summary>
+        public event Action TermsRequested;
+
+        /// <summary>Configurações: excluir a conta (já confirmado pelo jogador).</summary>
+        public event Action DeleteAccountRequested;
+
         public Page CurrentPage { get; private set; } = Page.Home;
         public RulesEditor OfflineRules => offlineRules;
         public RulesEditor RoomRules => roomRules;
@@ -339,9 +348,46 @@ namespace Fodinha.Game.Menu
                 serverField.text = GamePrefs.HasCustomServer ? GamePrefs.ServerUrl : "";
             });
 
+            // Termos, privacidade e exclusão de conta (o Google Play exige privacidade e exclusão dentro do app).
+            var terms = UiKit.Button("Termos", content, "Termos de uso", () => TermsRequested?.Invoke(),
+                                     Palette.ButtonSecondary, Palette.Text, 36);
+            UiControls.SetHeight(terms, 96f);
+            var privacy = UiKit.Button("Privacidade", content, "Política de privacidade", () => PrivacyRequested?.Invoke(),
+                                       Palette.ButtonSecondary, Palette.Text, 36);
+            UiControls.SetHeight(privacy, 96f);
+            var delete = UiKit.Button("ExcluirConta", content, "Excluir minha conta", ConfirmDeleteAccount,
+                                      Palette.ButtonSecondary, Palette.Bad, 36);
+            UiControls.SetHeight(delete, 96f);
+
             var version = UiKit.Label("Versao", content, "Fodinha Online · versão " + Application.version, 30, Palette.TextMuted,
                                       TextAnchor.MiddleCenter, FontStyle.Normal);
             UiControls.SetHeight(version, 80f);
+        }
+
+        /// <summary>Texto do aviso de boas-vindas (Termos de uso + Política de privacidade + moeda não é dinheiro).</summary>
+        public const string TermsNotice =
+            "Ao jogar, você concorda com os Termos de uso e a Política de privacidade (em Configurações). " +
+            "As moedas do jogo são fictícias: não valem dinheiro, não se compram e não se sacam.";
+
+        /// <summary>
+        /// Aviso de boas-vindas que só some com "Aceitar e jogar". "Ler os termos" abre a página e o aviso volta.
+        /// </summary>
+        public void ShowTermsNotice(Action onAccepted)
+        {
+            UiControls.Confirm(safeRoot, "Bem-vindo ao Fodinha Online!", TermsNotice, "Aceitar e jogar", onAccepted,
+                "Ler os termos", () =>
+                {
+                    TermsRequested?.Invoke();
+                    ShowTermsNotice(onAccepted);
+                });
+        }
+
+        /// <summary>Pede confirmação antes de excluir: moedas, itens, vitórias e nome no ranking somem para sempre.</summary>
+        public void ConfirmDeleteAccount()
+        {
+            UiControls.Confirm(safeRoot, "Excluir sua conta?",
+                "Suas moedas, itens comprados, vitórias e seu nome no ranking serão apagados para sempre. Não dá para desfazer.",
+                "Excluir", () => DeleteAccountRequested?.Invoke());
         }
 
         private void BuildHowToPlay()

@@ -268,5 +268,72 @@ namespace Fodinha.Game.Tests
             Assert.That(GamePrefs.SanitizeName("NomeMuitoGrandeDemais"), Has.Length.EqualTo(GamePrefs.MaxNameLength));
             Assert.That(GamePrefs.SanitizeName("   "), Is.EqualTo(""));
         }
+
+        private Button FindButton(string name)
+        {
+            foreach (var b in menu.GetComponentsInChildren<Button>(true))
+                if (b.name == name) return b;
+            Assert.Fail("Botão " + name + " não encontrado.");
+            return null;
+        }
+
+        [Test]
+        public void Configuracoes_ExcluirConta_SoDepoisDeConfirmar()
+        {
+            menu.ShowPage(MenuScreen.Page.Settings);
+            int asked = 0;
+            menu.DeleteAccountRequested += () => asked++;
+
+            FindButton("ExcluirConta").onClick.Invoke();
+            Assert.That(asked, Is.EqualTo(0), "Primeiro pergunta.");
+            var dialog = menu.transform.Find("AreaSegura/Dialogo");
+            Assert.That(dialog, Is.Not.Null);
+            Assert.That(dialog.GetComponentInChildren<Text>(true).text + dialog.Find("Caixa/Mensagem").GetComponent<Text>().text, Does.Contain("para sempre"));
+            dialog.Find("Caixa/Confirmar").GetComponent<Button>().onClick.Invoke();
+            Assert.That(asked, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void Configuracoes_TemTermosEPrivacidade()
+        {
+            menu.ShowPage(MenuScreen.Page.Settings);
+            int terms = 0, privacy = 0;
+            menu.TermsRequested += () => terms++;
+            menu.PrivacyRequested += () => privacy++;
+            FindButton("Termos").onClick.Invoke();
+            FindButton("Privacidade").onClick.Invoke();
+            Assert.That(terms, Is.EqualTo(1));
+            Assert.That(privacy, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void AvisoDeTermos_LerOsTermos_AbreEVolta_AceitarFecha()
+        {
+            int accepted = 0, opened = 0;
+            menu.TermsRequested += () => opened++;
+            menu.ShowTermsNotice(() => accepted++);
+            var dialog = menu.transform.Find("AreaSegura/Dialogo");
+            Assert.That(dialog.Find("Caixa/Mensagem").GetComponent<Text>().text, Does.Contain("não valem dinheiro"));
+
+            dialog.Find("Caixa/Cancelar").GetComponent<Button>().onClick.Invoke(); // "Ler os termos"
+            Assert.That(opened, Is.EqualTo(1));
+            Assert.That(accepted, Is.EqualTo(0), "Ler não é aceitar: o aviso volta.");
+
+            Transform again = null;
+            foreach (Transform child in menu.transform.Find("AreaSegura"))
+                if (child.name == "Dialogo" && child.gameObject.activeSelf && child != dialog) again = child;
+            Assert.That(again, Is.Not.Null, "O aviso aparece de novo.");
+            again.Find("Caixa/Confirmar").GetComponent<Button>().onClick.Invoke();
+            Assert.That(accepted, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void Loja_AvisaQueMoedaNaoEhDinheiro()
+        {
+            menu.ShowPage(MenuScreen.Page.Shop);
+            var notice = menu.transform.Find("AreaSegura/Pagina_Shop/AvisoMoedas");
+            Assert.That(notice, Is.Not.Null);
+            Assert.That(notice.GetComponent<Text>().text, Does.Contain("não valem dinheiro"));
+        }
     }
 }

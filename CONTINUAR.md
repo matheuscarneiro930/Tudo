@@ -112,3 +112,12 @@ Você está recebendo o projeto **Fodinha Online** (Unity 6000.4.7f1 + C#, celul
   intervalo mínimo 8 s). Protocolo: chat {id} → chat {seat,id}. Servidor: `ServerCore.HandleChat` (ServerOptions.BotChat).
 - App: `Game/UI/QuickChatView` (botão de balão no canto do topo, quadro com as mensagens, balão em cima de quem falou,
   "Ver dos outros: SIM/NÃO" = GamePrefs.QuickChatOn). Sessões implementam `IQuickChatSession` (offline e online).
+
+## Play Store, leis e exclusão de conta (16/12/2026)
+- Pasta `PlayStore/`: `CHECKLIST-LANCAMENTO.md` (o que o dono faz), `RESPOSTAS-PLAY-CONSOLE.md` (formulários), `LISTAGEM.md` (textos da loja), `PROTECAO-LEGAL.md` (leitura das leis: ECA Digital, LGPD, CDC, Marco Civil, jogo de azar), `imagens/`.
+- Pacote da loja: `BuildTool.BuildPlayStore` → `Builds/PlayStore/FodinhaOnline-<versão>.aab` (App Bundle, API 36, assinado). A chave de envio fica FORA do git em `%USERPROFILE%\OneDrive\Fodinha-chave-play` (upload.keystore + senha.txt, alias "upload"; outra pasta: env FODINHA_KEYSTORE_DIR). O build limpa caminho/senha do ProjectSettings no fim. A cada envio à Play Store, suba `BuildTool.VersionCode`.
+- Exclusão de conta: `delete_account` → `ServerCore.HandleDeleteAccount` (sai da sala, apaga do banco, fecha a conexão; o app esquece o token). `AccountBook.DeletedIds` + tabela `deleted_accounts` (400 dias, só o código) impedem que restaurar cópia traga conta excluída de volta. Painel: "Procurar conta" + excluir pelo código (moderação/pedidos por e-mail).
+- Páginas legais em `LegalPages.cs`: /privacidade, /termos, /excluir-conta, /seguranca, /app-ads.txt. Contato e nome do responsável SÓ por env no Render: `CONTACT_EMAIL`, `LEGAL_NAME`. Mudou texto → mude `LegalPages.Version` e `GamePrefs.TermsVersion` (o aviso de boas-vindas reaparece).
+- Anúncios: sempre não personalizados (`npa=1`) e no máximo classificação "T" (ECA Digital arts. 22/26). Não tem caixinha "tenho 18 anos" (autodeclaração não vale como prova, art. 9). Público-alvo declarado: 16+.
+- Regra de ouro: NUNCA vender moedas por dinheiro enquanto houver partida valendo moedas (deixaria de ser moeda sem valor → risco de jogo de azar e de política do Google). Para faturar: tirar anúncios e itens cosméticos via Google Play Billing.
+- Se o dono abrir CNPJ: Marco Civil art. 15 passa a exigir guardar registros de acesso (IP + data/hora) por 6 meses — implementar e citar na /privacidade.

@@ -188,6 +188,24 @@ namespace Fodinha.Online.Tests
         }
 
         [Test]
+        public void ContaExcluida_EsqueceTokenEItens_EAvisa()
+        {
+            client.Dispatch(Protocol.Encode(Protocol.ToClient.Welcome, new WelcomeMsg { playerId = "p9", token = "tok-velho" }));
+            Fodinha.Game.GamePrefs.ApplyServerProfile(new List<string> { "mesa_azul" }, "mesa_azul", ShopCatalog.DefaultDeck, true);
+            int deleted = 0;
+            client.AccountDeleted += () => deleted++;
+
+            client.Dispatch(Protocol.Encode(Protocol.ToClient.AccountDeleted));
+
+            Assert.That(deleted, Is.EqualTo(1));
+            Assert.That(Fodinha.Game.GamePrefs.OnlineToken, Is.Empty, "A próxima conexão cria uma conta nova.");
+            Assert.That(client.PlayerId, Is.Null);
+            Assert.That(client.Profile, Is.Null);
+            Assert.That(Fodinha.Game.GamePrefs.NoAds, Is.False);
+            Assert.That(Fodinha.Game.GamePrefs.TableTheme, Is.EqualTo(ShopCatalog.DefaultTable));
+        }
+
+        [Test]
         public void Perfil_AtualizaSaldo_ERanking()
         {
             ProfileMsg got = null;

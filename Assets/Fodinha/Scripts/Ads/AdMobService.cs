@@ -60,6 +60,9 @@ namespace Fodinha.Ads
         {
             if (started) return;
             started = true;
+            // Proteção (ECA Digital, arts. 22 e 26, e LGPD): nada de anúncio por perfil (o jogo pode ter menores)
+            // e nada de anúncio mais "pesado" que o jogo (regra do Google Play): no máximo classificação Adolescente.
+            MobileAds.SetRequestConfiguration(new RequestConfiguration { MaxAdContentRating = MaxAdContentRating.T });
             MobileAds.Initialize(_ =>
             {
                 LoadRewarded();
@@ -67,11 +70,19 @@ namespace Fodinha.Ads
             });
         }
 
+        /// <summary>Pedido de anúncio sem personalização ("npa"): o anúncio não usa o perfil/histórico do jogador.</summary>
+        private static AdRequest NewRequest()
+        {
+            var request = new AdRequest();
+            request.Extras["npa"] = "1";
+            return request;
+        }
+
         private void LoadRewarded()
         {
             if (loadingRewarded) return;
             loadingRewarded = true;
-            RewardedAd.Load(AdIds.Rewarded, new AdRequest(), (ad, error) =>
+            RewardedAd.Load(AdIds.Rewarded, NewRequest(), (ad, error) =>
             {
                 loadingRewarded = false;
                 if (error != null || ad == null)
@@ -87,7 +98,7 @@ namespace Fodinha.Ads
         {
             if (loadingInterstitial) return;
             loadingInterstitial = true;
-            InterstitialAd.Load(AdIds.Interstitial, new AdRequest(), (ad, error) =>
+            InterstitialAd.Load(AdIds.Interstitial, NewRequest(), (ad, error) =>
             {
                 loadingInterstitial = false;
                 if (error != null || ad == null)

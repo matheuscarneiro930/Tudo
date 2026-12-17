@@ -26,6 +26,23 @@ namespace Fodinha.Game
         /// <summary>Site do jogo (versão para navegador; é por ele que quem tem iPhone joga).</summary>
         public const string SiteUrl = "https://fodinha-server-0ccs.onrender.com";
 
+        /// <summary>Política de privacidade e página de exclusão de conta (exigidas pelo Google Play).</summary>
+        public const string PrivacyUrl = SiteUrl + "/privacidade";
+        public const string DeleteAccountUrl = SiteUrl + "/excluir-conta";
+        public const string TermsUrl = SiteUrl + "/termos";
+        public const string SafetyUrl = SiteUrl + "/seguranca";
+
+        /// <summary>Versão dos Termos/Privacidade (a mesma data das páginas do site). Mudou o texto, muda aqui: o aviso aparece de novo.</summary>
+        public const string TermsVersion = "2026-12-16";
+        private const string KeyTerms = "fodinha.termos";
+
+        /// <summary>O jogador já aceitou a versão atual dos Termos de uso e da Política de privacidade.</summary>
+        public static bool TermsAccepted
+        {
+            get => PlayerPrefs.GetString(KeyTerms, "") == TermsVersion;
+            set { PlayerPrefs.SetString(KeyTerms, value ? TermsVersion : ""); PlayerPrefs.Save(); }
+        }
+
         /// <summary>Link do convite: o site, marcado para o painel contar quantos chegaram por convite.</summary>
         public const string InviteUrl = SiteUrl + "/?origem=convite";
 

@@ -105,6 +105,9 @@ namespace Fodinha.Game.Menu
 
         // ------------------------------------------------------------------ loja
 
+        /// <summary>Aviso fixo: as moedas não valem dinheiro.</summary>
+        public const string CoinsNotice = "Moedas são fictícias: não valem dinheiro, não se compram e não se sacam.";
+
         private void BuildShop()
         {
             var page = NewPage(Page.Shop, "Loja");
@@ -118,7 +121,11 @@ namespace Fodinha.Game.Menu
             deckTab.GetComponent<RectTransform>().Anchor(0.51f, 0.795f, 0.95f, 0.855f);
 
             shopList = UiControls.ScrollArea("Lista", page, 14f);
-            ((RectTransform)shopList.parent).Anchor(0.04f, 0.03f, 0.96f, 0.785f);
+            ((RectTransform)shopList.parent).Anchor(0.04f, 0.08f, 0.96f, 0.785f);
+
+            // Moeda não é dinheiro (Termos de uso): deixa isso à vista onde se gasta moeda.
+            var notice = UiKit.Label("AvisoMoedas", page, CoinsNotice, 28, Palette.TextMuted, TextAnchor.MiddleCenter, FontStyle.Normal, true);
+            notice.rectTransform.Anchor(0.04f, 0.01f, 0.96f, 0.07f);
         }
 
         public void SetShopTab(ShopCategory tab)
