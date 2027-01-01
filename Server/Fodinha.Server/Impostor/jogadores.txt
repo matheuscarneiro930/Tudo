@@ -3,128 +3,128 @@
 # Pode acrescentar nomes e linhas; ligue o jogo de novo depois.
 
 [Brasileiros de hoje]
-Goleiro|Brasil|Seleção dos últimos anos|Alisson, Ederson, Weverton, Bento, Hugo Souza, Lucas Perri
-Goleiro|Brasil|Campeões por clubes nos anos 2010|Cássio, Fábio, Victor, Diego Alves, Fernando Prass, Marcelo Grohe
-Lateral-direito|Brasil|Seleção dos últimos anos|Danilo, Emerson Royal, Fagner, Yan Couto, Vanderson, Wesley
-Lateral-direito|Brasil|Clubes brasileiros nos anos 2010|Rafinha, Marcos Rocha, Mayke, Victor Ferraz, Edílson
-Lateral-esquerdo|Brasil|Seleção dos últimos anos|Marcelo, Filipe Luís, Alex Sandro, Alex Telles, Renan Lodi, Guilherme Arana, Wendell, Caio Henrique
-Zagueiro|Brasil|Seleção dos últimos anos|Marquinhos, Thiago Silva, David Luiz, Miranda, Éder Militão, Gabriel Magalhães, Bremer, Beraldo, Murillo, Fabrício Bruno, Léo Ortiz
-Zagueiro|Brasil|Campeões por clubes brasileiros|Geromel, Réver, Leonardo Silva, Dedé, Gil, Rodrigo Caio, Léo Pereira
-Volante|Brasil|Seleção dos últimos anos|Casemiro, Fabinho, Fernandinho, Luiz Gustavo, Paulinho, Arthur, Bruno Guimarães, André, João Gomes, Douglas Luiz, Gerson
-Meia|Brasil|Seleção dos últimos anos|Lucas Paquetá, Philippe Coutinho, Oscar, Willian, Everton Ribeiro, Raphael Veiga, Renato Augusto, Andreas Pereira, Matheus Pereira, Ganso, Lucas Lima, Hernanes
-Ponta|Brasil|Seleção dos últimos anos|Neymar, Vini Jr., Rodrygo, Raphinha, Antony, Gabriel Martinelli, Savinho, Estêvão, Everton Cebolinha, Douglas Costa, Malcom, Luiz Henrique, Lucas Moura, Bernard, Taison
-Atacante|Brasil|Seleção dos últimos anos|Richarlison, Pedro, Gabriel Jesus, Gabigol, Endrick, Roberto Firmino, Matheus Cunha, João Pedro, Yuri Alberto, Evanilson, Igor Jesus, Vitor Roque, Hulk, Fred, Diego Tardelli, Jô
+Goleiro|Brasil|Seleção dos últimos anos|Alisson Becker, Ederson Moraes, Weverton Pereira, Bento Krepski, Hugo Souza, Lucas Perri
+Goleiro|Brasil|Campeões por clubes nos anos 2010|Cássio Ramos, Fábio Maciel, Victor Bagy, Diego Alves, Fernando Prass, Marcelo Grohe
+Lateral-direito|Brasil|Seleção dos últimos anos|Danilo Luiz, Emerson Royal, Fagner Lemos, Yan Couto, Vanderson Campos, Wesley França
+Lateral-direito|Brasil|Clubes brasileiros nos anos 2010|Rafinha, Marcos Rocha, Mayke Rocha, Victor Ferraz, Edílson Mendes
+Lateral-esquerdo|Brasil|Seleção dos últimos anos|Marcelo Vieira, Filipe Luís, Alex Sandro, Alex Telles, Renan Lodi, Guilherme Arana, Wendell Borges, Caio Henrique
+Zagueiro|Brasil|Seleção dos últimos anos|Marquinhos Corrêa, Thiago Silva, David Luiz, João Miranda, Éder Militão, Gabriel Magalhães, Gleison Bremer, Lucas Beraldo, Murillo Costa, Fabrício Bruno, Léo Ortiz
+Zagueiro|Brasil|Campeões por clubes brasileiros|Pedro Geromel, Réver Alves, Leonardo Silva, Dedé, Gil, Rodrigo Caio, Léo Pereira
+Volante|Brasil|Seleção dos últimos anos|Carlos Henrique Casemiro, Fabinho Tavares, Fernandinho, Luiz Gustavo, Paulinho Bezerra, Arthur Melo, Bruno Guimarães, André Trindade, João Gomes, Douglas Luiz, Gerson Santos
+Meia|Brasil|Seleção dos últimos anos|Lucas Paquetá, Philippe Coutinho, Oscar Emboaba, Willian Borges, Everton Ribeiro, Raphael Veiga, Renato Augusto, Andreas Pereira, Matheus Pereira, Paulo Henrique Ganso, Lucas Lima, Anderson Hernanes
+Ponta|Brasil|Seleção dos últimos anos|Neymar Júnior, Vinícius Júnior, Rodrygo Goes, Raphinha Dias, Antony Santos, Gabriel Martinelli, Savinho, Estêvão Willian, Everton Cebolinha, Douglas Costa, Malcom Oliveira, Luiz Henrique, Lucas Moura, Bernard Duarte, Taison Freda
+Atacante|Brasil|Seleção dos últimos anos|Richarlison de Andrade, Pedro Guilherme, Gabriel Jesus, Gabigol, Endrick Felipe, Roberto Firmino, Matheus Cunha, João Pedro, Yuri Alberto, Evanilson Barbosa, Igor Jesus, Vitor Roque, Hulk, Fred Guedes, Diego Tardelli, Jô
 
 [Lendas do Brasil]
-Goleiro|Brasil|Copas de 1994 a 2002|Taffarel, Marcos, Dida, Rogério Ceni, Zetti, Carlos Germano
-Goleiro|Brasil|Seleção de 2006 a 2014|Júlio César, Gomes, Doni, Jefferson
-Goleiro|Brasil|Copas de 1950 a 1986|Gilmar, Félix, Leão, Waldir Peres, Manga, Barbosa, Castilho, Carlos
-Lateral-direito|Brasil|Copas antes de 1990|Djalma Santos, Carlos Alberto Torres, Leandro, Josimar, Nelinho, Zé Maria
-Lateral-direito|Brasil|Seleção nos anos 90 e 2000|Cafu, Jorginho, Belletti, Maicon, Cicinho
-Lateral-esquerdo|Brasil|Seleção nos anos 90 e 2000|Roberto Carlos, Branco, Leonardo, Serginho, Gilberto, Kléber
-Lateral-esquerdo|Brasil|Copas de 1950 a 1986|Nilton Santos, Everaldo, Júnior, Marinho Chagas
-Zagueiro|Brasil|Copas de 1990 a 2010|Lúcio, Juan, Roque Júnior, Edmílson, Aldair, Márcio Santos, Ricardo Rocha, Mozer, Ricardo Gomes, Júnior Baiano, Luisão, Cris, Ronaldão
-Zagueiro|Brasil|Copas de 1958 a 1986|Bellini, Mauro Ramos, Orlando Peçanha, Brito, Piazza, Luís Pereira, Oscar Bernardi, Luizinho, Edinho
-Volante|Brasil|Copas de 1990 a 2010|Dunga, Mauro Silva, César Sampaio, Gilberto Silva, Kléberson, Vampeta, Emerson, Mineiro, Felipe Melo, Josué, Ramires
-Meio-campista|Brasil|Copas de 1958 a 1986|Zico, Sócrates, Falcão, Toninho Cerezo, Rivellino, Gérson, Clodoaldo, Didi, Zito, Ademir da Guia, Dirceu
-Meia|Brasil|Seleção nos anos 90 e 2000|Kaká, Rivaldo, Ronaldinho Gaúcho, Alex, Raí, Zinho, Juninho Paulista, Juninho Pernambucano, Djalminha, Diego Ribas, Zé Roberto, Ricardinho, Elano
-Meia|Brasil|Ídolos de clubes nos anos 90 e 2000|Marcelinho Carioca, Neto, Giovanni, Felipe, Pedrinho, Roger Flores, Ramon Menezes, Marcos Assunção
-Atacante|Brasil|Copas de 1958 a 1974|Pelé, Garrincha, Vavá, Zagallo, Amarildo, Tostão, Jairzinho, Dadá Maravilha, Paulo César Caju
-Atacante|Brasil|Copas de 1978 a 1990|Careca, Casagrande, Éder Aleixo, Serginho Chulapa, Roberto Dinamite, Reinaldo, Müller, Renato Gaúcho
-Atacante|Brasil|Copas de 1994 a 2002|Ronaldo, Romário, Bebeto, Edmundo, Denílson, Edílson Capetinha, Luizão, Viola
-Atacante|Brasil|Seleção nos anos 2000|Adriano Imperador, Luís Fabiano, Nilmar, Alexandre Pato, Vágner Love, Ricardo Oliveira, Grafite, Élber, Jardel, Amoroso, França
-Atacante|Brasil|Ídolos do Brasileirão nos anos 90 e 2000|Túlio Maravilha, Evair, Paulo Nunes, Washington, Dodô, Magno Alves, Obina, Kléber Gladiador, Dagoberto, Aloísio Chulapa
+Goleiro|Brasil|Copas de 1994 a 2002|Cláudio Taffarel, Marcos Reis, Dida, Rogério Ceni, Zetti, Carlos Germano
+Goleiro|Brasil|Seleção de 2006 a 2014|Júlio César, Heurelho Gomes, Doni Marangon, Jefferson Galvão
+Goleiro|Brasil|Copas de 1950 a 1986|Gilmar dos Santos Neves, Félix Mielli, Emerson Leão, Waldir Peres, Manga, Moacir Barbosa, Carlos Castilho, Carlos Gallo
+Lateral-direito|Brasil|Copas antes de 1990|Djalma Santos, Carlos Alberto Torres, Leandro Ferreira, Josimar Pereira, Nelinho, Zé Maria
+Lateral-direito|Brasil|Seleção nos anos 90 e 2000|Cafu, Jorginho Amorim, Juliano Belletti, Maicon Sisenando, Cicinho
+Lateral-esquerdo|Brasil|Seleção nos anos 90 e 2000|Roberto Carlos, Branco, Leonardo Araújo, Serginho, Gilberto Melo, Kléber Corrêa
+Lateral-esquerdo|Brasil|Copas de 1950 a 1986|Nilton Santos, Everaldo Marques, Leovegildo Júnior, Marinho Chagas
+Zagueiro|Brasil|Copas de 1990 a 2010|Lúcio, Juan Silveira, Roque Júnior, Edmílson Moraes, Aldair Santos, Márcio Santos, Ricardo Rocha, Carlos Mozer, Ricardo Gomes, Júnior Baiano, Luisão, Cris, Ronaldão
+Zagueiro|Brasil|Copas de 1958 a 1986|Hilderaldo Bellini, Mauro Ramos, Orlando Peçanha, Hércules Brito, Wilson Piazza, Luís Pereira, Oscar Bernardi, Luizinho, Edinho Nazareth
+Volante|Brasil|Copas de 1990 a 2010|Dunga, Mauro Silva, César Sampaio, Gilberto Silva, Kléberson Pereira, Vampeta, Emerson Ferreira, Mineiro, Felipe Melo, Josué Oliveira, Ramires Santos
+Meio-campista|Brasil|Copas de 1958 a 1986|Zico, Sócrates Brasileiro, Paulo Roberto Falcão, Toninho Cerezo, Roberto Rivellino, Gérson Nunes, Clodoaldo Santana, Didi, Zito, Ademir da Guia, Dirceu Guimarães
+Meia|Brasil|Seleção nos anos 90 e 2000|Kaká, Rivaldo Ferreira, Ronaldinho Gaúcho, Alex de Souza, Raí Oliveira, Zinho, Juninho Paulista, Juninho Pernambucano, Djalminha, Diego Ribas, Zé Roberto, Ricardinho, Elano Blumer
+Meia|Brasil|Ídolos de clubes nos anos 90 e 2000|Marcelinho Carioca, Neto, Giovanni Silva, Felipe Loureiro, Pedrinho, Roger Flores, Ramon Menezes, Marcos Assunção
+Atacante|Brasil|Copas de 1958 a 1974|Pelé, Garrincha, Vavá, Mário Zagallo, Amarildo Tavares, Tostão, Jairzinho, Dadá Maravilha, Paulo César Caju
+Atacante|Brasil|Copas de 1978 a 1990|Careca, Walter Casagrande, Éder Aleixo, Serginho Chulapa, Roberto Dinamite, Reinaldo Lima, Müller, Renato Gaúcho
+Atacante|Brasil|Copas de 1994 a 2002|Ronaldo Nazário, Romário Faria, Bebeto Gama, Edmundo Alves, Denílson de Oliveira, Edílson Capetinha, Luizão, Viola
+Atacante|Brasil|Seleção nos anos 2000|Adriano Imperador, Luís Fabiano, Nilmar Honorato, Alexandre Pato, Vágner Love, Ricardo Oliveira, Grafite, Giovane Élber, Mário Jardel, Márcio Amoroso, França
+Atacante|Brasil|Ídolos do Brasileirão nos anos 90 e 2000|Túlio Maravilha, Evair Paulino, Paulo Nunes, Washington Cerqueira, Dodô, Magno Alves, Obina, Kléber Gladiador, Dagoberto Pelentier, Aloísio Chulapa
 
 [Gringos de hoje]
-Goleiro|Argentina|Copas de 2014 a 2022|Dibu Martínez, Armani, Rulli, Sergio Romero, Caballero
-Zagueiro|Argentina|Copas de 2018 e 2022|Otamendi, Cuti Romero, Lisandro Martínez, Pezzella, Rojo, Mercado
-Meio-campista|Argentina|Campeões da Copa de 2022|De Paul, Paredes, Enzo Fernández, Mac Allister, Papu Gómez, Palacios
-Atacante|Argentina|Copas de 2014 a 2022|Messi, Di María, Agüero, Higuaín, Lautaro Martínez, Julián Álvarez, Dybala, Lavezzi
-Centroavante|Argentina|Jogaram no futebol brasileiro|Germán Cano, Calleri, Vegetti, Flaco López, Lucas Pratto, Barcos, Ábila
-Meia|Argentina|Jogaram no futebol brasileiro|D'Alessandro, Conca, Montillo, Garro, Nacho Fernández, Thiago Almada, Zaracho
-Atacante|Uruguai|Copas de 2010 a 2022|Luis Suárez, Cavani, Forlán, Loco Abreu, Stuani, Darwin Núñez
-Meio-campista|Uruguai|Copas de 2018 e 2022|Valverde, Bentancur, Arrascaeta, De la Cruz, Vecino, Torreira, Ugarte
-Zagueiro|Uruguai|Copas de 2010 a 2022|Godín, Giménez, Lugano, Coates, Ronald Araújo
-Atacante|Colômbia|Seleção dos últimos anos|Falcao García, Jackson Martínez, Bacca, Muriel, Duván Zapata, Borja, Luis Díaz
-Meia|Colômbia|Seleção dos últimos anos|James Rodríguez, Juan Quintero, Cuadrado, Jhon Arias, Richard Ríos, Cardona
-Meio-campista|Chile|Campeões da Copa América de 2015|Arturo Vidal, Aránguiz, Valdivia, Marcelo Díaz, Matías Fernández
-Atacante|Chile|Campeões da Copa América de 2015|Alexis Sánchez, Eduardo Vargas, Pinilla
-Zagueiro|Paraguai|Jogaram no futebol brasileiro|Gustavo Gómez, Balbuena, Júnior Alonso, Gamarra
-Atacante|Peru|Seleção neste século|Paolo Guerrero, Farfán, Lapadula, Pizarro, Ruidíaz
-Atacante|França|Copas de 2014 a 2022|Mbappé, Griezmann, Giroud, Dembélé, Benzema, Coman, Marcus Thuram, Kolo Muani
-Meio-campista|França|Copas de 2018 e 2022|Pogba, Kanté, Tchouaméni, Rabiot, Camavinga, Matuidi
-Zagueiro|França|Copas de 2018 e 2022|Varane, Umtiti, Kimpembe, Upamecano, Konaté, Saliba
-Atacante|Inglaterra|Seleção dos últimos anos|Harry Kane, Rashford, Sterling, Saka, Sancho, Jamie Vardy, Phil Foden, Grealish
-Meio-campista|Inglaterra|Seleção dos últimos anos|Bellingham, Declan Rice, Jordan Henderson, Mason Mount, Cole Palmer, Mainoo, Dele Alli
-Zagueiro|Inglaterra|Seleção dos últimos anos|Maguire, John Stones, Guéhi, Eric Dier, Gary Cahill, Tomori
-Goleiro|Inglaterra|Seleção dos últimos anos|Pickford, Ramsdale, Nick Pope, Joe Hart
-Meio-campista|Espanha|Seleção dos últimos anos|Pedri, Gavi, Rodri, Busquets, Thiago Alcântara, Koke, Fabián Ruiz, Dani Olmo, Isco
-Atacante|Espanha|Seleção dos últimos anos|Lamine Yamal, Nico Williams, Morata, Ferran Torres, Oyarzabal, Ansu Fati, Diego Costa
-Zagueiro|Espanha|Seleção dos últimos anos|Sergio Ramos, Piqué, Laporte, Le Normand, Cubarsí, Pau Torres
-Goleiro|Espanha|Seleção dos últimos anos|De Gea, Unai Simón, Kepa, David Raya
-Meio-campista|Alemanha|Seleção dos últimos anos|Toni Kroos, Gündoğan, Kimmich, Goretzka, Musiala, Wirtz, Havertz, Özil, Khedira, Thomas Müller, Marco Reus, Götze
-Goleiro|Alemanha|Seleção dos últimos anos|Neuer, Ter Stegen, Trapp, Leno
-Zagueiro|Alemanha|Seleção dos últimos anos|Hummels, Boateng, Rüdiger, Jonathan Tah, Schlotterbeck, Süle, Mertesacker
-Atacante|Alemanha|Seleção dos últimos anos|Timo Werner, Füllkrug, Sané, Gnabry, Schürrle, Mario Gómez
-Atacante|Holanda|Seleção dos últimos anos|Memphis Depay, Gakpo, Weghorst, Malen, Bergwijn, Luuk de Jong
-Zagueiro|Holanda|Seleção dos últimos anos|Van Dijk, De Ligt, De Vrij, Nathan Aké, Timber, Van de Ven
-Meio-campista|Holanda|Seleção dos últimos anos|Frenkie de Jong, Wijnaldum, Reijnders, Gravenberch, De Roon, Xavi Simons
-Atacante|Portugal|Seleção dos últimos anos|Cristiano Ronaldo, João Félix, Rafael Leão, Gonçalo Ramos, André Silva, Nani, Quaresma, Pedro Neto
-Meio-campista|Portugal|Seleção dos últimos anos|Bruno Fernandes, Bernardo Silva, Vitinha, João Neves, João Moutinho, Rúben Neves, Renato Sanches, Palhinha
+Goleiro|Argentina|Copas de 2014 a 2022|Dibu Martínez, Franco Armani, Gerónimo Rulli, Sergio Romero, Willy Caballero
+Zagueiro|Argentina|Copas de 2018 e 2022|Nicolás Otamendi, Cristian Romero, Lisandro Martínez, Germán Pezzella, Marcos Rojo, Gabriel Mercado
+Meio-campista|Argentina|Campeões da Copa de 2022|Rodrigo De Paul, Leandro Paredes, Enzo Fernández, Alexis Mac Allister, Papu Gómez, Exequiel Palacios
+Atacante|Argentina|Copas de 2014 a 2022|Lionel Messi, Ángel Di María, Sergio Agüero, Gonzalo Higuaín, Lautaro Martínez, Julián Álvarez, Paulo Dybala, Ezequiel Lavezzi
+Centroavante|Argentina|Jogaram no futebol brasileiro|Germán Cano, Jonathan Calleri, Pablo Vegetti, Flaco López, Lucas Pratto, Hernán Barcos, Ramón Ábila
+Meia|Argentina|Jogaram no futebol brasileiro|Andrés D'Alessandro, Darío Conca, Walter Montillo, Rodrigo Garro, Nacho Fernández, Thiago Almada, Matías Zaracho
+Atacante|Uruguai|Copas de 2010 a 2022|Luis Suárez, Edinson Cavani, Diego Forlán, Loco Abreu, Cristhian Stuani, Darwin Núñez
+Meio-campista|Uruguai|Copas de 2018 e 2022|Federico Valverde, Rodrigo Bentancur, Giorgian de Arrascaeta, Nicolás de la Cruz, Matías Vecino, Lucas Torreira, Manuel Ugarte
+Zagueiro|Uruguai|Copas de 2010 a 2022|Diego Godín, José María Giménez, Diego Lugano, Sebastián Coates, Ronald Araújo
+Atacante|Colômbia|Seleção dos últimos anos|Radamel Falcao García, Jackson Martínez, Carlos Bacca, Luis Muriel, Duván Zapata, Miguel Borja, Luis Díaz
+Meia|Colômbia|Seleção dos últimos anos|James Rodríguez, Juan Quintero, Juan Cuadrado, Jhon Arias, Richard Ríos, Edwin Cardona
+Meio-campista|Chile|Campeões da Copa América de 2015|Arturo Vidal, Charles Aránguiz, Jorge Valdivia, Marcelo Díaz, Matías Fernández
+Atacante|Chile|Campeões da Copa América de 2015|Alexis Sánchez, Eduardo Vargas, Mauricio Pinilla
+Zagueiro|Paraguai|Jogaram no futebol brasileiro|Gustavo Gómez, Fabián Balbuena, Júnior Alonso, Carlos Gamarra
+Atacante|Peru|Seleção neste século|Paolo Guerrero, Jefferson Farfán, Gianluca Lapadula, Claudio Pizarro, Raúl Ruidíaz
+Atacante|França|Copas de 2014 a 2022|Kylian Mbappé, Antoine Griezmann, Olivier Giroud, Ousmane Dembélé, Karim Benzema, Kingsley Coman, Marcus Thuram, Randal Kolo Muani
+Meio-campista|França|Copas de 2018 e 2022|Paul Pogba, N'Golo Kanté, Aurélien Tchouaméni, Adrien Rabiot, Eduardo Camavinga, Blaise Matuidi
+Zagueiro|França|Copas de 2018 e 2022|Raphaël Varane, Samuel Umtiti, Presnel Kimpembe, Dayot Upamecano, Ibrahima Konaté, William Saliba
+Atacante|Inglaterra|Seleção dos últimos anos|Harry Kane, Marcus Rashford, Raheem Sterling, Bukayo Saka, Jadon Sancho, Jamie Vardy, Phil Foden, Jack Grealish
+Meio-campista|Inglaterra|Seleção dos últimos anos|Jude Bellingham, Declan Rice, Jordan Henderson, Mason Mount, Cole Palmer, Kobbie Mainoo, Dele Alli
+Zagueiro|Inglaterra|Seleção dos últimos anos|Harry Maguire, John Stones, Marc Guéhi, Eric Dier, Gary Cahill, Fikayo Tomori
+Goleiro|Inglaterra|Seleção dos últimos anos|Jordan Pickford, Aaron Ramsdale, Nick Pope, Joe Hart
+Meio-campista|Espanha|Seleção dos últimos anos|Pedri González, Pablo Gavi, Rodri Hernández, Sergio Busquets, Thiago Alcântara, Koke Resurrección, Fabián Ruiz, Dani Olmo, Isco Alarcón
+Atacante|Espanha|Seleção dos últimos anos|Lamine Yamal, Nico Williams, Álvaro Morata, Ferran Torres, Mikel Oyarzabal, Ansu Fati, Diego Costa
+Zagueiro|Espanha|Seleção dos últimos anos|Sergio Ramos, Gerard Piqué, Aymeric Laporte, Robin Le Normand, Pau Cubarsí, Pau Torres
+Goleiro|Espanha|Seleção dos últimos anos|David de Gea, Unai Simón, Kepa Arrizabalaga, David Raya
+Meio-campista|Alemanha|Seleção dos últimos anos|Toni Kroos, İlkay Gündoğan, Joshua Kimmich, Leon Goretzka, Jamal Musiala, Florian Wirtz, Kai Havertz, Mesut Özil, Sami Khedira, Thomas Müller, Marco Reus, Mario Götze
+Goleiro|Alemanha|Seleção dos últimos anos|Manuel Neuer, Marc-André ter Stegen, Kevin Trapp, Bernd Leno
+Zagueiro|Alemanha|Seleção dos últimos anos|Mats Hummels, Jérôme Boateng, Antonio Rüdiger, Jonathan Tah, Nico Schlotterbeck, Niklas Süle, Per Mertesacker
+Atacante|Alemanha|Seleção dos últimos anos|Timo Werner, Niclas Füllkrug, Leroy Sané, Serge Gnabry, André Schürrle, Mario Gómez
+Atacante|Holanda|Seleção dos últimos anos|Memphis Depay, Cody Gakpo, Wout Weghorst, Donyell Malen, Steven Bergwijn, Luuk de Jong
+Zagueiro|Holanda|Seleção dos últimos anos|Virgil van Dijk, Matthijs de Ligt, Stefan de Vrij, Nathan Aké, Jurriën Timber, Micky van de Ven
+Meio-campista|Holanda|Seleção dos últimos anos|Frenkie de Jong, Georginio Wijnaldum, Tijjani Reijnders, Ryan Gravenberch, Marten de Roon, Xavi Simons
+Atacante|Portugal|Seleção dos últimos anos|Cristiano Ronaldo, João Félix, Rafael Leão, Gonçalo Ramos, André Silva, Luís Nani, Ricardo Quaresma, Pedro Neto
+Meio-campista|Portugal|Seleção dos últimos anos|Bruno Fernandes, Bernardo Silva, Vitinha Ferreira, João Neves, João Moutinho, Rúben Neves, Renato Sanches, João Palhinha
 Zagueiro|Portugal|Seleção dos últimos anos|Pepe, Rúben Dias, José Fonte, Bruno Alves, António Silva
-Lateral|Portugal|Seleção dos últimos anos|João Cancelo, Nuno Mendes, Dalot, Raphaël Guerreiro, Nélson Semedo
-Atacante|Bélgica|Seleção dos últimos anos|Lukaku, Hazard, Mertens, Batshuayi, Origi, Doku, Trossard, Carrasco
-Goleiro|Bélgica|Seleção dos últimos anos|Courtois, Mignolet, Casteels
-Meio-campista|Croácia|Copa de 2018|Modrić, Rakitić, Brozović, Kovačić
-Atacante|Croácia|Copa de 2018|Perišić, Mandžukić, Kramarić, Rebić
-Goleiro|Itália|Seleção dos últimos anos|Donnarumma, Buffon, Meret, Vicario, Perin
-Meio-campista|Itália|Seleção dos últimos anos|Verratti, Barella, Locatelli, Tonali, Pellegrini
-Zagueiro|Itália|Seleção dos últimos anos|Chiellini, Bonucci, Bastoni, Acerbi, Barzagli, Calafiori
-Atacante|Itália|Seleção dos últimos anos|Chiesa, Insigne, Immobile, Balotelli, Belotti, Retegui, Moise Kean
-Atacante|África|Jogaram na Premier League|Salah, Mané, Mahrez, Aubameyang, Zaha, Pépé, Kudus, Mbeumo
-Atacante|Nigéria|Seleção dos últimos anos|Osimhen, Lookman, Iheanacho, Chukwueze, Ahmed Musa
-Atacante|Marrocos|Semifinalistas da Copa de 2022|Ziyech, En-Nesyri, Boufal
-Atacante|Coreia do Sul|Copa de 2022|Son, Lee Kang-in, Hwang Hee-chan
-Atacante|Japão|Copa de 2022|Mitoma, Kubo, Minamino, Doan, Maeda
-Atacante|México|Seleção dos últimos anos|Chicharito Hernández, Raúl Jiménez, Hirving Lozano, Carlos Vela, Santiago Giménez
-Centroavante|Escandinávia|Geração atual|Haaland, Sørloth, Isak, Gyökeres, Højlund
-Centroavante|Polônia|Copa de 2022|Lewandowski, Milik, Piątek
-Centroavante|Sérvia|Copa de 2022|Vlahović, Mitrović, Jović
+Lateral|Portugal|Seleção dos últimos anos|João Cancelo, Nuno Mendes, Diogo Dalot, Raphaël Guerreiro, Nélson Semedo
+Atacante|Bélgica|Seleção dos últimos anos|Romelu Lukaku, Eden Hazard, Dries Mertens, Michy Batshuayi, Divock Origi, Jérémy Doku, Leandro Trossard, Yannick Carrasco
+Goleiro|Bélgica|Seleção dos últimos anos|Thibaut Courtois, Simon Mignolet, Koen Casteels
+Meio-campista|Croácia|Copa de 2018|Luka Modrić, Ivan Rakitić, Marcelo Brozović, Mateo Kovačić
+Atacante|Croácia|Copa de 2018|Ivan Perišić, Mario Mandžukić, Andrej Kramarić, Ante Rebić
+Goleiro|Itália|Seleção dos últimos anos|Gianluigi Donnarumma, Gianluigi Buffon, Alex Meret, Guglielmo Vicario, Mattia Perin
+Meio-campista|Itália|Seleção dos últimos anos|Marco Verratti, Nicolò Barella, Manuel Locatelli, Sandro Tonali, Lorenzo Pellegrini
+Zagueiro|Itália|Seleção dos últimos anos|Giorgio Chiellini, Leonardo Bonucci, Alessandro Bastoni, Francesco Acerbi, Andrea Barzagli, Riccardo Calafiori
+Atacante|Itália|Seleção dos últimos anos|Federico Chiesa, Lorenzo Insigne, Ciro Immobile, Mario Balotelli, Andrea Belotti, Mateo Retegui, Moise Kean
+Atacante|África|Jogaram na Premier League|Mohamed Salah, Sadio Mané, Riyad Mahrez, Pierre-Emerick Aubameyang, Wilfried Zaha, Nicolas Pépé, Mohammed Kudus, Bryan Mbeumo
+Atacante|Nigéria|Seleção dos últimos anos|Victor Osimhen, Ademola Lookman, Kelechi Iheanacho, Samuel Chukwueze, Ahmed Musa
+Atacante|Marrocos|Semifinalistas da Copa de 2022|Hakim Ziyech, Youssef En-Nesyri, Sofiane Boufal
+Atacante|Coreia do Sul|Copa de 2022|Heung-min Son, Lee Kang-in, Hwang Hee-chan
+Atacante|Japão|Copa de 2022|Kaoru Mitoma, Takefusa Kubo, Takumi Minamino, Ritsu Doan, Daizen Maeda
+Atacante|México|Seleção dos últimos anos|Javier Chicharito Hernández, Raúl Jiménez, Hirving Lozano, Carlos Vela, Santiago Giménez
+Centroavante|Escandinávia|Geração atual|Erling Haaland, Alexander Sørloth, Alexander Isak, Viktor Gyökeres, Rasmus Højlund
+Centroavante|Polônia|Copa de 2022|Robert Lewandowski, Arkadiusz Milik, Krzysztof Piątek
+Centroavante|Sérvia|Copa de 2022|Dušan Vlahović, Aleksandar Mitrović, Luka Jović
 
 [Lendas gringas]
-Atacante|Argentina|Copas de 1990 a 2010|Batistuta, Crespo, Tevez, Saviola, Claudio López, Caniggia, Diego Milito, Palermo
-Meio-campista|Argentina|Copas de 1990 a 2010|Maradona, Riquelme, Aimar, Verón, Redondo, Simeone, Ortega, Gallardo, Cambiasso, Mascherano
-Defensor|Argentina|Copas de 1998 a 2014|Ayala, Walter Samuel, Heinze, Zanetti, Pochettino, Demichelis, Coloccini, Sorín
-Zagueiro|Uruguai|Ídolos no futebol brasileiro|Darío Pereyra, Hugo de León, Ancheta, Lugano
-Meia ou atacante|Colômbia|Copas dos anos 90|Valderrama, Rincón, Asprilla, Aristizábal
-Atacante|Chile|Copa de 1998|Zamorano, Marcelo Salas
+Atacante|Argentina|Copas de 1990 a 2010|Gabriel Batistuta, Hernán Crespo, Carlos Tevez, Javier Saviola, Claudio López, Claudio Caniggia, Diego Milito, Martín Palermo
+Meio-campista|Argentina|Copas de 1990 a 2010|Diego Maradona, Juan Román Riquelme, Pablo Aimar, Juan Sebastián Verón, Fernando Redondo, Diego Simeone, Ariel Ortega, Marcelo Gallardo, Esteban Cambiasso, Javier Mascherano
+Defensor|Argentina|Copas de 1998 a 2014|Roberto Ayala, Walter Samuel, Gabriel Heinze, Javier Zanetti, Mauricio Pochettino, Martín Demichelis, Fabricio Coloccini, Juan Pablo Sorín
+Zagueiro|Uruguai|Ídolos no futebol brasileiro|Darío Pereyra, Hugo de León, Atilio Ancheta, Diego Lugano
+Meia ou atacante|Colômbia|Copas dos anos 90|Carlos Valderrama, Freddy Rincón, Faustino Asprilla, Víctor Aristizábal
+Atacante|Chile|Copa de 1998|Iván Zamorano, Marcelo Salas
 Atacante|Paraguai|Copa de 2010|Roque Santa Cruz, Óscar Cardozo, Lucas Barrios, Haedo Valdez
-Goleiro|América Latina|Seleções nos anos 90|Chilavert, Higuita, Jorge Campos, Mondragón, Goycochea
-Meio-campista|França|Copas de 1998 a 2006|Zidane, Djorkaeff, Petit, Deschamps, Vieira, Makélélé, Ribéry
-Atacante|França|Copas de 1998 a 2010|Thierry Henry, Trezeguet, Anelka, Wiltord, Djibril Cissé, Saha
-Defensor|França|Copas de 1998 a 2010|Lilian Thuram, Desailly, Laurent Blanc, Lizarazu, Gallas, Sagnol, Abidal
-Meio-campista|Inglaterra|Copas de 1998 a 2010|Gerrard, Lampard, Beckham, Paul Scholes, Joe Cole, Carrick, Hargreaves
-Atacante|Inglaterra|Copas de 1998 a 2010|Rooney, Michael Owen, Shearer, Crouch, Heskey, Sheringham, Defoe
-Defensor|Inglaterra|Copas de 1998 a 2010|John Terry, Rio Ferdinand, Sol Campbell, Ashley Cole, Gary Neville, Carragher
-Meio-campista|Itália|Seleção nos anos 90 e 2000|Pirlo, Gattuso, De Rossi, Camoranesi, Perrotta, Albertini
-Atacante|Itália|Seleção nos anos 90 e 2000|Totti, Del Piero, Vieri, Inzaghi, Luca Toni, Roberto Baggio, Gilardino, Zola, Montella
-Defensor|Itália|Seleção nos anos 90 e 2000|Maldini, Nesta, Cannavaro, Materazzi, Baresi, Costacurta, Zambrotta, Grosso
-Goleiro|Itália|Seleção nos anos 90|Pagliuca, Peruzzi, Toldo, Zenga
-Atacante|Holanda|Seleção de 1990 a 2014|Van Basten, Bergkamp, Van Nistelrooy, Van Persie, Robben, Kluivert, Overmars, Huntelaar, Kuyt, Makaay
-Meio-campista|Holanda|Seleção de 1990 a 2014|Gullit, Rijkaard, Seedorf, Davids, Sneijder, Van der Vaart, Cocu, Van Bommel
-Defensor|Holanda|Seleção de 1990 a 2010|Ronald Koeman, Stam, Frank de Boer, Heitinga, Van Bronckhorst
-Meio-campista|Espanha|Seleção nos anos 90 e 2000|Xavi, Iniesta, Xabi Alonso, Fàbregas, David Silva, Guardiola, Marcos Senna
-Atacante|Espanha|Seleção nos anos 2000|Raúl, Fernando Torres, David Villa, Morientes, Fernando Llorente, Güiza
-Defensor|Espanha|Seleção nos anos 90 e 2000|Puyol, Hierro, Marchena, Helguera, Capdevila, Míchel Salgado
-Goleiro|Espanha|Seleção nos anos 90 e 2000|Casillas, Víctor Valdés, Pepe Reina, Zubizarreta, Cañizares
-Atacante|Alemanha|Copas de 1990 a 2006|Klose, Podolski, Klinsmann, Völler, Bierhoff, Neuville
-Meio-campista|Alemanha|Copas de 1990 a 2010|Ballack, Schweinsteiger, Matthäus, Effenberg, Andreas Möller, Häßler, Frings, Hamann
-Goleiro|Alemanha|Copas de 1990 a 2006|Oliver Kahn, Lehmann, Illgner, Köpke
-Meio-campista|Portugal|Seleção nos anos 2000|Figo, Rui Costa, Deco, Maniche, Costinha, Simão
-Atacante|Portugal|Seleção nos anos 2000|Pauleta, Nuno Gomes, Postiga, João Pinto, Hugo Almeida
-Centroavante|África|Anos 90 e 2000|Drogba, Eto'o, George Weah, Adebayor, Kanu, Asamoah Gyan, Kanouté
-Meia ou atacante|Leste Europeu|Anos 90|Stoichkov, Hagi, Suker, Savićević, Prosinečki, Boban, Mijatović
-Meia ou atacante|República Tcheca|Euro de 2004|Nedvěd, Rosický, Poborský, Koller, Baroš
-Atacante|Escandinávia|Anos 90 e 2000|Ibrahimović, Larsson, Michael Laudrup, Brian Laudrup, Ljungberg, Tomasson, Solskjær
-Goleiro|Europa|Premier League nos anos 90 e 2000|Schmeichel, Van der Sar, Petr Čech, Barthez, Seaman
-Atacante|Europa|Anos 50 a 70|Cruyff, Puskás, Di Stéfano, Eusébio, Bobby Charlton, George Best, Gerd Müller, Fontaine
+Goleiro|América Latina|Seleções nos anos 90|José Luis Chilavert, René Higuita, Jorge Campos, Faryd Mondragón, Sergio Goycochea
+Meio-campista|França|Copas de 1998 a 2006|Zinédine Zidane, Youri Djorkaeff, Emmanuel Petit, Didier Deschamps, Patrick Vieira, Claude Makélélé, Franck Ribéry
+Atacante|França|Copas de 1998 a 2010|Thierry Henry, David Trezeguet, Nicolas Anelka, Sylvain Wiltord, Djibril Cissé, Louis Saha
+Defensor|França|Copas de 1998 a 2010|Lilian Thuram, Marcel Desailly, Laurent Blanc, Bixente Lizarazu, William Gallas, Willy Sagnol, Éric Abidal
+Meio-campista|Inglaterra|Copas de 1998 a 2010|Steven Gerrard, Frank Lampard, David Beckham, Paul Scholes, Joe Cole, Michael Carrick, Owen Hargreaves
+Atacante|Inglaterra|Copas de 1998 a 2010|Wayne Rooney, Michael Owen, Alan Shearer, Peter Crouch, Emile Heskey, Teddy Sheringham, Jermain Defoe
+Defensor|Inglaterra|Copas de 1998 a 2010|John Terry, Rio Ferdinand, Sol Campbell, Ashley Cole, Gary Neville, Jamie Carragher
+Meio-campista|Itália|Seleção nos anos 90 e 2000|Andrea Pirlo, Gennaro Gattuso, Daniele De Rossi, Mauro Camoranesi, Simone Perrotta, Demetrio Albertini
+Atacante|Itália|Seleção nos anos 90 e 2000|Francesco Totti, Alessandro Del Piero, Christian Vieri, Filippo Inzaghi, Luca Toni, Roberto Baggio, Alberto Gilardino, Gianfranco Zola, Vincenzo Montella
+Defensor|Itália|Seleção nos anos 90 e 2000|Paolo Maldini, Alessandro Nesta, Fabio Cannavaro, Marco Materazzi, Franco Baresi, Alessandro Costacurta, Gianluca Zambrotta, Fabio Grosso
+Goleiro|Itália|Seleção nos anos 90|Gianluca Pagliuca, Angelo Peruzzi, Francesco Toldo, Walter Zenga
+Atacante|Holanda|Seleção de 1990 a 2014|Marco van Basten, Dennis Bergkamp, Ruud van Nistelrooy, Robin van Persie, Arjen Robben, Patrick Kluivert, Marc Overmars, Klaas-Jan Huntelaar, Dirk Kuyt, Roy Makaay
+Meio-campista|Holanda|Seleção de 1990 a 2014|Ruud Gullit, Frank Rijkaard, Clarence Seedorf, Edgar Davids, Wesley Sneijder, Rafael van der Vaart, Phillip Cocu, Mark van Bommel
+Defensor|Holanda|Seleção de 1990 a 2010|Ronald Koeman, Jaap Stam, Frank de Boer, John Heitinga, Giovanni van Bronckhorst
+Meio-campista|Espanha|Seleção nos anos 90 e 2000|Xavi Hernández, Andrés Iniesta, Xabi Alonso, Cesc Fàbregas, David Silva, Pep Guardiola, Marcos Senna
+Atacante|Espanha|Seleção nos anos 2000|Raúl González, Fernando Torres, David Villa, Fernando Morientes, Fernando Llorente, Daniel Güiza
+Defensor|Espanha|Seleção nos anos 90 e 2000|Carles Puyol, Fernando Hierro, Carlos Marchena, Iván Helguera, Joan Capdevila, Míchel Salgado
+Goleiro|Espanha|Seleção nos anos 90 e 2000|Iker Casillas, Víctor Valdés, Pepe Reina, Andoni Zubizarreta, Santiago Cañizares
+Atacante|Alemanha|Copas de 1990 a 2006|Miroslav Klose, Lukas Podolski, Jürgen Klinsmann, Rudi Völler, Oliver Bierhoff, Oliver Neuville
+Meio-campista|Alemanha|Copas de 1990 a 2010|Michael Ballack, Bastian Schweinsteiger, Lothar Matthäus, Stefan Effenberg, Andreas Möller, Thomas Häßler, Torsten Frings, Dietmar Hamann
+Goleiro|Alemanha|Copas de 1990 a 2006|Oliver Kahn, Jens Lehmann, Bodo Illgner, Andreas Köpke
+Meio-campista|Portugal|Seleção nos anos 2000|Luís Figo, Rui Costa, Deco, Maniche, Costinha, Simão Sabrosa
+Atacante|Portugal|Seleção nos anos 2000|Pedro Pauleta, Nuno Gomes, Hélder Postiga, João Pinto, Hugo Almeida
+Centroavante|África|Anos 90 e 2000|Didier Drogba, Samuel Eto'o, George Weah, Emmanuel Adebayor, Nwankwo Kanu, Asamoah Gyan, Frédéric Kanouté
+Meia ou atacante|Leste Europeu|Anos 90|Hristo Stoichkov, Gheorghe Hagi, Davor Suker, Dejan Savićević, Robert Prosinečki, Zvonimir Boban, Predrag Mijatović
+Meia ou atacante|República Tcheca|Euro de 2004|Pavel Nedvěd, Tomáš Rosický, Karel Poborský, Jan Koller, Milan Baroš
+Atacante|Escandinávia|Anos 90 e 2000|Zlatan Ibrahimović, Henrik Larsson, Michael Laudrup, Brian Laudrup, Fredrik Ljungberg, Jon Dahl Tomasson, Ole Gunnar Solskjær
+Goleiro|Europa|Premier League nos anos 90 e 2000|Peter Schmeichel, Edwin van der Sar, Petr Čech, Fabien Barthez, David Seaman
+Atacante|Europa|Anos 50 a 70|Johan Cruyff, Ferenc Puskás, Alfredo Di Stéfano, Eusébio Ferreira, Bobby Charlton, George Best, Gerd Müller, Just Fontaine

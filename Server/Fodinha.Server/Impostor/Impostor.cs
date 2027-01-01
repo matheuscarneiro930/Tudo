@@ -21,7 +21,7 @@ namespace Fodinha.Server
         public static void Map(WebApplication app, bool trustProxy)
         {
             byte[] page = Encoding.UTF8.GetBytes(ReadResource("index.html"));
-            var game = new ImpostorGame(ReadResource("jogadores.txt"));
+            var game = new ImpostorGame(ReadResource("jogadores.txt"), ReadResource("clubes.txt"));
 
             async Task Page(HttpContext ctx)
             {
@@ -75,7 +75,14 @@ namespace Fodinha.Server
         public const int MaxPlayers = 15, MaxRooms = 500, RoomsPerHour = 40, WrongCodesPerMinute = 20;
         private const string Letters = "ABCDEFGHJKLMNPRSTUVXZ";
 
-        private sealed record Group(string Position, string Country, string Detail, string[] Names);
+        /// <summary>Jogadores parecidos entre si. Os três fatos valem para todos e são as dicas do impostor.</summary>
+        private sealed record Group(string[] Facts, string[] Names, Club Club = null, bool Recent = false);
+        private sealed record Club(string Name, string Region, string[] Colors);
+
+        private static readonly string[] CountryLabels = { "Posição", "País ou região", "Detalhe" }, ClubLabels = { "Posição", "Clube", "Época" };
+        /// <summary>"Só os famosos": quantos de cada posição entram por clube e época (o arquivo vem do mais famoso para o menos).</summary>
+        private static readonly Dictionary<string, int> FamousCut = new Dictionary<string, int>
+            { ["Goleiro"] = 2, ["Zagueiro"] = 3, ["Lateral"] = 3, ["Meio-campista"] = 5, ["Atacante"] = 6 };
 
         private sealed class Player
         {
@@ -96,12 +103,14 @@ namespace Fodinha.Server
 
         private sealed class Room
         {
-            public string Code, Phase = "sala", Notice = "";
+            public string Code, Phase = "sala", Notice = "", List = "famosos", Era = "todos";
             public int Version = 1, NextId, Owner, Rounds;
             public bool Hints;
             public double Used;
             public readonly List<Player> Players = new List<Player>();
             public readonly HashSet<string> Themes = new HashSet<string>();
+            /// <summary>Clubes escolhidos. Vazio = todos.</summary>
+            public readonly HashSet<Club> Clubs = new HashSet<Club>();
             public readonly HashSet<string> Drawn = new HashSet<string>();
             public Round Round;
         }
@@ -116,12 +125,14 @@ namespace Fodinha.Server
         private readonly object gate = new object();
         private readonly List<string> themes = new List<string>();
         private readonly Dictionary<string, List<Group>> groups = new Dictionary<string, List<Group>>();
+        private readonly List<Club> clubs = new List<Club>();
+        private readonly List<Group> squads = new List<Group>(), famous = new List<Group>();
         private readonly Dictionary<string, Room> rooms = new Dictionary<string, Room>();
         private readonly Dictionary<string, Visitor> visitors = new Dictionary<string, Visitor>();
         private readonly Func<double> clock;
         private double lastSweep;
 
-        public ImpostorGame(string playersFile, Func<double> clock = null)
+        public ImpostorGame(string playersFile, string clubsFile, Func<double> clock = null)
         {
             this.clock = clock ?? (() => Environment.TickCount64 / 1000.0);
             string theme = null;
@@ -139,10 +150,41 @@ namespace Fodinha.Server
                 var parts = line.Split('|');
                 var names = parts.Length == 4 ? parts[3].Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) : null;
                 if (theme == null || names == null || names.Length < 2) throw new FormatException("Linha errada em jogadores.txt: " + line);
-                groups[theme].Add(new Group(parts[0], parts[1], parts[2], names));
+                groups[theme].Add(new Group(parts[..3], names));
             }
             if (themes.Count == 0) throw new FormatException("jogadores.txt está vazio.");
+            ReadClubs(clubsFile);
         }
+
+        private void ReadClubs(string file)
+        {
+            Club club = null;
+            foreach (var raw in file.Split('\n'))
+            {
+                string line = raw.Trim();
+                if (line.Length == 0 || line[0] == '#') continue;
+                var parts = line.Trim('[', ']').Split('|');
+                if (line[0] == '[' && parts.Length == 5)
+                {
+                    clubs.Add(club = new Club(parts[0], parts[1], parts[2..]));
+                    continue;
+                }
+                var names = parts.Length == 3 ? parts[2].Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) : null;
+                if (club == null || names == null || names.Length < 2 || parts[0] is not ("R" or "L") || !FamousCut.TryGetValue(parts[1], out int cut))
+                    throw new FormatException("Linha errada em clubes.txt: " + line);
+                bool recent = parts[0] == "R";
+                var squad = new Group(new[] { parts[1], club.Name, recent ? "De 2015 para cá" : "Antes de 2015" }, names, club, recent);
+                squads.Add(squad);
+                famous.Add(squad with { Names = names.Take(cut).ToArray() });
+            }
+            if (clubs.Count == 0) throw new FormatException("clubes.txt está vazio.");
+        }
+
+        /// <summary>Grupos que entram no sorteio da sala, conforme a lista, a época e os clubes escolhidos.</summary>
+        private List<Group> Open(Room room) => room.List == "geral"
+            ? themes.Where(room.Themes.Contains).SelectMany(t => groups[t]).ToList()
+            : (room.List == "famosos" ? famous : squads).Where(g => (room.Clubs.Count == 0 || room.Clubs.Contains(g.Club)) &&
+                (room.Era == "todos" || g.Recent == (room.Era == "recentes"))).ToList();
 
         public int RoomCount { get { lock (gate) return rooms.Count; } }
 
@@ -231,6 +273,21 @@ namespace Fodinha.Server
                 case "tipo" when !playing:
                     room.Hints = field("d") == "dica";
                     break;
+                case "lista" when !playing && field("d") is "famosos" or "clubes" or "geral":
+                    room.List = field("d");
+                    break;
+                case "era" when !playing && field("d") is "todos" or "recentes" or "lendas":
+                    room.Era = field("d");
+                    break;
+                case "clube" when !playing && id >= 0 && id < clubs.Count:
+                    if (!room.Clubs.Remove(clubs[id])) room.Clubs.Add(clubs[id]);
+                    break;
+                case "regiao" when !playing:
+                    var region = clubs.Where(c => c.Region == field("d")).ToList();
+                    if (region.Count == 0) room.Clubs.Clear();
+                    else if (region.All(room.Clubs.Contains)) room.Clubs.ExceptWith(region);
+                    else room.Clubs.UnionWith(region);
+                    break;
                 case "comecar":
                     if (room.Players.Count < 3) return "Precisa de pelo menos 3 pessoas.";
                     // Toque duplo: o segundo pedido ainda fala da rodada anterior e é ignorado.
@@ -256,10 +313,10 @@ namespace Fodinha.Server
             return null;
         }
 
-        /// <summary>Sorteia um jogador que ainda não saiu nessa sala; depois, outro do mesmo grupo (posição, país e mais um ponto).</summary>
+        /// <summary>Sorteia um jogador que ainda não saiu nessa sala; depois, outro do mesmo grupo.</summary>
         private void Draw(Room room)
         {
-            var open = themes.Where(room.Themes.Contains).SelectMany(t => groups[t]).ToList();
+            var open = Open(room);
             List<(Group Group, string Name)> Fresh() => open.SelectMany(g => g.Names.Where(n => !room.Drawn.Contains(n)).Select(n => (g, n))).ToList();
             var fresh = Fresh();
             if (fresh.Count == 0) { room.Drawn.Clear(); fresh = Fresh(); }
@@ -326,6 +383,8 @@ namespace Fodinha.Server
             {
                 ["v"] = room.Version, ["cod"] = room.Code, ["fase"] = room.Phase, ["eu"] = me.Id, ["dono"] = room.Owner,
                 ["tipo"] = room.Hints ? "dica" : "parecido", ["aviso"] = room.Notice,
+                ["lista"] = room.List, ["era"] = room.Era, ["qtd"] = Open(room).SelectMany(g => g.Names).Distinct().Count(),
+                ["clubes"] = clubs.Select(c => new object[] { c.Name, room.Clubs.Contains(c) ? 1 : 0, c.Region }),
                 ["temas"] = themes.Select(t => new object[] { t, room.Themes.Contains(t) ? 1 : 0, groups[t].Sum(g => g.Names.Length) }),
                 ["jog"] = room.Players.Select(p => new { id = p.Id, n = p.Name, on = p.Online ? 1 : 0 })
             };
@@ -333,10 +392,12 @@ namespace Fodinha.Server
             if (round == null || room.Phase == "sala") return JsonSerializer.Serialize(state);
 
             bool inside = round.Order.Contains(me.Id), impostor = me.Id == round.Impostor;
-            string[] facts = { round.Group.Position, round.Group.Country, round.Group.Detail };
+            string[] facts = round.Group.Facts;
+            var club = round.Group.Club;
             var r = new Dictionary<string, object>
             {
-                ["tipo"] = round.Hints ? "dica" : "parecido", ["comeca"] = round.Order[0], ["num"] = room.Rounds, ["dentro"] = inside ? 1 : 0
+                ["tipo"] = round.Hints ? "dica" : "parecido", ["comeca"] = round.Order[0], ["num"] = room.Rounds, ["dentro"] = inside ? 1 : 0,
+                ["rot"] = club == null ? CountryLabels : ClubLabels
             };
             // No modo "parecido" nada aqui avisa quem é o impostor: nem ele fica sabendo.
             if (round.Hints && impostor) { r["souImp"] = 1; r["dica"] = facts; }
@@ -348,6 +409,8 @@ namespace Fodinha.Server
                 r["comum"] = facts;
                 if (!round.Hints) r["outra"] = round.Other;
             }
+            // O clube é o mesmo para os dois jogadores, então mostrar não entrega ninguém.
+            if (club != null && (inside || room.Phase == "fim")) { r["clube"] = club.Name; r["cores"] = club.Colors; }
             state["r"] = r;
             return JsonSerializer.Serialize(state);
         }

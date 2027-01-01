@@ -22,7 +22,8 @@ namespace Fodinha.Server.Tests
         {
             now = 1000;
             string file = ImpostorSite.ReadResource("jogadores.txt");
-            game = new ImpostorGame(file, () => now);
+            string clubs = ImpostorSite.ReadResource("clubes.txt");
+            game = new ImpostorGame(file, clubs, () => now);
             groupsOf = new Dictionary<string, List<string>>();
             foreach (var line in file.Split('\n').Select(l => l.Trim()).Where(l => l.Contains('|') && l[0] != '#'))
                 foreach (var name in line.Split('|')[3].Split(',').Select(n => n.Trim()))
@@ -37,12 +38,13 @@ namespace Fodinha.Server.Tests
             return JsonDocument.Parse(game.Handle(k => d.TryGetValue(k, out var v) ? v : "", address)).RootElement;
         }
 
-        private (string Code, string[] Tokens) Room(string mode)
+        private (string Code, string[] Tokens) Room(string mode, string list = "famosos")
         {
             var r = Ask("1", "a", "criar", "nome", "Ana", "d", mode);
             string code = r.GetProperty("sala").GetString();
             var tokens = new List<string> { r.GetProperty("tok").GetString() };
             foreach (var n in new[] { "Bia", "Caio" }) tokens.Add(Ask("1", "a", "entrar", "s", code.ToLower(), "nome", n).GetProperty("tok").GetString());
+            if (list != "famosos") Ask("1", "a", "lista", "s", code, "t", tokens[0], "d", list);
             return (code, tokens.ToArray());
         }
 
@@ -52,7 +54,7 @@ namespace Fodinha.Server.Tests
         [TestCase("dica")]
         public void CadaUmRecebeSoOSeu(string mode)
         {
-            var (code, tokens) = Room(mode);
+            var (code, tokens) = Room(mode, "geral");
             var impostors = new int[3];
             var seen = new HashSet<string>();
             for (int k = 1; k <= 400; k++)
@@ -76,6 +78,70 @@ namespace Fodinha.Server.Tests
                 Assert.That(end.GetProperty("certa").GetString(), Is.EqualTo(right));
             }
             Assert.That(impostors.Min(), Is.GreaterThan(80), "todo mundo tem que ser impostor");
+        }
+
+        private static readonly string[] BigSix = { "Arsenal", "Chelsea", "Liverpool", "Manchester City", "Manchester United", "Tottenham" };
+
+        /// <summary>Por clube: os dois jogadores sempre do mesmo clube, posição e época, e só do que o dono escolheu.</summary>
+        [TestCase("famosos", "recentes", "Big Six", "parecido")]
+        [TestCase("famosos", "lendas", "Brasil", "dica")]
+        [TestCase("famosos", "todos", "", "parecido")]
+        [TestCase("clubes", "recentes", "Outros da Europa", "parecido")]
+        public void PorClube(string list, string era, string region, string mode)
+        {
+            var squads = new Dictionary<string, string[]>();
+            string club = "", reg = "";
+            foreach (var l in ImpostorSite.ReadResource("clubes.txt").Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0 && l[0] != '#'))
+            {
+                var p = l.Trim('[', ']').Split('|');
+                if (l[0] == '[') { club = p[0]; reg = p[1]; if (reg == "Big Six") Assert.That(BigSix, Does.Contain(club)); continue; }
+                squads[p[1] + "|" + club + "|" + (p[0] == "R" ? "De 2015 para cá" : "Antes de 2015") + "|" + reg] = p[2].Split(',').Select(n => n.Trim()).ToArray();
+            }
+            var (code, tokens) = Room(mode, list);
+            Ask("1", "a", "era", "s", code, "t", tokens[1], "d", "lendas");
+            Assert.That(Ask("1", "a", "era", "s", code, "t", tokens[0], "d", "qualquer").GetProperty("era").GetString(), Is.EqualTo("todos"), "só o dono muda, e só para valor certo");
+            Ask("1", "a", "era", "s", code, "t", tokens[0], "d", era);
+            if (region != "") Ask("1", "a", "regiao", "s", code, "t", tokens[0], "d", region);
+            var clubsSeen = new HashSet<string>();
+            for (int k = 1; k <= 300; k++)
+            {
+                Ask("1", "a", "comecar", "s", code, "t", tokens[0], "n", (k - 1).ToString());
+                Assert.That(Ask("1", "a", "era", "s", code, "t", tokens[0], "d", "todos").GetProperty("era").GetString(), Is.EqualTo(era), "não muda durante a rodada");
+                var views = tokens.Select(t => Ask("1", "a", "estado", "s", code, "t", t, "v", "0").GetProperty("r")).ToArray();
+                Assert.That(views.Select(v => v.GetProperty("clube").GetString()).Distinct().Count(), Is.EqualTo(1));
+                foreach (var v in views) foreach (var secret in new[] { "imp", "certa", "outra", "comum" }) Assert.That(Has(v, secret), Is.False);
+                var end = Ask("1", "a", "revelar", "s", code, "t", tokens[0]).GetProperty("r");
+                var facts = end.GetProperty("comum").EnumerateArray().Select(f => f.GetString()).ToArray();
+                var (key, names) = squads.Single(q => q.Key.StartsWith(string.Join("|", facts) + "|"));
+                if (region != "") Assert.That(key, Does.EndWith("|" + region));
+                if (era != "todos") Assert.That(facts[2], Is.EqualTo(era == "recentes" ? "De 2015 para cá" : "Antes de 2015"));
+                var pool = list == "famosos" ? names.Take(6).ToArray() : names;
+                string right = end.GetProperty("certa").GetString();
+                Assert.That(pool, Does.Contain(right));
+                if (mode == "parecido") Assert.That(pool.Where(n => n != right), Does.Contain(end.GetProperty("outra").GetString()));
+                clubsSeen.Add(facts[1]);
+            }
+            if (region == "Big Six") Assert.That(clubsSeen, Is.EquivalentTo(BigSix));
+            if (region == "") Assert.That(clubsSeen.Count, Is.EqualTo(24));
+        }
+
+        [Test]
+        public void EscolhaDeClubes()
+        {
+            var (code, t) = Room("parecido");
+            JsonElement Do(string a, string k, string v) => Ask("1", "a", a, "s", code, "t", t[0], k, v);
+            int On(JsonElement s) => s.GetProperty("clubes").EnumerateArray().Count(c => c[1].GetInt32() == 1);
+            int all = Do("estado", "v", "0").GetProperty("qtd").GetInt32();
+            Assert.That(all, Is.GreaterThan(400));
+            var one = Do("clube", "id", "0");
+            Assert.That((On(one), one.GetProperty("qtd").GetInt32() < 40), Is.EqualTo((1, true)));
+            Assert.That(On(Do("regiao", "d", "Brasil")), Is.EqualTo(11));
+            Assert.That(On(Do("regiao", "d", "Big Six")), Is.EqualTo(17));
+            Assert.That(On(Do("regiao", "d", "Brasil")), Is.EqualTo(6));
+            Assert.That(On(Do("clube", "id", "99")), Is.EqualTo(6));
+            var clear = Do("regiao", "d", "");
+            Assert.That((On(clear), clear.GetProperty("qtd").GetInt32()), Is.EqualTo((0, all)));
+            TestContext.Out.WriteLine("famosos: " + all + ", recentes: " + Do("era", "d", "recentes").GetProperty("qtd") + ", lendas: " + Do("era", "d", "lendas").GetProperty("qtd"));
         }
 
         [Test]
