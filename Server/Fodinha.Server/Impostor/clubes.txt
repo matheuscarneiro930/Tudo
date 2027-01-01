@@ -172,7 +172,7 @@ L|Meio-campista|Steven Gerrard, Xabi Alonso, Javier Mascherano, Lucas Leiva, Lui
 L|Atacante|Luis Suárez, Fernando Torres, Michael Owen, Robbie Fowler, Kenny Dalglish, Ian Rush, Kevin Keegan, Dirk Kuyt, Peter Crouch, Mario Balotelli, Andy Carroll
 
 [Manchester City|Premier League|#7fc0ec|#ffffff|#0b1a24]
-R|Goleiro|Ederson Moraes, Gianluigi Donnarumma, Joe Hart, Claudio Bravo, Ariel Ortega
+R|Goleiro|Ederson Moraes, Gianluigi Donnarumma, Joe Hart, Claudio Bravo, Stefan Ortega
 R|Zagueiro|Rúben Dias, Vincent Kompany, John Stones, Nicolás Otamendi, Aymeric Laporte, Joško Gvardiol, Nathan Aké, Manuel Akanji, Eliaquim Mangala
 R|Lateral|Kyle Walker, João Cancelo, Oleksandr Zinchenko, Danilo Luiz, Pablo Zabaleta, Aleksandar Kolarov, Rico Lewis
 R|Meio-campista|Kevin De Bruyne, Rodri Hernández, Bernardo Silva, Phil Foden, David Silva, İlkay Gündoğan, Fernandinho, Yaya Touré, Jack Grealish, Mateo Kovačić, Tijjani Reijnders, Rayan Cherki

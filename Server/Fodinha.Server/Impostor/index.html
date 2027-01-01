@@ -50,7 +50,7 @@ li button { min-height:44px; min-width:44px; padding:0 8px; box-shadow:none; bac
 @keyframes entra { from { transform:translateY(24px) scale(.94); } }
 .opc.tres { grid-template-columns:repeat(3,1fr); } .opc.tres button { padding:10px 4px; }
 .chips { display:flex; flex-wrap:wrap; gap:8px; } .chips button { min-height:44px; padding:8px 11px; font-size:16px; } .chips button[aria-pressed=true] { background:var(--branco); color:var(--tinta); box-shadow:none; }
-.fixo { position:sticky; bottom:0; margin:0 -18px calc(-20px - env(safe-area-inset-bottom)); padding:12px 18px calc(16px + env(safe-area-inset-bottom)); background:var(--placar); z-index:2; display:grid; gap:8px; }
+.fixo { position:sticky; bottom:0; margin:auto -18px calc(-20px - env(safe-area-inset-bottom)); padding:12px 18px calc(16px + env(safe-area-inset-bottom)); background:var(--placar); z-index:2; display:grid; gap:8px; }
 .sorteio { text-align:left; } .sorteio .topo { min-height:0; }
 .reg { display:grid; gap:8px; } .reg .topo { min-height:44px; } .reg b { font-size:18px; }
 .duas .mau { background:var(--vermelho); border-radius:8px; justify-self:center; margin:6px auto 0; width:max-content; padding:1px 12px; }
@@ -87,10 +87,12 @@ function erro(t) { var e = document.getElementById("erro"); e.textContent = t; e
 
 // A camisa com o nome nas costas. O tamanho da letra é medido para o nome caber sempre.
 var regua = document.createElement("canvas").getContext("2d"), LETRA = getComputedStyle(document.documentElement).getPropertyValue("--letra");
-function linhas(n) { var p = n.split(" "); if (p.length < 2 || n.length < 9) return [n]; var melhor = null, i; for (i = 1; i < p.length; i++) { var a = p.slice(0, i).join(" "), b = p.slice(i).join(" "), m = Math.max(a.length, b.length); if (!melhor || m < melhor.m) melhor = { m:m, l:[a, b] }; } return melhor.l; }
+function linhas(n) { var p = n.split(" "), i, j, m3 = null;
+  if (n.length > 22 && p.length > 2) { for (i = 1; i < p.length - 1; i++) for (j = i + 1; j < p.length; j++) { var l = [p.slice(0, i).join(" "), p.slice(i, j).join(" "), p.slice(j).join(" ")], x = Math.max(l[0].length, l[1].length, l[2].length); if (!m3 || x < m3.m) m3 = { m:x, l:l }; } return m3.l; }
+  if (p.length < 2 || n.length < 9) return [n]; var melhor = null; for (i = 1; i < p.length; i++) { var a = p.slice(0, i).join(" "), b = p.slice(i).join(" "), m = Math.max(a.length, b.length); if (!melhor || m < melhor.m) melhor = { m:m, l:[a, b] }; } return melhor.l; }
 function camisa(nome, c, classe) {
   var l = linhas(nome.toUpperCase()), id = "c" + (++ns); regua.font = "700 100px " + LETRA;
-  var larg = Math.max.apply(null, l.map(function (x) { return regua.measureText(x).width; })), t = Math.min(l.length > 1 ? 58 : 72, 184 / larg * 100), y = 166 - (l.length - 1) * t * .5 + t * .34;
+  var larg = Math.max.apply(null, l.map(function (x) { return regua.measureText(x).width; })), t = Math.min(l.length > 2 ? 46 : l.length > 1 ? 58 : 72, 184 / larg * 100), y = 166 - (l.length - 1) * t * .5 + t * .34;
   var d = el("div", { "class":"camisa " + (classe || ""), role:"img", "aria-label":nome });
   d.innerHTML = '<svg viewBox="0 0 320 300" width="100%" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" x2="1"><stop offset="0" stop-color="' + c.b + '"/><stop offset=".3" stop-color="' + c.a + '"/><stop offset=".72" stop-color="' + c.a + '"/><stop offset="1" stop-color="' + c.b + '"/></linearGradient></defs>'
     + '<path d="M112 14 50 36 4 112l46 30 14-16v160c60 12 132 12 192 0V126l14 16 46-30-46-76-62-22c-12 22-84 22-96 0z" fill="url(#' + id + ')"/>'
@@ -101,6 +103,16 @@ function camisa(nome, c, classe) {
 // Cores do clube sorteado (a mesma para todo mundo). Sem clube, a camisa é a amarela.
 function escuro(h) { return "#" + [1, 3, 5].map(function (i) { return ("0" + Math.round(parseInt(h.substr(i, 2), 16) * .8).toString(16)).slice(-2); }).join(""); }
 function corDe(r, senao) { var c = r.cores; return c ? { a:c[0], b:escuro(c[0]), g:c[1], t:c[2] } : senao; }
+// Modalidade Marvel: um cartaz de quadrinhos no lugar da camisa.
+function cartaz(nome, mau, classe) {
+  var l = linhas(nome.toUpperCase()), id = "k" + (++ns), i, raios = "", pontos = ""; regua.font = "700 100px " + LETRA;
+  var larg = Math.max.apply(null, l.map(function (x) { return regua.measureText(x).width; })), t = Math.min(l.length > 2 ? 50 : 66, 250 / larg * 100), y = 152 - (l.length - 1) * t * .52 + t * .34;
+  for (i = 0; i < 16; i++) { var a = i * Math.PI / 8, b = a + Math.PI / 16; raios += "M160 150L" + (160 + 260 * Math.cos(a)).toFixed(0) + " " + (150 + 260 * Math.sin(a)).toFixed(0) + "L" + (160 + 260 * Math.cos(b)).toFixed(0) + " " + (150 + 260 * Math.sin(b)).toFixed(0) + "z"; }
+  for (i = 0; i < 40; i++) pontos += '<circle cx="' + (22 + i % 10 * 16) + '" cy="' + (26 + Math.floor(i / 10) * 16) + '" r="' + (5 - i % 10 * .45).toFixed(1) + '"/>';
+  var c = mau ? ["#26302b", "#39463f"] : ["#c3121f", "#e02b35"], d = el("div", { "class":"camisa " + (classe || ""), role:"img", "aria-label":nome });
+  d.innerHTML = '<svg viewBox="0 0 320 300" width="100%" aria-hidden="true"><defs><clipPath id="' + id + '"><rect x="14" y="14" width="292" height="272" rx="16"/></clipPath></defs><rect x="6" y="6" width="308" height="288" rx="22" fill="#fdfcf3"/><g clip-path="url(#' + id + ')"><path d="M0 0h320v300H0z" fill="' + c[0] + '"/><path d="' + raios + '" fill="' + c[1] + '"/><g fill="#ffd52e" opacity=".8">' + pontos + '</g></g></svg>';
+  l.forEach(function (x, i) { var e = document.createElementNS("http://www.w3.org/2000/svg", "text"); e.textContent = x; e.setAttribute("x", 160); e.setAttribute("y", y + i * t * 1.04); e.setAttribute("text-anchor", "middle"); e.setAttribute("fill", "#fff"); e.setAttribute("stroke", "#1a0d0d"); e.setAttribute("stroke-width", t * .16); e.setAttribute("stroke-linejoin", "round"); e.setAttribute("paint-order", "stroke"); e.setAttribute("style", "font:700 " + t.toFixed(1) + "px " + LETRA.replace(/"/g, "'")); d.firstChild.appendChild(e); });
+  return d; }
 function mini(i) { var c = CORES[i % CORES.length], d = el("span"); d.innerHTML = '<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M40 6 12 20 2 48l20 8 4-10v58h68V46l4 10 20-8-10-28L80 6c-4 9-36 9-40 0z" fill="' + c[0] + '"/><text x="60" y="80" text-anchor="middle" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="44" fill="' + c[1] + '">' + (i + 1) + '</text></svg>'; return d.firstChild; }
 
 function pede(d, fn) {
@@ -130,7 +142,7 @@ function casa(convite) {
   window.scrollTo(0, 0);
   tela([ el("h1", {}, [ document.createTextNode("Impostor "), el("em", { texto:"da bola" }) ]),
     el("div", { "class":"trio" }, [ camisa("Ronaldo", AMARELA), camisa("Romário", VERMELHA), camisa("Ronaldo", AMARELA) ]),
-    el("p", { "class":"centro", texto:"Cada um recebe um jogador no celular. Um de vocês é o impostor." }),
+    el("p", { "class":"centro", texto:"Cada um recebe um nome no celular: jogador ou Marvel. Um de vocês é o impostor." }),
     el("div", { "class":"fim" }, [ nome, convite ? bt("Entrar na sala " + convite, "forte", entrar) : bt("Criar sala", "forte", criar),
       convite ? bt("Criar outra sala", "cheio", criar) : el("div", { "class":"par" }, [ cod, bt("Entrar", "", entrar) ]) ]) ]); }
 
@@ -138,8 +150,8 @@ function escolher() {
   function op(c, t, d, tipo) { return el("button", { type:"button", "class":"escolha", onclick:function () { pede({ a:"criar", nome:le("nome") || "Jogador", d:tipo }, function (r) { filtros = !!(r && r.tok); entra(r); }); } }, [ c, el("span", {}, [ el("span", { "class":"rot", texto:t }), el("span", { texto:d }) ]) ]); }
   window.scrollTo(0, 0);
   tela([ el("div", { "class":"topo" }, [ bt("Voltar", "", function () { casa(); }) ]), el("h1", { "class":"medio", texto:"Como vai ser o impostor?" }),
-    op(camisa("Romário", VERMELHA), "Jogador parecido", "Ele recebe outro jogador, parecido com o do grupo. Ninguém sabe quem é o impostor, nem ele.", "parecido"),
-    op(camisa("?", PRETA), "Só as dicas", "Ele sabe que é o impostor e recebe a posição, o país e a época do jogador. Tem que blefar.", "dica") ]); }
+    op(camisa("Romário", VERMELHA), "Nome parecido", "Ele recebe outro nome, parecido com o do grupo. Ninguém sabe quem é o impostor, nem ele.", "parecido"),
+    op(camisa("?", PRETA), "Só as dicas", "Ele sabe que é o impostor e recebe três dicas do nome do grupo. Tem que blefar.", "dica") ]); }
 
 function J(id) { return E.jog.filter(function (j) { return j.id === id; })[0] || { n:"Quem saiu", on:0, id:0 }; }
 function souDono() { return E.eu === E.dono; }
@@ -153,7 +165,7 @@ function lobby() {
   tela([ topo(), E.aviso ? el("p", { "class":"aviso", texto:E.aviso }) : null,
     el("div", { "class":"placar" }, [ el("div", { "class":"cod", texto:E.cod }), el("p", { texto:BASE ? "Os outros abrem" : "No mesmo Wi-Fi, os outros abrem" }), el("p", {}, [ el("b", { texto:link }) ]),
       bt(navigator.share ? "Mandar o link" : "Copiar o link", "", function () { if (navigator.share) { navigator.share({ title:"Impostor da Bola", text:"Entra na minha sala do Impostor:", url:location.protocol + "//" + link }).catch(function () {}); return; } var t = el("textarea"); t.value = location.protocol + "//" + link; document.body.appendChild(t); t.select(); t.setSelectionRange(0, 99); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.parentNode.removeChild(t); erro(ok ? "Link copiado." : "Copie na mão: " + link); }) ]),
-    el("div", { "class":"comum sorteio" }, [ el("h2", { texto:"Jogadores no sorteio" }), el("p", { texto:resumo() }), d ? bt("Escolher ligas, lendas e recentes", "cheio", function () { filtros = true; window.scrollTo(0, 0); sorteio(); }) : el("small", { texto:"Quem muda é " + J(E.dono).n + ", o dono da sala." }) ]),
+    el("div", { "class":"comum sorteio" }, [ el("h2", { texto:"O que vai cair" }), el("p", { texto:resumo() }), d ? bt("Escolher futebol ou Marvel", "cheio", function () { filtros = true; window.scrollTo(0, 0); sorteio(); }) : el("small", { texto:"Quem muda é " + J(E.dono).n + ", o dono da sala." }) ]),
     el("h2", { texto:"Em campo (" + E.jog.length + ")" }),
     el("ul", {}, E.jog.map(function (j, i) { return el("li", { "class":j.on ? "" : "fora" }, [ mini(i), el("span", { "class":"nome", texto:j.n + (j.id === E.eu ? " (você)" : "") }), el("small", { texto:j.id === E.dono ? "dono da sala" : j.on ? "" : "sem conexão" }),
       d && j.id !== E.eu ? bt("Tirar", "", function () { manda("tirar", { id:j.id }); }) : null ]); })),
@@ -161,13 +173,14 @@ function lobby() {
 
 // Tela do dono: o que entra no sorteio. Abre sozinha quando a sala é criada.
 function sorteio() {
-  var liga = E.lista === "liga";
-  tela([ el("div", { "class":"topo" }, [ el("h2", { texto:"Jogadores no sorteio" }) ]),
-    opc([["Por liga", liga, muda("lista", "liga"), "recentes e lendas"], ["Por clube", !liga, muda("lista", "clube"), "escolha os times"]]) ].concat(
+  var liga = E.lista === "liga", marvel = E.lista === "marvel";
+  function temas() { return opc(E.temas.map(function (t, i) { return [t[0], t[1], function () { manda("tema", { id:i }); }, t[2], t[3]]; }).filter(function (t) { return (t[4] === "marvel") === marvel; })); }
+  tela([ el("div", { "class":"topo" }, [ el("h2", { texto:"O que vai cair" }) ]),
+    opc([["Futebol por liga", liga, muda("lista", "liga")], ["Futebol por clube", E.lista === "clube", muda("lista", "clube")], ["Marvel", marvel, muda("lista", "marvel"), "heróis e filmes"]], "tres") ].concat(
     liga ? [ el("div", { "class":"chips" }, [ bt("Tudo", "", muda("atalho", "tudo")), bt("Só recentes", "", muda("atalho", "recentes")), bt("Só lendas", "", muda("atalho", "lendas")), bt("Limpar", "", muda("atalho", "nada")) ]),
-      opc(E.temas.map(function (t, i) { return [t[0], t[1], function () { manda("tema", { id:i }); }, t[2]]; })) ] : clubes(),
-    [ el("h2", { texto:"Quantos nomes" }), opc([["Só os famosos", E.nomes === "famosos", muda("nomes", "famosos"), "os principais de cada clube"], ["Mais nomes", E.nomes === "todos", muda("nomes", "todos"), "fica mais difícil"]]),
-      el("h2", { texto:"O impostor recebe" }), opc([["Jogador parecido", E.tipo === "parecido", muda("tipo", "parecido"), "não sabe que é ele"], ["Só as dicas", E.tipo === "dica", muda("tipo", "dica"), "sabe que é ele"]]),
+      temas() ] : marvel ? [ temas() ] : clubes(),
+    marvel ? [] : [ el("h2", { texto:"Quantos nomes" }), opc([["Só os famosos", E.nomes === "famosos", muda("nomes", "famosos"), "os principais de cada clube"], ["Mais nomes", E.nomes === "todos", muda("nomes", "todos"), "fica mais difícil"]]) ],
+    [ el("h2", { texto:"O impostor recebe" }), opc([["Nome parecido", E.tipo === "parecido", muda("tipo", "parecido"), "não sabe que é ele"], ["Só as dicas", E.tipo === "dica", muda("tipo", "dica"), "sabe que é ele"]]),
       el("div", { "class":"fixo" }, [ bt(E.qtd ? "Pronto: " + E.qtd + " nomes" : "Marque pelo menos um", "forte", function () { if (!E.qtd) return erro("Marque pelo menos uma opção."); filtros = false; window.scrollTo(0, 0); lobby(); }) ]) ])); }
 function muda(a, v) { return function () { manda(a, { d:v }); }; }
 function clubes() {
@@ -181,25 +194,25 @@ function clubes() {
       el("div", { "class":"chips" }, l.map(function (c) { return chip(c[0], c[1], function () { manda("clube", { id:E.clubes.indexOf(c) }); }); })) ]); })); }
 function resumo() {
   function nomes(l) { return l.filter(function (c) { return c[1]; }).map(function (c) { return c[0]; }); }
-  var l = nomes(E.temas), t = E.lista === "liga" ? (l.length === E.temas.length ? "Todas as ligas e todos os países, recentes e lendas" : l.length === 10 && E.temas.every(function (c, i) { return !!c[1] === i < 10; }) ? "Todas as ligas, recentes e lendas" : l.join(", ") || "Nada marcado") : (nomes(E.clubes).join(", ") || "Todos os clubes") + (E.era === "todos" ? "" : E.era === "recentes" ? ", só recentes" : ", só lendas");
-  return t + ". " + E.qtd + " nomes. Impostor " + (E.tipo === "dica" ? "só com dicas." : "com jogador parecido."); }
+  var l = nomes(E.temas.filter(function (c) { return (c[3] === "marvel") === (E.lista === "marvel"); })), t = E.lista === "marvel" ? "Marvel: " + (l.join(", ") || "nada marcado") : E.lista === "liga" ? (l.length === 14 ? "Todas as ligas e todos os países, recentes e lendas" : l.length === 10 && E.temas.every(function (c) { return c[3] === "marvel" || !!c[1] === (c[3] === "liga"); }) ? "Todas as ligas, recentes e lendas" : l.join(", ") || "Nada marcado") : (nomes(E.clubes).join(", ") || "Todos os clubes") + (E.era === "todos" ? "" : E.era === "recentes" ? ", só recentes" : ", só lendas");
+  return t + ". " + E.qtd + " nomes. Impostor " + (E.tipo === "dica" ? "só com dicas." : "com nome parecido."); }
 
 function fatos(l) { return E.r.rot.map(function (n, i) { return el("div", {}, [ el("span", { texto:n }), el("b", { texto:l[i] }) ]); }); }
 
 function rodada() {
   var d = souDono(), r = E.r, efeito = "grande" + (entrou ? " entra" : ""), meio;
   if (!r.dentro) meio = [ el("p", { "class":"aviso", texto:"Você entrou no meio. Na próxima você joga." }) ];
-  else if (r.souImp) meio = [ el("h1", { "class":"medio", texto:"Você é o impostor" }), camisa("?", PRETA, efeito + " menor"), el("div", { "class":"comum" }, [ el("h2", { texto:"Dicas do jogador" }) ].concat(fatos(r.dica))) ];
-  else meio = [ camisa(r.nome, corDe(r, AMARELA), efeito), r.clube ? el("p", { "class":"centro", texto:r.clube }) : null ];
-  var b = bt("Próximo jogador", "forte", function () { proximo(b); });
+  else if (r.souImp) meio = [ el("h1", { "class":"medio", texto:"Você é o impostor" }), (r.marvel ? cartaz("?", true, efeito + " menor") : camisa("?", PRETA, efeito + " menor")), el("div", { "class":"comum" }, [ el("h2", { texto:"Suas dicas" }) ].concat(fatos(r.dica))) ];
+  else meio = [ r.marvel ? cartaz(r.nome, false, efeito) : camisa(r.nome, corDe(r, AMARELA), efeito), r.clube ? el("p", { "class":"centro", texto:r.clube }) : null ];
+  var b = bt("Próxima rodada", "forte", function () { proximo(b); });
   tela([ topo() ].concat(meio, [ el("h2", { style:"text-align:center", texto:J(r.comeca).n + " começa" }),
     el("div", { "class":"fim" }, d ? [ bt("Revelar o impostor", "cheio", function () { manda("revelar"); }), b ] : [ el("p", { "class":"centro", texto:J(E.dono).n + " revela e passa para o próximo." }) ]) ])); }
 
 function fim() {
-  var d = souDono(), r = E.r, par = r.tipo === "parecido", b = bt("Próximo jogador", "forte", function () { proximo(b); });
+  var d = souDono(), r = E.r, par = r.tipo === "parecido", b = bt("Próxima rodada", "forte", function () { proximo(b); });
   tela([ topo(), el("h1", { texto:"Era " + J(r.imp).n + "!" }),
-    el("div", { "class":"duas" + (entrou ? " entra" : "") }, [ el("div", {}, [ camisa(r.certa, corDe(r, AMARELA)), el("p", { texto:"Grupo" }) ]), el("div", {}, [ camisa(par ? r.outra : "?", par ? corDe(r, VERMELHA) : PRETA), el("p", { "class":"mau", texto:"Impostor" }) ]) ]),
-    el("div", { "class":"comum" }, [ el("h2", { texto:par ? "Os dois têm em comum" : "O jogador" }) ].concat(fatos(r.comum))),
+    el("div", { "class":"duas" + (entrou ? " entra" : "") }, [ el("div", {}, [ r.marvel ? cartaz(r.certa) : camisa(r.certa, corDe(r, AMARELA)), el("p", { texto:"Grupo" }) ]), el("div", {}, [ r.marvel ? cartaz(par ? r.outra : "?", true) : camisa(par ? r.outra : "?", par ? corDe(r, VERMELHA) : PRETA), el("p", { "class":"mau", texto:"Impostor" }) ]) ]),
+    el("div", { "class":"comum" }, [ el("h2", { texto:par ? "Os dois têm em comum" : "As dicas eram" }) ].concat(fatos(r.comum))),
     el("div", { "class":"fim" }, d ? [ b, bt("Voltar para a sala", "cheio", function () { manda("lobby"); }) ] : [ el("p", { "class":"centro", texto:"Esperando " + J(E.dono).n + " passar para o próximo." }) ]) ]); }
 
 (function () { var m = location.pathname.slice(BASE.length).match(/^\/([A-Za-z]{4})$/), c = m ? m[1].toUpperCase() : ""; var s = le("sala");

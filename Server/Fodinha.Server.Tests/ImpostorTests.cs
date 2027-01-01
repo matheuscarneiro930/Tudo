@@ -23,7 +23,7 @@ namespace Fodinha.Server.Tests
             now = 1000;
             string file = ImpostorSite.ReadResource("jogadores.txt");
             string clubs = ImpostorSite.ReadResource("clubes.txt");
-            game = new ImpostorGame(file, clubs, () => now);
+            game = new ImpostorGame(file, clubs, ImpostorSite.ReadResource("marvel.txt"), () => now);
             groupsOf = new Dictionary<string, List<string>>();
             foreach (var line in file.Split('\n').Select(l => l.Trim()).Where(l => l.Contains('|') && l[0] != '#'))
                 foreach (var name in line.Split('|')[3].Split(',').Select(n => n.Trim()))
@@ -154,8 +154,8 @@ namespace Fodinha.Server.Tests
             string code = r.GetProperty("sala").GetString(), t = r.GetProperty("tok").GetString();
             foreach (var n in new[] { "Bia", "Caio" }) Ask("1", "a", "entrar", "s", code, "nome", n);
             JsonElement Do(string a, string k = "x", string v = "") => Ask("1", "a", a, "s", code, "t", t, k, v);
-            string[] On(JsonElement s) => s.GetProperty("temas").EnumerateArray().Where(c => c[1].GetInt32() == 1).Select(c => c[0].GetString()).ToArray();
-            var all = Do("estado", "v", "0").GetProperty("temas").EnumerateArray().Select(c => c[0].GetString()).ToArray();
+            string[] On(JsonElement s) => s.GetProperty("temas").EnumerateArray().Where(c => c[3].GetString() != "marvel" && c[1].GetInt32() == 1).Select(c => c[0].GetString()).ToArray();
+            var all = Do("estado", "v", "0").GetProperty("temas").EnumerateArray().Where(c => c[3].GetString() != "marvel").Select(c => c[0].GetString()).ToArray();
             Assert.That(all, Is.EqualTo(new[] { "Recentes do Brasileirão", "Lendas do Brasileirão", "Recentes da Premier League", "Lendas da Premier League", "Recentes do Espanhol", "Lendas do Espanhol",
                 "Recentes de Bayern e PSG", "Lendas de Bayern e PSG", "Recentes do Italiano", "Lendas do Italiano", "Brasileiros de hoje", "Lendas do Brasil", "Gringos de hoje", "Lendas gringas" }));
             Assert.That(On(Do("atalho", "d", "tudo")).Length, Is.EqualTo(14));
@@ -181,6 +181,33 @@ namespace Fodinha.Server.Tests
                 }
                 Do("lobby");
             }
+        }
+
+        [TestCase("parecido")]
+        [TestCase("dica")]
+        public void Marvel(string mode)
+        {
+            var lines = ImpostorSite.ReadResource("marvel.txt").Split('\n').Select(l => l.Trim()).Where(l => l.Contains('|') && l[0] != '#').Select(l => l.Split('|')).ToArray();
+            var (code, t) = Room(mode, "geral");
+            JsonElement Do(string a, string k = "x", string v = "") => Ask("1", "a", a, "s", code, "t", t[0], k, v);
+            int football = Do("estado", "v", "0").GetProperty("qtd").GetInt32();
+            Do("lista", "d", "marvel");
+            Assert.That(Do("atalho", "d", "nada").GetProperty("qtd").GetInt32(), Is.Zero);
+            Assert.That(Do("atalho", "d", "tudo").GetProperty("qtd").GetInt32(), Is.GreaterThan(150));
+            for (int k = 0; k < 250; k++)
+            {
+                Do("comecar", "n", k.ToString());
+                var views = t.Select(x => Ask("1", "a", "estado", "s", code, "t", x, "v", "0").GetProperty("r")).ToArray();
+                Assert.That(views.Count(v => Has(v, "souImp")), Is.EqualTo(mode == "dica" ? 1 : 0));
+                Assert.That(views.All(v => v.GetProperty("marvel").GetInt32() == 1 && !Has(v, "certa") && !Has(v, "comum")));
+                var end = Do("revelar").GetProperty("r");
+                var facts = end.GetProperty("comum").EnumerateArray().Select(f => f.GetString()).ToArray();
+                var names = lines.Single(l => l.Take(3).SequenceEqual(facts))[3].Split(',').Select(n => n.Trim()).ToArray();
+                Assert.That(names, Does.Contain(end.GetProperty("certa").GetString()));
+                if (mode == "parecido") Assert.That(names.Where(n => n != end.GetProperty("certa").GetString()), Does.Contain(end.GetProperty("outra").GetString()));
+            }
+            Do("lobby");
+            Assert.That(Do("lista", "d", "liga").GetProperty("qtd").GetInt32(), Is.EqualTo(football), "a Marvel não mexe nos filtros do futebol");
         }
 
         [Test]

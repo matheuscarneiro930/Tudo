@@ -21,6 +21,7 @@
   <ItemGroup>
     <EmbeddedResource Include="Impostor/index.html" LogicalName="Impostor.index.html" />
     <EmbeddedResource Include="Impostor/clubes.txt" LogicalName="Impostor.clubes.txt" />
+    <EmbeddedResource Include="Impostor/marvel.txt" LogicalName="Impostor.marvel.txt" />
     <EmbeddedResource Include="Impostor/jogadores.txt" LogicalName="Impostor.jogadores.txt" />
   </ItemGroup>
   <ItemGroup>

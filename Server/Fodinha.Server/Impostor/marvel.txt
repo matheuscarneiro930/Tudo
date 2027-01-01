@@ -1,0 +1,55 @@
+# Modalidade Marvel. [filtro da sala], depois: tipo | grupo | dica | nomes parecidos entre si (o sorteio pega dois da mesma linha).
+
+[Heróis]
+Herói|Armaduras Stark|Usa armadura de alta tecnologia|Homem de Ferro, Máquina de Combate, Coração de Ferro, Resgate
+Herói|Supersoldados|Ficou mais forte em laboratório|Capitão América, Soldado Invernal, Agente Americano, Guardião Vermelho
+Herói|Vingadores|Luta sem ter superpoder|Viúva Negra, Gavião Arqueiro, Falcão, Yelena Belova
+Herói|Grandalhões|Muito forte e resistente|Hulk, Coisa, Drax, Colossus, Korg, Groot
+Herói|Asgard|Guerreiro de Asgard|Thor, Valquíria, Heimdall, Lady Sif, Poderosa Thor
+Herói|Magia|Mexe com magia e portais|Doutor Estranho, Wong, Feiticeira Escarlate, Anciã, America Chavez
+Herói|Aranhaverso|Tem poderes de aranha|Homem-Aranha (Tom Holland), Homem-Aranha (Tobey Maguire), Homem-Aranha (Andrew Garfield), Miles Morales, Gwen-Aranha, Homem-Aranha 2099, Porco-Aranha, Homem-Aranha Noir
+Herói|Turma do Homem-Formiga|Muda de tamanho|Homem-Formiga, Vespa, Hank Pym, Janet Van Dyne, Cassie Lang
+Herói|Guardiões da Galáxia|Viaja pelo espaço com a equipe|Senhor das Estrelas, Gamora, Rocket, Groot, Mantis, Nebulosa, Drax, Kraglin
+Herói|X-Men|Mutante da escola do Xavier|Wolverine, Ciclope, Tempestade, Jean Grey, Vampira, Noturno, Fera, Homem de Gelo, Professor Xavier, Kitty Pryde, Anjo, Gambit
+Herói|Quarteto Fantástico|Ganhou poderes no espaço|Senhor Fantástico, Mulher Invisível, Tocha Humana, Coisa
+Herói|Poder cósmico|Solta energia pelas mãos|Capitã Marvel, Ms. Marvel, Monica Rambeau
+Herói|Wakanda|Defende Wakanda|Pantera Negra, Shuri, Okoye, M'Baku, Nakia
+Herói|Eternos|Vive na Terra há milhares de anos|Ikaris, Sersi, Thena, Kingo, Phastos, Makkari, Druig, Gilgamesh, Ajak
+Anti-herói|Justiça com as próprias mãos|Nem sempre segue as regras|Deadpool, Venom, Justiceiro, Motoqueiro Fantasma, Blade, Elektra, Demolidor, Morbius
+
+[Vilões]
+Vilão|Ameaça cósmica|Quer dominar ou destruir mundos|Thanos, Hela, Ego, Ronan, Dormammu, Kang, Galactus, Gorr, Surtur, Alto Evolucionário
+Vilão|Filhos de Thanos|Serve ao Thanos|Ebony Maw, Próxima Meia-Noite, Corvus Glaive, Cull Obsidian
+Vilão|Inimigos do Homem-Aranha|Já enfrentou o Homem-Aranha|Duende Verde, Doutor Octopus, Homem-Areia, Lagarto, Electro, Abutre, Mysterio, Rino, Kraven
+Vilão|Inimigos do Homem de Ferro|Já enfrentou o Tony Stark|Monge de Ferro, Chicote Negro, Mandarim, Aldrich Killian, Justin Hammer
+Vilão|Inimigos dos X-Men|Está do outro lado dos X-Men|Magneto, Mística, Dentes-de-Sabre, Fanático, William Stryker, Apocalipse, Pyro, Groxo, Lady Letal
+Vilão|Inimigos do Capitão América|Ligado à Hidra ou a soldados|Caveira Vermelha, Barão Zemo, Ossos Cruzados, Arnim Zola, Alexander Pierce
+Vilão|Simbiontes|Gosma alienígena no corpo|Venom, Carnificina, Riot, Knull
+Vilão|Família de herói|É parente de um herói|Loki, Hela, Killmonger, Ego, Wenwu
+
+[Aliados e família]
+Aliado|S.H.I.E.L.D.|Trabalha como agente|Nick Fury, Maria Hill, Agente Coulson, Peggy Carter, Sharon Carter
+Aliado|Par romântico|Namora ou namorou um herói|Pepper Potts, Mary Jane, MJ (Zendaya), Gwen Stacy, Jane Foster, Christine Palmer, Betty Ross, Peggy Carter
+Aliado|Amigos|Amigo engraçado do herói|Ned Leeds, Happy Hogan, Luis, Katy, Darcy Lewis, Korg
+Aliado|Pais e mães|Da família de um herói|Tia May, Tio Ben, Odin, Frigga, T'Chaka, Rainha Ramonda, Howard Stark
+Máquina|Inteligência artificial|Foi criada por computador|J.A.R.V.I.S., Ultron, Visão, Sexta-Feira
+
+[Filmes do MCU]
+Filme|Vingadores|Reúne um monte de heróis|Os Vingadores, Vingadores: Era de Ultron, Vingadores: Guerra Infinita, Vingadores: Ultimato, Capitão América: Guerra Civil
+Filme|Homem de Ferro|Tony Stark é o principal|Homem de Ferro, Homem de Ferro 2, Homem de Ferro 3
+Filme|Capitão América|Tem o escudo|Capitão América: O Primeiro Vingador, Capitão América: O Soldado Invernal, Capitão América: Guerra Civil, Capitão América: Admirável Mundo Novo
+Filme|Thor|Passa por Asgard|Thor, Thor: O Mundo Sombrio, Thor: Ragnarok, Thor: Amor e Trovão
+Filme|Guardiões da Galáxia|No espaço, com música antiga|Guardiões da Galáxia, Guardiões da Galáxia Vol. 2, Guardiões da Galáxia Vol. 3
+Filme|Homem-Aranha|Com o Tom Holland|Homem-Aranha: De Volta ao Lar, Homem-Aranha: Longe de Casa, Homem-Aranha: Sem Volta para Casa
+Filme|Homem-Formiga|Herói que encolhe|Homem-Formiga, Homem-Formiga e a Vespa, Homem-Formiga e a Vespa: Quantumania
+Filme|Magia e Wakanda|Herói que também é líder|Pantera Negra, Pantera Negra: Wakanda para Sempre, Doutor Estranho, Doutor Estranho no Multiverso da Loucura
+Filme|Heroínas|Uma mulher é a principal|Capitã Marvel, As Marvels, Viúva Negra
+Filme|Depois de Ultimato|Equipe ou herói novo|Shang-Chi, Eternos, Thunderbolts*, Quarteto Fantástico: Primeiros Passos
+
+[X-Men, Aranha e outros filmes]
+Filme|X-Men|Mutantes em equipe|X-Men: O Filme, X-Men 2, X-Men: O Confronto Final, X-Men: Primeira Classe, X-Men: Dias de um Futuro Esquecido, X-Men: Apocalipse, X-Men: Fênix Negra
+Filme|Wolverine e Deadpool|Mutante com fator de cura|X-Men Origens: Wolverine, Wolverine: Imortal, Logan, Deadpool, Deadpool 2, Deadpool & Wolverine
+Filme|Homem-Aranha|Antes do Tom Holland|Homem-Aranha (2002), Homem-Aranha 2, Homem-Aranha 3, O Espetacular Homem-Aranha, O Espetacular Homem-Aranha 2
+Filme|Aranhaverso|Animação com vários Aranhas|Homem-Aranha no Aranhaverso, Homem-Aranha: Através do Aranhaverso
+Filme|Vilões do Homem-Aranha|Sem o Homem-Aranha na história|Venom, Venom: Tempo de Carnificina, Venom: A Última Rodada, Morbius, Madame Teia, Kraven
+Filme|Marvel antiga|De antes do Homem de Ferro|Blade, Demolidor, Elektra, Hulk (2003), Quarteto Fantástico (2005), Motoqueiro Fantasma, O Justiceiro
