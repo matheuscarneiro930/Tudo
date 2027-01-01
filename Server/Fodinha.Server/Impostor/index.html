@@ -54,6 +54,11 @@ li button { min-height:44px; min-width:44px; padding:0 8px; box-shadow:none; bac
 .sorteio { text-align:left; } .sorteio .topo { min-height:0; }
 .reg { display:grid; gap:8px; } .reg .topo { min-height:44px; } .reg b { font-size:18px; }
 .duas .mau { background:var(--vermelho); border-radius:8px; justify-self:center; margin:6px auto 0; width:max-content; padding:1px 12px; }
+.retrato { width:100%; border-radius:18px; overflow:hidden; box-shadow:0 14px 26px rgba(0,20,10,.45); position:relative; text-align:center; }
+.retrato .foto { display:block; width:100%; aspect-ratio:1/1.06; object-fit:cover; object-position:50% 18%; background:rgba(0,0,0,.25); }
+.retrato .faixa { padding:10px 8px 11px; border-top:5px solid; display:grid; gap:3px; } .retrato .faixa b { font:700 34px/1.02 var(--letra); text-transform:uppercase; overflow-wrap:anywhere; } .retrato .faixa span { font-weight:700; font-size:17px; }
+.retrato.grande { max-width:330px; width:100%; margin:0 auto; } .duas .retrato .faixa b { font-size:21px; } .duas .retrato .faixa span { font-size:14px; }
+.credito { text-align:center; font-size:12px; line-height:1.3; opacity:.75; margin-top:-8px; } .credito a { color:inherit; }
 .escolha { display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:center; text-align:left; width:100%; padding:14px; border-radius:18px; font-weight:500; line-height:1.35; }
 .escolha .rot { font-size:26px; display:block; margin-bottom:6px; color:var(--amarelo); }
 .duas { display:grid; grid-template-columns:1fr 1fr; gap:4px; text-align:center; } .duas p { font-weight:700; margin-top:6px; }
@@ -62,7 +67,7 @@ li button { min-height:44px; min-width:44px; padding:0 8px; box-shadow:none; bac
 .aviso { background:var(--branco); color:var(--tinta); border-radius:12px; padding:12px 14px; font-weight:700; text-align:center; }
 #erro { position:fixed; left:16px; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); max-width:428px; margin:0 auto; background:var(--branco); color:var(--tinta); border-radius:12px; padding:14px; font-weight:700; text-align:center; display:none; z-index:5; box-shadow:0 8px 24px rgba(0,0,0,.4); }
 .fim { margin-top:auto; display:grid; gap:12px; }
-@media (max-height:640px) { .grande { max-width:280px; } .menor { max-width:130px; } h1 { font-size:46px; } }
+@media (max-height:640px) { .grande { max-width:280px; } .retrato.grande { max-width:230px; } .retrato .faixa b { font-size:27px; } .menor { max-width:130px; } h1 { font-size:46px; } }
 @media (prefers-reduced-motion:reduce) { .entra { animation:none; } }
 </style>
 </head>
@@ -103,6 +108,17 @@ function camisa(nome, c, classe) {
 // Cores do clube sorteado (a mesma para todo mundo). Sem clube, a camisa é a amarela.
 function escuro(h) { return "#" + [1, 3, 5].map(function (i) { return ("0" + Math.round(parseInt(h.substr(i, 2), 16) * .8).toString(16)).slice(-2); }).join(""); }
 function corDe(r, senao) { var c = r.cores; return c ? { a:c[0], b:escuro(c[0]), g:c[1], t:c[2] } : senao; }
+// O jogador: foto com o nome e o time. Sem foto (ou se ela não abrir), vai a camisa.
+function jogador(c, cor, classe) {
+  function semFoto() { var d = el("div", { "class":/grande/.test(classe || "") ? "comCamisa" : "" }, [ camisa(c.nome, cor, classe) ]); if (c.time) d.appendChild(el("p", { "class":"centro", texto:c.time })); return d; }
+  if (!c.foto) return semFoto();
+  var f = el("img", { "class":"foto", alt:"", src:"https://upload.wikimedia.org/wikipedia/commons/" + c.foto[0] }), d = el("div", { "class":"retrato " + (classe || "") }, [ f,
+    el("div", { "class":"faixa", style:"background:" + cor.a + ";color:" + cor.t + ";border-color:" + cor.g }, [ el("b", { texto:c.nome }), c.time ? el("span", { texto:c.time }) : null ]) ]);
+  f.addEventListener("error", function () { var s = semFoto(); if (d.parentNode) { var n = d.nextSibling; if (n && n.className === "credito") n.parentNode.removeChild(n); d.parentNode.replaceChild(s, d); } });
+  return d; }
+function credito(l) { var p = el("p", { "class":"credito" }); l.forEach(function (c) { if (!c || !c.foto) return; p.appendChild(document.createTextNode(p.childNodes.length ? " · " : "Foto: "));
+    p.appendChild(el("a", { href:"https://commons.wikimedia.org/wiki/File:" + c.foto[0].replace("thumb/", "").split("/")[2], target:"_blank", rel:"noopener noreferrer", texto:c.foto[1] + (c.foto[2] ? ", " + c.foto[2] : "") })); }); return p.childNodes.length ? p : null; }
+
 // Modalidade Marvel: um cartaz de quadrinhos no lugar da camisa.
 function cartaz(nome, mau, classe) {
   var l = linhas(nome.toUpperCase()), id = "k" + (++ns), i, raios = "", pontos = ""; regua.font = "700 100px " + LETRA;
@@ -205,7 +221,7 @@ function rodada() {
   var d = souDono(), r = E.r, efeito = "grande" + (entrou ? " entra" : ""), meio;
   if (!r.dentro) meio = [ el("p", { "class":"aviso", texto:"Você entrou no meio. Na próxima você joga." }) ];
   else if (r.souImp) meio = [ el("h1", { "class":"medio", texto:"Você é o impostor" }), (r.marvel ? cartaz("?", true, efeito + " menor") : camisa("?", PRETA, efeito + " menor")), el("div", { "class":"comum" }, [ el("h2", { texto:"Suas dicas" }) ].concat(fatos(r.dica))) ];
-  else meio = [ r.marvel ? cartaz(r.nome, false, efeito) : camisa(r.nome, corDe(r, AMARELA), efeito), r.clube ? el("p", { "class":"centro", texto:r.clube }) : null ];
+  else meio = [ r.marvel ? cartaz(r.nome, false, efeito) : jogador(r.cartao, corDe(r, AMARELA), efeito), r.marvel ? null : credito([r.cartao]) ];
   var b = bt("Próxima rodada", "forte", function () { proximo(b); });
   tela([ topo() ].concat(meio, [ el("h2", { style:"text-align:center", texto:J(r.comeca).n + " começa" }),
     el("div", { "class":"fim" }, d ? [ bt("Revelar o impostor", "cheio", function () { manda("revelar"); }), b ] : [ el("p", { "class":"centro", texto:J(E.dono).n + " revela e passa para o próximo." }) ]) ])); }
@@ -213,8 +229,8 @@ function rodada() {
 function fim() {
   var d = souDono(), r = E.r, par = r.tipo === "parecido", b = bt("Próxima rodada", "forte", function () { proximo(b); });
   tela([ topo(), el("h1", { texto:"Era " + J(r.imp).n + "!" }),
-    el("div", { "class":"duas" + (entrou ? " entra" : "") }, [ el("div", {}, [ r.marvel ? cartaz(r.certa) : camisa(r.certa, corDe(r, AMARELA)), el("p", { texto:"Grupo" }) ]), el("div", {}, [ r.marvel ? cartaz(par ? r.outra : "?", true) : camisa(par ? r.outra : "?", par ? corDe(r, VERMELHA) : PRETA), el("p", { "class":"mau", texto:"Impostor" }) ]) ]),
-    el("div", { "class":"comum" }, [ el("h2", { texto:par ? "Os dois têm em comum" : "As dicas eram" }) ].concat(fatos(r.comum))),
+    el("div", { "class":"duas" + (entrou ? " entra" : "") }, [ el("div", {}, [ r.marvel ? cartaz(r.certa) : jogador(r.cartaoCerta, corDe(r, AMARELA)), el("p", { texto:"Grupo" }) ]), el("div", {}, [ r.marvel ? cartaz(par ? r.outra : "?", true) : par ? jogador(r.cartaoOutra, corDe(r, VERMELHA)) : camisa("?", PRETA), el("p", { "class":"mau", texto:"Impostor" }) ]) ]),
+    r.marvel ? null : credito([r.cartaoCerta, r.cartaoOutra]), el("div", { "class":"comum" }, [ el("h2", { texto:par ? "Os dois têm em comum" : "As dicas eram" }) ].concat(fatos(r.comum))),
     el("div", { "class":"fim" }, d ? [ b, bt("Voltar para a sala", "cheio", function () { manda("lobby"); }) ] : [ el("p", { "class":"centro", texto:"Esperando " + J(E.dono).n + " passar para o próximo." }) ]) ]); }
 
 (function () { var m = location.pathname.slice(BASE.length).match(/^\/([A-Za-z]{4})$/), c = m ? m[1].toUpperCase() : ""; var s = le("sala");

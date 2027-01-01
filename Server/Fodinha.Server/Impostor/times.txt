@@ -1,0 +1,793 @@
+# jogador | time de agora (vazio se parou ou não se sabe) | time em que ficou mais tempo
+Aaron Ramsdale|Newcastle United|Sheffield United
+Ademir da Guia||Palmeiras
+Ademola Lookman|Atlético de Madrid|Atalanta
+Adriano Imperador||Inter de Milão
+Adrien Rabiot|Milan|PSG
+Ahmed Musa|Kano Pillars|CSKA Moscou
+Alan Shearer||Newcastle United
+Alberto Gilardino||Fiorentina
+Aldair Santos||Roma
+Aleksandar Mitrović|Al-Rayyan|Fulham
+Alessandro Bastoni||Inter de Milão
+Alessandro Costacurta||Milan
+Alessandro Del Piero||Juventus
+Alessandro Nesta||Milan
+Alex Meret|Napoli|Napoli
+Alex Sandro|Flamengo|Juventus
+Alex Telles|Botafogo|Porto
+Alex de Souza||Fenerbahçe
+Alexander Isak|Liverpool|Real Sociedad
+Alexander Sørloth|Atlético de Madrid|RB Leipzig
+Alexandre Pato||Milan
+Alexis Mac Allister|Liverpool|Brighton
+Alexis Sánchez||Udinese
+Alfredo Di Stéfano||Real Madrid
+Alisson Becker|Liverpool|Liverpool
+Aloísio Chulapa||São Paulo
+Amarildo Tavares||
+Anderson Hernanes||São Paulo
+Andoni Zubizarreta||Barcelona
+Andrea Barzagli||Juventus
+Andrea Belotti|Modena|Torino
+Andrea Pirlo||Milan
+Andreas Köpke||1. FC Nürnberg
+Andreas Möller||Borussia Dortmund
+Andreas Pereira|Palmeiras|Manchester United
+Andrej Kramarić||Hoffenheim
+André Schürrle||Borussia Dortmund
+André Silva|Porto|RB Leipzig
+André Trindade||
+Andrés D'Alessandro||Internacional
+Andrés Iniesta||Barcelona
+Angelo Peruzzi||Juventus
+Ansu Fati|Monaco|Barcelona
+Ante Rebić||Fiorentina
+Antoine Griezmann|Orlando City|Atlético de Madrid
+Antonio Rüdiger|Real Madrid|Chelsea
+Antony Santos|Betis|Manchester United
+António Silva||
+Ariel Ortega||River Plate
+Arjen Robben||Bayern de Munique
+Arkadiusz Milik|Juventus|Napoli
+Arthur Melo|Santos|Grêmio
+Arturo Vidal|Colo-Colo|Colo-Colo
+Asamoah Gyan||Udinese
+Ashley Cole||Chelsea
+Atilio Ancheta||Grêmio
+Aurélien Tchouaméni|Real Madrid|Real Madrid
+Aymeric Laporte|Athletic Bilbao|SU Agen Football
+Bastian Schweinsteiger||Bayern de Munique
+Bebeto Gama||Flamengo
+Bento Krepski|Al-Nassr|Athletico Paranaense
+Bernard Duarte|Atlético Mineiro|Atlético Mineiro
+Bernardo Silva|Real Madrid|Manchester City
+Bernd Leno|Fulham|Bayer Leverkusen
+Bixente Lizarazu||Bayern de Munique
+Blaise Matuidi||PSG
+Bobby Charlton||Manchester United
+Bodo Illgner||Colônia
+Branco||Fluminense
+Brian Laudrup||Rangers
+Bruno Alves||
+Bruno Fernandes|Manchester United|Manchester United
+Bruno Guimarães|Arsenal|Newcastle United
+Bryan Mbeumo|Manchester United|Brentford
+Bukayo Saka|Arsenal|Arsenal
+Cafu||São Paulo
+Caio Henrique|Ajax|Monaco
+Careca||Napoli
+Carles Puyol||Barcelona
+Carlos Alberto Torres||Santos
+Carlos Bacca|Deportivo Cali|Junior Barranquilla
+Carlos Castilho||Fluminense
+Carlos Gallo||
+Carlos Gamarra||Cerro Porteño
+Carlos Germano||Vasco
+Carlos Henrique Casemiro|Inter Miami|Real Madrid
+Carlos Marchena||Valencia
+Carlos Mozer||Flamengo
+Carlos Tevez||Boca Juniors
+Carlos Valderrama||Deportivo Cali
+Carlos Vela||Real Sociedad
+Cesc Fàbregas||Barcelona
+Charles Aránguiz|Universidad de Chile|Bayer Leverkusen
+Christian Vieri||Inter de Milão
+Cicinho||Roma
+Ciro Immobile||Lazio
+Clarence Seedorf||Milan
+Claude Makélélé||Nantes
+Claudio Caniggia||Atalanta
+Claudio López||Lazio
+Claudio Pizarro||Werder Bremen
+Clodoaldo Santana||Santos
+Cláudio Taffarel||Parma
+Cody Gakpo|Liverpool|PSV Eindhoven
+Cole Palmer|Chelsea|Manchester City
+Costinha||Porto
+Cris||Cruzeiro
+Cristhian Stuani||Girona
+Cristian Romero|Atlético de Madrid|Tottenham
+Cristiano Ronaldo|Al-Nassr|Real Madrid
+Cássio Ramos|Cruzeiro|Corinthians
+César Sampaio||Santos
+Dadá Maravilha||Atlético Mineiro
+Dagoberto Pelentier||Vitória
+Daizen Maeda|Ipswich Town|Celtic
+Dani Olmo|Barcelona|Barcelona
+Daniel Güiza|Jerez Industrial CF|Mallorca
+Daniele De Rossi||Roma
+Danilo Luiz|Flamengo|Juventus
+Darwin Núñez|Al-Diriyah|Liverpool
+Darío Conca||Shanghai Port
+Darío Pereyra||São Paulo
+David Beckham||Manchester United
+David Luiz|Pafos|Chelsea
+David Raya|Arsenal|Blackburn Rovers
+David Seaman||Arsenal
+David Silva||Manchester City
+David Trezeguet||Juventus
+David Villa||Valencia
+David de Gea|Fiorentina|Manchester United
+Davor Suker||Sevilla
+Dayot Upamecano|Bayern de Munique|Bayern de Munique
+Declan Rice|Arsenal|West Ham United
+Deco||Porto
+Dedé|Flamengo|Flamengo
+Dejan Savićević||Milan
+Dele Alli||Tottenham
+Demetrio Albertini||Milan
+Dennis Bergkamp||Arsenal
+Denílson de Oliveira||Betis
+Dibu Martínez||
+Dida||Milan
+Didi||Fluminense
+Didier Deschamps||Aviron Bayonnais
+Didier Drogba||Chelsea
+Diego Alves||Valencia
+Diego Costa||Atlético de Madrid
+Diego Forlán||Independiente
+Diego Godín||Atlético de Madrid
+Diego Lugano||Nacional (Uruguai)
+Diego Maradona||Argentinos Juniors
+Diego Milito||Racing
+Diego Ribas||Flamengo
+Diego Simeone||Atlético de Madrid
+Diego Tardelli||Shandong Taishan
+Dietmar Hamann||TuS Haltern
+Diogo Dalot|Manchester United|Manchester United
+Dirceu Guimarães||
+Dirk Kuyt||Liverpool
+Divock Origi||Genk
+Djalma Santos||Portuguesa
+Djalminha||La Coruña
+Djibril Cissé||Association de la Jeunesse Auxerroise
+Dodô||São Paulo
+Doni Marangon||Roma
+Donyell Malen|Roma|Borussia Dortmund
+Douglas Costa||Juventus
+Douglas Luiz|Juventus|Aston Villa
+Dries Mertens||Napoli
+Dunga||Internacional
+Duván Zapata|Torino|Atalanta
+Dušan Vlahović|Besiktas|Juventus
+Eden Hazard||Chelsea
+Ederson Moraes|Fenerbahçe|Manchester City
+Edgar Davids||Juventus
+Edinho Nazareth||Fluminense
+Edinson Cavani||PSG
+Edmundo Alves||Vasco
+Edmílson Moraes||São Paulo
+Eduardo Camavinga|Real Madrid|Real Madrid
+Eduardo Vargas||Atlético Mineiro
+Edwin Cardona|Atlético Nacional|Atlético Nacional
+Edwin van der Sar||Ajax
+Edílson Capetinha||Clube Atlético Taboão da Serra
+Edílson Mendes||Grêmio
+Elano Blumer||Santos
+Emerson Ferreira||Miami Dade
+Emerson Leão||Palmeiras
+Emerson Royal|Flamengo|Tottenham
+Emile Heskey||Leicester City
+Emmanuel Adebayor||Tottenham
+Emmanuel Petit||Monaco
+Endrick Felipe|Real Madrid|Palmeiras
+Enzo Fernández|Manchester City|River Plate
+Eric Dier|Monaco|Tottenham
+Erling Haaland|Manchester City|Manchester City
+Esteban Cambiasso||Inter de Milão
+Estêvão Willian||
+Eusébio Ferreira||
+Evair Paulino||Palmeiras
+Evanilson Barbosa||
+Everaldo Marques||Grêmio
+Everton Cebolinha||
+Everton Ribeiro|Bahia|Al-Ahli (Emirados)
+Exequiel Palacios|Ipswich Town|Bayer Leverkusen
+Ezequiel Lavezzi||Napoli
+Fabien Barthez||Monaco
+Fabinho Tavares|Trabzonspor|Monaco
+Fabio Cannavaro||Parma
+Fabio Grosso||S.S. Chieti
+Fabián Balbuena||Cerro Porteño
+Fabián Ruiz|PSG|Real Betis cantera
+Fabricio Coloccini||Newcastle United
+Fabrício Bruno||
+Fagner Lemos|Cruzeiro|Corinthians
+Faryd Mondragón||Galatasaray
+Faustino Asprilla||Atlético Nacional
+Federico Chiesa|Liverpool|Fiorentina
+Federico Valverde|Real Madrid|Real Madrid
+Felipe Loureiro||Vasco
+Felipe Melo||Galatasaray
+Ferenc Puskás||Budapest Honvéd
+Fernandinho||Manchester City
+Fernando Hierro||Real Madrid
+Fernando Llorente||Athletic Bilbao
+Fernando Morientes||Real Madrid
+Fernando Prass||Palmeiras
+Fernando Redondo||Real Madrid
+Fernando Torres||Atlético de Madrid
+Ferran Torres|PSG|Barcelona
+Fikayo Tomori|Milan|Milan
+Filipe Luís||Atlético de Madrid
+Filippo Inzaghi||Milan
+Flaco López|Palmeiras|Palmeiras
+Florian Wirtz|Liverpool|Bayer Leverkusen
+Francesco Acerbi||Lazio
+Francesco Toldo||Inter de Milão
+Francesco Totti||Roma
+Franck Ribéry||Bayern de Munique
+Franco Armani|Atlético Nacional|Atlético Nacional
+Franco Baresi||Milan
+Frank Lampard||Chelsea
+Frank Rijkaard||Ajax
+Frank de Boer||Ajax
+França||São Paulo
+Fred Guedes||Fluminense
+Freddy Rincón||Corinthians
+Fredrik Ljungberg||Arsenal
+Frenkie de Jong|Barcelona|Barcelona
+Frédéric Kanouté||Sevilla
+Fábio Maciel|Fluminense|Cruzeiro
+Félix Mielli||Portuguesa
+Gabigol|Santos|Flamengo
+Gabriel Batistuta||Fiorentina
+Gabriel Heinze||Real Valladolid
+Gabriel Jesus|Barcelona|Manchester City
+Gabriel Magalhães|Arsenal|Avaí
+Gabriel Martinelli|Al-Hilal|Arsenal
+Gabriel Mercado|Internacional|Internacional
+Garrincha||Botafogo
+Gary Cahill||Chelsea
+Gary Neville||Manchester United
+Gennaro Gattuso||Milan
+George Best||Manchester United
+George Weah||Milan
+Georginio Wijnaldum|Al-Ittihad|Liverpool
+Gerard Piqué||Barcelona
+Gerd Müller||Bayern de Munique
+Germán Cano|Vasco|Club León
+Germán Pezzella|Peñarol|River Plate
+Gerson Santos|Cruzeiro|Fluminense
+Gerónimo Rulli|Manchester City|Real Sociedad
+Gheorghe Hagi||Galatasaray
+Gianfranco Zola||Chelsea
+Gianluca Lapadula||Parma
+Gianluca Pagliuca||Sampdoria
+Gianluca Zambrotta||Juventus
+Gianluigi Buffon||Juventus
+Gianluigi Donnarumma|Manchester City|Milan
+Gil||
+Gilberto Melo||Hertha BSC
+Gilberto Silva||Arsenal
+Gilmar dos Santos Neves||Corinthians
+Giorgian de Arrascaeta|Flamengo|Flamengo
+Giorgio Chiellini||Juventus
+Giovane Élber||Bayern de Munique
+Giovanni Silva||Santos
+Giovanni van Bronckhorst||Feyenoord
+Gleison Bremer||
+Gonzalo Higuaín||Real Madrid
+Gonçalo Ramos|Milan|Benfica
+Grafite||Wolfsburg
+Guglielmo Vicario|Juventus|Tottenham
+Guilherme Arana||Corinthians
+Gustavo Gómez||Boca Juniors
+Gérson Nunes||Botafogo
+Haedo Valdez||
+Hakim Ziyech|Botafogo|Ajax
+Harry Kane|Bayern de Munique|Tottenham
+Harry Maguire|Manchester United|Manchester United
+Henrik Larsson||Högaborgs BK
+Hernán Barcos|Bashundhara Kings|Sporting
+Hernán Crespo||Parma
+Heung-min Son|Los Angeles FC|Tottenham
+Heurelho Gomes||Tottenham
+Hilderaldo Bellini||Vasco
+Hirving Lozano|LA Galaxy|Napoli
+Hristo Stoichkov||Barcelona
+Hugo Almeida||Werder Bremen
+Hugo Souza||
+Hugo de León||Nacional (Uruguai)
+Hulk|Fluminense|Atlético Mineiro
+Hwang Hee-chan|Schalke 04|Red Bull Salzburg
+Hélder Postiga||Porto
+Hércules Brito||
+Ibrahima Konaté|Real Madrid|Liverpool
+Igor Jesus|Nottingham Forest|Al-Ahli (Emirados)
+Iker Casillas||Real Madrid
+Isco Alarcón|Betis|Real Madrid
+Ivan Perišić|PSV Eindhoven|Inter de Milão
+Ivan Rakitić||Sevilla
+Iván Helguera||Real Madrid
+Iván Zamorano||Inter de Milão
+Jaap Stam||Manchester United
+Jack Grealish|Everton|Aston Villa
+Jackson Martínez||Independiente Medellín
+Jadon Sancho||Manchester United
+Jairzinho||Botafogo
+Jamal Musiala|Bayern de Munique|Bayern de Munique
+James Rodríguez|Atlético Nacional|Real Madrid
+Jamie Carragher||Liverpool
+Jamie Vardy|Burnley|Leicester City
+Jan Koller||Borussia Dortmund
+Javier Chicharito Hernández|Atlético Dallas|Guadalajara
+Javier Mascherano||Barcelona
+Javier Saviola||Barcelona
+Javier Zanetti||Inter de Milão
+Jefferson Farfán||Schalke 04
+Jefferson Galvão||
+Jens Lehmann||Schalke 04
+Jermain Defoe||Tottenham
+Jhon Arias|Palmeiras|Fluminense
+Joan Capdevila||La Coruña
+Joe Cole||Chelsea
+Joe Hart||Manchester City
+Johan Cruyff||Ajax
+John Heitinga||Ajax
+John Stones|Inter de Milão|Manchester City
+John Terry||Chelsea
+Jon Dahl Tomasson||Feyenoord
+Jonathan Calleri||São Paulo
+Jonathan Tah|Bayern de Munique|Bayer Leverkusen
+Jordan Henderson|Chelsea|Liverpool
+Jordan Pickford||Everton
+Jorge Campos||Real Madrid
+Jorge Valdivia||Junior Barranquilla
+Jorginho Amorim||Flamengo
+Joshua Kimmich||Bayern de Munique
+Josimar Pereira||
+Josué Oliveira||Goiás
+José Fonte||Southampton
+José Luis Chilavert||Vélez
+José María Giménez|La Coruña|Atlético de Madrid
+João Cancelo|Barcelona|Manchester City
+João Félix|Al-Nassr|Atlético de Madrid
+João Gomes||
+João Miranda||São Paulo
+João Moutinho|Braga|Sporting
+João Neves|PSG|Benfica
+João Palhinha|Benfica|Sporting
+João Pedro|Chelsea|Watford
+João Pinto||Benfica
+Juan Cuadrado|Millonarios|Juventus
+Juan Pablo Sorín||Cruzeiro
+Juan Quintero|Independiente Medellín|Porto
+Juan Román Riquelme||Boca Juniors
+Juan Sebastián Verón||Estudiantes
+Juan Silveira||Flamengo
+Jude Bellingham|Real Madrid|Borussia Dortmund
+Juliano Belletti||São Paulo
+Julián Álvarez|Atlético de Madrid|River Plate
+Juninho Paulista||Middlesbrough
+Juninho Pernambucano||Vasco
+Jurriën Timber|Arsenal|Ajax
+Just Fontaine||Reims
+Jérémy Doku|Manchester City|Rennes
+Jérôme Boateng||Bayern de Munique
+Jô||Corinthians
+Júlio César||Flamengo
+Júnior Alonso|Atlanta United|Cerro Porteño
+Júnior Baiano||Flamengo
+Jürgen Klinsmann||Sportverein Stuttgarter Kickers
+Kai Havertz|Arsenal|Bayer Leverkusen
+Kaká||Milan
+Kaoru Mitoma|Brighton|Brighton
+Karel Poborský||Dínamo České Budějovice
+Karim Benzema||Real Madrid
+Kelechi Iheanacho||Manchester City
+Kepa Arrizabalaga|Arsenal|Athletic Bilbao
+Kevin Trapp|Paris|Eintracht Frankfurt
+Kingsley Coman|Al-Nassr|Bayern de Munique
+Klaas-Jan Huntelaar||Schalke 04
+Kléber Corrêa||Corinthians
+Kléber Gladiador|Austin Bold|Austin Bold
+Kléberson Pereira||Flamengo
+Kobbie Mainoo|Manchester United|Manchester United
+Koen Casteels|Al-Qadsiah|Wolfsburg
+Koke Resurrección||Atlético de Madrid
+Krzysztof Piątek|Al-Duhail|Hertha BSC
+Kylian Mbappé|Real Madrid|PSG
+Lamine Yamal|Barcelona|Barcelona
+Laurent Blanc||Montpellier Hérault Sport
+Lautaro Martínez|Inter de Milão|Inter de Milão
+Leandro Ferreira||Flamengo
+Leandro Paredes|Boca Juniors|Boca Juniors
+Leandro Trossard|Besiktas|Genk
+Lee Kang-in|Atlético de Madrid|PSG
+Leon Goretzka|Aston Villa|Bayern de Munique
+Leonardo Araújo||Milan
+Leonardo Bonucci||Juventus
+Leonardo Silva||Atlético Mineiro
+Leovegildo Júnior||Flamengo
+Leroy Sané|Galatasaray|Bayern de Munique
+Lilian Thuram||Juventus
+Lionel Messi|Inter Miami|Barcelona
+Lisandro Martínez|Manchester United|Manchester United
+Loco Abreu||La Coruña
+Lorenzo Insigne|Sampdoria|Napoli
+Lorenzo Pellegrini||Roma
+Lothar Matthäus||Bayern de Munique
+Louis Saha||Manchester United
+Luca Toni||Fiorentina
+Lucas Barrios||Borussia Dortmund
+Lucas Beraldo|PSG|PSG
+Lucas Lima||Santos
+Lucas Moura|São Paulo|São Paulo
+Lucas Paquetá|Flamengo|West Ham United
+Lucas Perri|Torino|São Paulo
+Lucas Pratto|River Plate|River Plate
+Lucas Torreira|Galatasaray|Galatasaray
+Luis Díaz|Bayern de Munique|Liverpool
+Luis Muriel|Junior Barranquilla|Atalanta
+Luis Suárez|Inter Miami|Barcelona
+Luisão||Benfica
+Luiz Gustavo|Athletico Paranaense|Hoffenheim
+Luiz Henrique|Zenit|Fluminense
+Luizinho||Atlético Mineiro
+Luizão||Corinthians
+Luka Jović||Benfica
+Luka Modrić|Milan|Real Madrid
+Lukas Podolski||Colônia
+Luuk de Jong||PSV Eindhoven
+Luís Fabiano||São Paulo
+Luís Figo||Sporting
+Luís Nani|Aktobe|Manchester United
+Luís Pereira||Palmeiras
+Léo Ortiz|Flamengo|Flamengo
+Léo Pereira||Athletico Paranaense
+Lúcio||Bayern de Munique
+Magno Alves||Fluminense
+Maicon Sisenando||Inter de Milão
+Malcom Oliveira|Al-Jazira|Zenit
+Manga||Botafogo
+Maniche||Benfica
+Manuel Locatelli|Juventus|Juventus
+Manuel Neuer||Bayern de Munique
+Manuel Ugarte|Manchester United|Centro Atlético Fénix
+Marc Guéhi|Manchester City|Crystal Palace
+Marc Overmars||Ajax
+Marc-André ter Stegen|Ajax|Borussia M'gladbach
+Marcel Desailly||Nantes
+Marcelinho Carioca||Corinthians
+Marcelo Brozović|Al-Sadd|Inter de Milão
+Marcelo Díaz||Universidad de Chile
+Marcelo Gallardo||River Plate
+Marcelo Grohe||Grêmio
+Marcelo Salas||Universidad de Chile
+Marcelo Vieira||Real Madrid
+Marco Materazzi||Inter de Milão
+Marco Reus|LA Galaxy|Borussia Dortmund
+Marco Verratti|Al-Duhail|PSG
+Marco van Basten||Milan
+Marcos Assunção||Sampaio Corrêa
+Marcos Reis||Palmeiras
+Marcos Rocha||Atlético Mineiro
+Marcos Rojo|Estudiantes|Manchester United
+Marcos Senna||Villarreal
+Marcus Rashford||Manchester United
+Marcus Thuram|Inter de Milão|Borussia M'gladbach
+Marinho Chagas||Botafogo
+Mario Balotelli||Manchester City
+Mario Gómez||Stuttgart
+Mario Götze|Eintracht Frankfurt|Borussia Dortmund
+Mario Mandžukić||Juventus
+Mark van Bommel||PSV Eindhoven
+Marquinhos Corrêa||PSG
+Marten de Roon|Roma|Atalanta
+Martín Demichelis||Bayern de Munique
+Martín Palermo||Boca Juniors
+Mason Mount|Manchester United|Chelsea
+Mateo Kovačić|Manchester City|Chelsea
+Mateo Retegui|Al-Qadsiah|Boca Juniors
+Matheus Cunha|Manchester United|RB Leipzig
+Matheus Pereira|Cruzeiro|Sporting
+Mats Hummels||Borussia Dortmund
+Matthijs de Ligt|Manchester United|Juventus
+Mattia Perin|Palermo|Genoa
+Matías Fernández||Colo-Colo
+Matías Vecino|Celta|Inter de Milão
+Matías Zaracho||
+Mauricio Pinilla||Sporting
+Mauricio Pochettino||Espanyol
+Mauro Camoranesi||Juventus
+Mauro Ramos||São Paulo
+Mauro Silva||La Coruña
+Mayke Rocha||Cruzeiro
+Memphis Depay||PSV Eindhoven
+Mesut Özil||Arsenal
+Michael Ballack||Bayer Leverkusen
+Michael Carrick||Manchester United
+Michael Laudrup||Barcelona
+Michael Owen||Liverpool
+Michy Batshuayi|Abha|Chelsea
+Micky van de Ven|Tottenham|Tottenham
+Miguel Borja|América do México|River Plate
+Mikel Oyarzabal||Real Sociedad
+Milan Baroš||Baník Ostrava
+Mineiro||TSV Marl-Hüls
+Miroslav Klose||Lazio
+Moacir Barbosa||Vasco
+Mohamed Salah|Trabzonspor|Liverpool
+Mohammed Kudus|Tottenham|Ajax
+Moise Kean|Como|Juventus
+Murillo Costa||
+Márcio Amoroso||Guarani
+Márcio Santos||Grêmio Esportivo Novorizontino
+Mário Jardel||Vasco
+Mário Zagallo||Flamengo
+Míchel Salgado||Real Madrid
+Müller||São Paulo
+N'Golo Kanté|Fenerbahçe|Chelsea
+Nacho Fernández||River Plate
+Nathan Aké|Fenerbahçe|Manchester City
+Nelinho||Cruzeiro
+Neto||Corinthians
+Neymar Júnior|Santos|PSG
+Nick Pope|Newcastle United|Burnley
+Niclas Füllkrug|Werder Bremen|Werder Bremen
+Nico Schlotterbeck|Borussia Dortmund|Borussia Dortmund
+Nico Williams|Athletic Bilbao|Athletic Bilbao
+Nicolas Anelka||Chelsea
+Nicolas Pépé|Villarreal|Angers
+Nicolás Otamendi|River Plate|Benfica
+Nicolás de la Cruz|Flamengo|River Plate
+Nicolò Barella|Inter de Milão|Inter de Milão
+Niklas Süle||Bayern de Munique
+Nilmar Honorato||Internacional
+Nilton Santos||Botafogo
+Nuno Gomes||Benfica
+Nuno Mendes|PSG|PSG
+Nwankwo Kanu||Portsmouth
+Nélson Semedo|Fenerbahçe|Barcelona
+Obina||Matsumoto Yamaga
+Ole Gunnar Solskjær||Manchester United
+Oliver Bierhoff||Milan
+Oliver Kahn||Bayern de Munique
+Oliver Neuville||Borussia M'gladbach
+Olivier Giroud||Arsenal
+Orlando Peçanha||Vasco
+Oscar Bernardi||Ponte Preta
+Oscar Emboaba||Shanghai Port
+Ousmane Dembélé|PSG|Rennes
+Owen Hargreaves||Bayern de Munique
+Pablo Aimar||River Plate
+Pablo Gavi|Barcelona|Barcelona
+Pablo Vegetti||Club Atlético Colón
+Paolo Guerrero|Alianza Lima|Alianza Lima
+Paolo Maldini||Milan
+Papu Gómez|Forte Virtus|Atalanta
+Patrick Kluivert||Barcelona
+Patrick Vieira||Arsenal
+Pau Cubarsí|Barcelona|Girona
+Pau Torres|Aston Villa|Villarreal
+Paul Pogba||Manchester United
+Paul Scholes||Manchester United
+Paulinho Bezerra||Audax São Paulo
+Paulo César Caju||Botafogo
+Paulo Dybala|Roma|Juventus
+Paulo Henrique Ganso||São Paulo
+Paulo Nunes||Grêmio
+Paulo Roberto Falcão||Internacional
+Pavel Nedvěd||Juventus
+Pedri González|Barcelona|Barcelona
+Pedrinho||
+Pedro Geromel||Grêmio
+Pedro Guilherme||
+Pedro Neto|Chelsea|Lazio
+Pedro Pauleta||PSG
+Pelé||Santos
+Pep Guardiola||Barcelona
+Pepe||Real Madrid
+Pepe Reina||Liverpool
+Per Mertesacker||Arsenal
+Peter Crouch||Stoke City
+Peter Schmeichel||Manchester United
+Petr Čech||Chelsea
+Phil Foden||Manchester City
+Philippe Coutinho|Santos|Liverpool
+Phillip Cocu||PSV Eindhoven
+Pierre-Emerick Aubameyang|La Coruña|Borussia Dortmund
+Predrag Mijatović||Partizan
+Presnel Kimpembe|Al-Kharitiyath|PSG
+Radamel Falcao García|Millonarios|Monaco
+Rafael Leão|Galatasaray|Milan
+Rafael van der Vaart||Hamburgo
+Rafinha||Bayern de Munique
+Raheem Sterling||Manchester City
+Ramires Santos||Chelsea
+Ramon Menezes||Cruzeiro
+Ramón Ábila||Minnesota United
+Randal Kolo Muani|Juventus|Nantes
+Raphael Veiga|América do México|Palmeiras
+Raphaël Guerreiro||Borussia Dortmund
+Raphaël Varane||Real Madrid
+Raphinha Dias|Barcelona|Barcelona
+Rasmus Højlund|Napoli|Manchester United
+Raí Oliveira||São Paulo
+Raúl González||Real Madrid
+Raúl Jiménez||Benfica
+Raúl Ruidíaz|Club Atlético Grau|Seattle Sounders
+Reinaldo Lima||Atlético Mineiro
+Renan Lodi|Atlético Mineiro|Atlético de Madrid
+Renato Augusto||Beijing Guoan
+Renato Gaúcho||Flamengo
+Renato Sanches||PSG
+René Higuita||Atlético Nacional
+Ricardinho||Besiktas
+Ricardo Gomes||Fluminense
+Ricardo Oliveira||Santos
+Ricardo Quaresma||Besiktas
+Ricardo Rocha||Guarani
+Riccardo Calafiori|Arsenal|Roma
+Richard Ríos|Al-Ittihad|Flamengo
+Richarlison de Andrade|Trabzonspor|Tottenham
+Rio Ferdinand||Manchester United
+Ritsu Doan|Eintracht Frankfurt|Freiburg
+Rivaldo Ferreira||Barcelona
+Riyad Mahrez|Al-Shamal|Manchester City
+Robert Lewandowski|Chicago Fire|Bayern de Munique
+Robert Prosinečki||Dinamo Zagreb
+Roberto Ayala||Valencia
+Roberto Baggio||Juventus
+Roberto Carlos||Real Madrid
+Roberto Dinamite||Vasco
+Roberto Firmino|Al-Sadd|Liverpool
+Roberto Rivellino||Corinthians
+Robin Le Normand|Atlético de Madrid|Real Sociedad
+Robin van Persie||Arsenal
+Rodri Hernández|Barcelona|Manchester City
+Rodrigo Bentancur|Tottenham|Juventus
+Rodrigo Caio||São Paulo
+Rodrigo De Paul|Inter Miami|Udinese
+Rodrigo Garro||
+Rodrygo Goes|Real Madrid|Real Madrid
+Roger Flores||Fluminense
+Rogério Ceni||São Paulo
+Romelu Lukaku|Fenerbahçe|Chelsea
+Romário Faria||Vasco
+Ronald Araújo|Liverpool|Barcelona
+Ronald Koeman||Barcelona
+Ronaldinho Gaúcho|Ravenna|Barcelona
+Ronaldo Nazário||Inter de Milão
+Ronaldão||São Paulo
+Roque Júnior||Palmeiras
+Roque Santa Cruz|Club Nacional|Bayern de Munique
+Roy Makaay||Bayern de Munique
+Rudi Völler||Roma
+Rui Costa||Fiorentina
+Ruud Gullit||Milan
+Ruud van Nistelrooy||Manchester United
+Ryan Gravenberch|Liverpool|Liverpool
+Réver Alves||Internacional
+Rúben Dias|Manchester City|Manchester City
+Rúben Neves||Porto
+Sadio Mané|Al-Nassr|Liverpool
+Sami Khedira||Juventus
+Samuel Chukwueze|Milan|Milan
+Samuel Eto'o||Barcelona
+Samuel Umtiti||Barcelona
+Sandro Tonali|Tottenham|Brescia
+Santiago Cañizares||Valencia
+Santiago Giménez|Porto|Cruz Azul
+Savinho|Tottenham|Atlético Mineiro
+Sebastián Coates||Nacional (Uruguai)
+Serge Gnabry||Bayern de Munique
+Serginho||Milan
+Serginho Chulapa||São Paulo
+Sergio Agüero||Manchester City
+Sergio Busquets||Barcelona
+Sergio Goycochea||River Plate
+Sergio Ramos||Real Madrid
+Sergio Romero||Manchester United
+Simon Mignolet||Club Brugge K.V.
+Simone Perrotta||Roma
+Simão Sabrosa||Benfica
+Sofiane Boufal|Al-Ittihad Trípoli|Angers
+Sol Campbell||Tottenham
+Stefan Effenberg||Borussia M'gladbach
+Stefan de Vrij|Panathinaikos|Inter de Milão
+Steven Bergwijn|Al-Ittihad|PSV Eindhoven
+Steven Gerrard||Liverpool
+Sylvain Wiltord||Rennes
+Sócrates Brasileiro||Corinthians
+Taison Freda||Shakhtar Donetsk
+Takefusa Kubo|Real Sociedad|Real Sociedad
+Takumi Minamino|Monaco|Monaco
+Teddy Sheringham||Millwall
+Thiago Alcântara||Bayern de Munique
+Thiago Almada|River Plate|Vélez
+Thiago Silva|Fluminense|PSG
+Thibaut Courtois|Real Madrid|Real Madrid
+Thierry Henry||Arsenal
+Thomas Häßler||Colônia
+Thomas Müller|Vancouver Whitecaps|Bayern de Munique
+Tijjani Reijnders|Al-Qadsiah|AZ Alkmaar
+Timo Werner|San Jose Earthquakes|RB Leipzig
+Tomáš Rosický||Arsenal
+Toni Kroos||Real Madrid
+Toninho Cerezo||Atlético Mineiro
+Torsten Frings||Werder Bremen
+Tostão||Cruzeiro
+Túlio Maravilha||Goiás
+Unai Simón|Athletic Bilbao|Athletic Bilbao
+Vampeta||PSV Eindhoven
+Vanderson Campos||
+Vavá||Vasco
+Victor Bagy||Atlético Mineiro
+Victor Ferraz||Santos
+Victor Osimhen|Galatasaray|Napoli
+Viktor Gyökeres|Arsenal|IFK Aspudden-Tellus
+Vincenzo Montella||Roma
+Vinícius Júnior|Real Madrid|Real Madrid
+Viola||Corinthians
+Virgil van Dijk|Liverpool|Liverpool
+Vitinha Ferreira|PSG|PSG
+Vitor Roque|Palmeiras|Cruzeiro
+Vágner Love||CSKA Moscou
+Víctor Aristizábal||Blackburn Rovers
+Víctor Valdés||Barcelona
+Waldir Peres||São Paulo
+Walter Casagrande||Corinthians
+Walter Montillo||Shandong Taishan
+Walter Samuel||Inter de Milão
+Walter Zenga||Inter de Milão
+Washington Cerqueira||Sociedade Esportiva e Recreativa Caxias do Sul
+Wayne Rooney||Manchester United
+Wendell Borges|São Paulo|Bayer Leverkusen
+Wesley França|Roma|Flamengo
+Wesley Sneijder||Ajax
+Weverton Pereira|Grêmio|Palmeiras
+Wilfried Zaha||Crystal Palace
+William Gallas||Chelsea
+William Saliba|Arsenal|Arsenal
+Willian Borges||Chelsea
+Willy Caballero||Boca Juniors
+Willy Sagnol||Bayern de Munique
+Wilson Piazza||Cruzeiro
+Wout Weghorst|Twente|Wolfsburg
+Xabi Alonso||Antiguoko
+Xavi Hernández||Barcelona
+Xavi Simons|Tottenham|PSG
+Yan Couto||
+Yannick Carrasco|Al Shabab|Atlético de Madrid
+Youri Djorkaeff||Monaco
+Youssef En-Nesyri|Al-Ittihad|Sevilla
+Yuri Alberto||
+Zetti||São Paulo
+Zico||Flamengo
+Zinho||Flamengo
+Zinédine Zidane||Juventus
+Zito||Santos
+Zlatan Ibrahimović||Milan
+Zvonimir Boban||Milan
+Zé Maria||Corinthians
+Zé Roberto||Bayern de Munique
+Álvaro Morata|Leganés|Real Madrid
+Ángel Di María|Rosario Central|PSG
+Éder Aleixo||Atlético Mineiro
+Éder Militão|Real Madrid|Real Madrid
+Éric Abidal||Barcelona
+Óscar Cardozo||Club Libertad
+İlkay Gündoğan|Galatasaray|Manchester City

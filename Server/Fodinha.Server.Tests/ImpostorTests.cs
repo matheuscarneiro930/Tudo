@@ -23,7 +23,7 @@ namespace Fodinha.Server.Tests
             now = 1000;
             string file = ImpostorSite.ReadResource("jogadores.txt");
             string clubs = ImpostorSite.ReadResource("clubes.txt");
-            game = new ImpostorGame(file, clubs, ImpostorSite.ReadResource("marvel.txt"), () => now);
+            game = new ImpostorGame(file, clubs, ImpostorSite.ReadResource("marvel.txt"), ImpostorSite.ReadResource("fotos.txt"), ImpostorSite.ReadResource("times.txt"), () => now);
             groupsOf = new Dictionary<string, List<string>>();
             foreach (var line in file.Split('\n').Select(l => l.Trim()).Where(l => l.Contains('|') && l[0] != '#'))
                 foreach (var name in line.Split('|')[3].Split(',').Select(n => n.Trim()))
@@ -66,12 +66,14 @@ namespace Fodinha.Server.Tests
                 Assert.That(Ask("1", "a", "comecar", "s", code, "t", tokens[0], "n", before).GetProperty("r").GetProperty("num").GetInt32(), Is.EqualTo(k));
                 if (k > 1) Assert.That(Ask("1", "a", "comecar", "s", code, "t", tokens[0], "n", before).GetProperty("r").GetProperty("num").GetInt32(), Is.EqualTo(k), "toque duplo");
                 var views = tokens.Select(t => Ask("1", "a", "estado", "s", code, "t", t, "v", "0").GetProperty("r")).ToArray();
-                foreach (var v in views) foreach (var secret in new[] { "imp", "certa", "outra", "comum" }) Assert.That(Has(v, secret), Is.False);
+                foreach (var v in views) foreach (var secret in new[] { "imp", "certa", "outra", "comum", "cartaoCerta", "cartaoOutra" }) Assert.That(Has(v, secret), Is.False);
                 var names = views.Select(v => Has(v, "nome") ? v.GetProperty("nome").GetString() : "").ToArray();
                 string right = names.GroupBy(n => n).Single(g => g.Count() == 2).Key;
                 int odd = Array.FindIndex(names, n => n != right);
                 impostors[odd]++;
                 Assert.That(views.Count(v => Has(v, "souImp")), Is.EqualTo(mode == "dica" ? 1 : 0));
+                foreach (var v in views) Assert.That(Has(v, "cartao"), Is.EqualTo(Has(v, "nome")), "o impostor com dicas não recebe foto");
+                foreach (var v in views.Where(v => Has(v, "cartao"))) Assert.That(v.GetProperty("cartao").GetProperty("nome").GetString(), Is.EqualTo(v.GetProperty("nome").GetString()));
                 if (mode == "dica") Assert.That(views[odd].GetProperty("dica").GetArrayLength(), Is.EqualTo(3));
                 else Assert.That(groupsOf[right].Intersect(groupsOf[names[odd]]), Is.Not.Empty, right + " / " + names[odd]);
                 if (k <= 250) Assert.That(seen.Add(right), right + " repetiu");
@@ -208,6 +210,20 @@ namespace Fodinha.Server.Tests
             }
             Do("lobby");
             Assert.That(Do("lista", "d", "liga").GetProperty("qtd").GetInt32(), Is.EqualTo(football), "a Marvel não mexe nos filtros do futebol");
+        }
+
+        [Test]
+        public void FotosETimes()
+        {
+            var photos = ImpostorSite.ReadResource("fotos.txt").Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0 && l[0] != '#').Select(l => l.Split('|')).ToArray();
+            Assert.That(photos.Length, Is.GreaterThan(2000));
+            foreach (var p in photos)
+            {
+                Assert.That(p.Length, Is.EqualTo(5), string.Join("|", p));
+                Assert.That(p[2], Does.Match("^(thumb/)?[0-9a-f]/[0-9a-f]{2}/[^<>\" ]+$"), p[1]);
+                Assert.That(p[3], Is.Not.Empty, "crédito de " + p[1]);
+                Assert.That(p[3] + p[4], Does.Not.Contain("<"));
+            }
         }
 
         [Test]

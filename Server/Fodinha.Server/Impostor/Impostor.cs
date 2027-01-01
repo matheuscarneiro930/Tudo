@@ -24,12 +24,12 @@ namespace Fodinha.Server
             string html = ReadResource("index.html");
             string version = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(html)))[..10];
             byte[] page = Encoding.UTF8.GetBytes(html.Replace("__VERSAO__", version));
-            var game = new ImpostorGame(ReadResource("jogadores.txt"), ReadResource("clubes.txt"), ReadResource("marvel.txt"));
+            var game = new ImpostorGame(ReadResource("jogadores.txt"), ReadResource("clubes.txt"), ReadResource("marvel.txt"), ReadResource("fotos.txt"), ReadResource("times.txt"));
 
             async Task Page(HttpContext ctx)
             {
                 var h = ctx.Response.Headers;
-                h["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+                h["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src https://upload.wikimedia.org; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
                 h["X-Frame-Options"] = "DENY";
                 h["Cache-Control"] = "no-store";
                 h["X-Robots-Tag"] = "noindex";
@@ -134,14 +134,18 @@ namespace Fodinha.Server
         private readonly List<Theme> themes = new List<Theme>();
         private readonly List<Club> clubs = new List<Club>();
         private readonly List<Group> squads = new List<Group>(), famous = new List<Group>();
+        private readonly Dictionary<string, string[]> photos = new Dictionary<string, string[]>();
+        private readonly Dictionary<string, (string Now, string Longest)> teams = new Dictionary<string, (string, string)>();
         private readonly Dictionary<string, Room> rooms = new Dictionary<string, Room>();
         private readonly Dictionary<string, Visitor> visitors = new Dictionary<string, Visitor>();
         private readonly Func<double> clock;
         private double lastSweep;
 
-        public ImpostorGame(string playersFile, string clubsFile, string marvelFile, Func<double> clock = null)
+        public ImpostorGame(string playersFile, string clubsFile, string marvelFile, string photosFile, string teamsFile, Func<double> clock = null)
         {
             this.clock = clock ?? (() => Environment.TickCount64 / 1000.0);
+            foreach (var p in Rows(photosFile, 5)) photos[p[0] + "|" + p[1]] = new[] { p[2], p[3], p[4] };
+            foreach (var p in Rows(teamsFile, 3)) teams[p[0]] = (p[1], p[2]);
             ReadClubs(clubsFile);
             foreach (var region in clubs.GroupBy(c => c.Region))
                 foreach (bool recent in new[] { true, false })
@@ -155,9 +159,22 @@ namespace Fodinha.Server
             ReadThemes(marvelFile, "marvel", null, MarvelLabels);
         }
 
+        private static IEnumerable<string[]> Rows(string file, int columns) =>
+            file.Split('\n').Select(l => l.Trim('\r')).Where(l => l.Length > 0 && l[0] != '#').Select(l => l.Split('|')).Where(p => p.Length == columns);
+
+        /// <summary>O que aparece no cartão: nome, time e foto (endereço, autor e licença), quando existe.</summary>
+        private object Card(Group group, string name)
+        {
+            photos.TryGetValue((group.Club?.Name ?? "*") + "|" + name, out var photo);
+            string team = group.Club?.Name;
+            if (team == null && teams.TryGetValue(name, out var t)) team = group.Recent && t.Now != "" ? t.Now : t.Longest;
+            return new { nome = name, time = team ?? "", foto = photo };
+        }
+
         private void ReadThemes(string file, string kind, string note, string[] labels)
         {
             List<Group> theme = null;
+            bool recent = false;
             foreach (var raw in file.Split('\n'))
             {
                 string line = raw.Trim();
@@ -166,13 +183,14 @@ namespace Fodinha.Server
                 {
                     string name = line.Trim('[', ']');
                     theme = new List<Group>();
-                    themes.Add(new Theme(name, note, !name.StartsWith("Lendas"), kind, theme, theme));
+                    recent = !name.StartsWith("Lendas");
+                    themes.Add(new Theme(name, note, recent, kind, theme, theme));
                     continue;
                 }
                 var parts = line.Split('|');
                 var names = parts.Length == 4 ? parts[3].Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) : null;
                 if (theme == null || names == null || names.Length < 2) throw new FormatException("Linha errada na lista do Impostor: " + line);
-                theme.Add(new Group(parts[..3], names, labels));
+                theme.Add(new Group(parts[..3], names, labels, null, recent));
             }
             if (theme == null) throw new FormatException("Lista do Impostor vazia: " + kind);
         }
@@ -432,13 +450,18 @@ namespace Fodinha.Server
             };
             // No modo "parecido" nada aqui avisa quem é o impostor: nem ele fica sabendo.
             if (round.Hints && impostor) { r["souImp"] = 1; r["dica"] = facts; }
-            else if (inside) r["nome"] = impostor ? round.Other : round.Right;
+            else if (inside)
+            {
+                r["nome"] = impostor ? round.Other : round.Right;
+                r["cartao"] = Card(round.Group, impostor ? round.Other : round.Right);
+            }
             if (room.Phase == "fim")
             {
                 r["imp"] = round.Impostor;
                 r["certa"] = round.Right;
                 r["comum"] = facts;
-                if (!round.Hints) r["outra"] = round.Other;
+                r["cartaoCerta"] = Card(round.Group, round.Right);
+                if (!round.Hints) { r["outra"] = round.Other; r["cartaoOutra"] = Card(round.Group, round.Other); }
             }
             // O clube é o mesmo para os dois jogadores, então mostrar não entrega ninguém.
             if (club != null && (inside || room.Phase == "fim")) { r["clube"] = club.Name; r["cores"] = club.Colors; }
