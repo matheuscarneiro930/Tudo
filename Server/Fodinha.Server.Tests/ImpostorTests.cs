@@ -261,7 +261,11 @@ namespace Fodinha.Server.Tests
                 }
                 Assert.That((await http.GetAsync("/impostor/jogadores.txt")).StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
 
-                FormUrlEncodedContent Form() => new FormUrlEncodedContent(new Dictionary<string, string> { ["a"] = "criar", ["nome"] = "Zé" });
+                string version = System.Text.RegularExpressions.Regex.Match(await http.GetStringAsync("/impostor"), "d\\.ver = \"([0-9A-F]{10})\"").Groups[1].Value;
+                FormUrlEncodedContent Form(string ver = null) => new FormUrlEncodedContent(new Dictionary<string, string> { ["a"] = "criar", ["nome"] = "Zé", ["ver"] = ver ?? version });
+                var old = new HttpRequestMessage(HttpMethod.Post, "/impostor/api") { Content = Form("velha") };
+                old.Headers.Add("X-Jogo", "1");
+                Assert.That(await (await http.SendAsync(old)).Content.ReadAsStringAsync(), Does.Contain("\"nova\":1").And.Not.Contain("\"sala\""), "página antiga é avisada");
                 Assert.That((await http.PostAsync("/impostor/api", Form())).StatusCode, Is.EqualTo(HttpStatusCode.BadRequest), "sem o cabeçalho do jogo");
                 var ask = new HttpRequestMessage(HttpMethod.Post, "/impostor/api") { Content = Form() };
                 ask.Headers.Add("X-Jogo", "1");

@@ -20,7 +20,10 @@ namespace Fodinha.Server
     {
         public static void Map(WebApplication app, bool trustProxy)
         {
-            byte[] page = Encoding.UTF8.GetBytes(ReadResource("index.html"));
+            // Cada versão da página tem um número. Quem estiver com uma antiga aberta é avisado e ela se atualiza.
+            string html = ReadResource("index.html");
+            string version = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(html)))[..10];
+            byte[] page = Encoding.UTF8.GetBytes(html.Replace("__VERSAO__", version));
             var game = new ImpostorGame(ReadResource("jogadores.txt"), ReadResource("clubes.txt"), ReadResource("marvel.txt"));
 
             async Task Page(HttpContext ctx)
@@ -53,7 +56,9 @@ namespace Fodinha.Server
                     return;
                 }
                 string address = ClientAddress.Resolve(name => ctx.Request.Headers[name], ctx.Connection.RemoteIpAddress, trustProxy);
-                string reply = game.Handle(key => form[key].ToString(), address);
+                string reply = form["ver"] == version
+                    ? game.Handle(key => form[key].ToString(), address)
+                    : "{\"nova\":1,\"fora\":1,\"erro\":\"O jogo foi atualizado. Atualize a página para jogar.\"}";
                 ctx.Response.Headers["Cache-Control"] = "no-store";
                 ctx.Response.ContentType = "application/json; charset=utf-8";
                 await ctx.Response.WriteAsync(reply);

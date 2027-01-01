@@ -116,8 +116,10 @@ function cartaz(nome, mau, classe) {
 function mini(i) { var c = CORES[i % CORES.length], d = el("span"); d.innerHTML = '<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M40 6 12 20 2 48l20 8 4-10v58h68V46l4 10 20-8-10-28L80 6c-4 9-36 9-40 0z" fill="' + c[0] + '"/><text x="60" y="80" text-anchor="middle" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="44" fill="' + c[1] + '">' + (i + 1) + '</text></svg>'; return d.firstChild; }
 
 function pede(d, fn) {
+  d.ver = "__VERSAO__";
   var x = new XMLHttpRequest(); x.open("POST", BASE + "/api"); x.timeout = 6000; x.setRequestHeader("Content-Type", "application/x-www-form-urlencoded"); x.setRequestHeader("X-Jogo", "1");
-  x.onload = function () { var r = null; try { r = JSON.parse(x.responseText); } catch (e) {} if (r) falhas = 0; fn(r); }; x.onerror = x.ontimeout = function () { fn(null); };
+  x.onload = function () { var r = null; try { r = JSON.parse(x.responseText); } catch (e) {} if (r) falhas = 0;
+    if (r && r.nova && Date.now() - (+le("nova") || 0) > 15000) { grava("nova", Date.now()); location.reload(); return; } fn(r); }; x.onerror = x.ontimeout = function () { fn(null); };
   x.send(Object.keys(d).map(function (k) { return k + "=" + encodeURIComponent(d[k]); }).join("&")); }
 function manda(a, mais) { var d = mais || {}; d.a = a; d.s = sala; d.t = tok; pede(d, function (r) { if (!r) return erro("Sem conexão com a sala. Tente de novo."); chega(r, true); }); }
 function chega(r, acao) {
