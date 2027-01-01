@@ -222,6 +222,9 @@ namespace Fodinha.Server
             // Painel do dono (senha na variável ADMIN_KEY).
             Dashboard.Map(app, serverOptions, trustProxy);
 
+            // "Impostor da Bola": outro jogo, separado do Fodinha, em /impostor.
+            ImpostorSite.Map(app, trustProxy);
+
             app.Map(Protocol.Path, async (HttpContext ctx, GameHost host) =>
             {
                 if (!ctx.WebSockets.IsWebSocketRequest)

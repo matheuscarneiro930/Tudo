@@ -1,0 +1,369 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+
+namespace Fodinha.Server
+{
+    /// <summary>
+    /// "Impostor da Bola": outro jogo, hospedado no mesmo servidor em /impostor. Não usa contas, banco, salas nem
+    /// regras do Fodinha. As salas ficam só na memória: somem quando o servidor reinicia.
+    /// Para tirar do ar: apagar esta pasta, a linha ImpostorSite.Map no Program.cs e o EmbeddedResource no .csproj.
+    /// </summary>
+    public static class ImpostorSite
+    {
+        public static void Map(WebApplication app, bool trustProxy)
+        {
+            byte[] page = Encoding.UTF8.GetBytes(ReadResource("index.html"));
+            var game = new ImpostorGame(ReadResource("jogadores.txt"));
+
+            async Task Page(HttpContext ctx)
+            {
+                var h = ctx.Response.Headers;
+                h["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+                h["X-Frame-Options"] = "DENY";
+                h["Cache-Control"] = "no-store";
+                h["X-Robots-Tag"] = "noindex";
+                ctx.Response.ContentType = "text/html; charset=utf-8";
+                await ctx.Response.Body.WriteAsync(page);
+            }
+            app.MapGet("/impostor", Page);
+            app.MapGet("/impostor/{code:length(4):alpha}", Page);
+
+            app.MapPost("/impostor/api", async (HttpContext ctx) =>
+            {
+                // O cabeçalho próprio impede que outro site mande pedidos em nome de quem está jogando.
+                if (ctx.Request.Headers["X-Jogo"] != "1" || !ctx.Request.HasFormContentType ||
+                    ctx.Request.ContentLength is null or > 2000)
+                {
+                    ctx.Response.StatusCode = StatusCodes.Status400BadRequest;
+                    return;
+                }
+                IFormCollection form;
+                try { form = await ctx.Request.ReadFormAsync(ctx.RequestAborted); }
+                catch (Exception e) when (e is InvalidDataException or BadHttpRequestException)
+                {
+                    ctx.Response.StatusCode = StatusCodes.Status400BadRequest;
+                    return;
+                }
+                string address = ClientAddress.Resolve(name => ctx.Request.Headers[name], ctx.Connection.RemoteIpAddress, trustProxy);
+                string reply = game.Handle(key => form[key].ToString(), address);
+                ctx.Response.Headers["Cache-Control"] = "no-store";
+                ctx.Response.ContentType = "application/json; charset=utf-8";
+                await ctx.Response.WriteAsync(reply);
+            });
+        }
+
+        public static string ReadResource(string name)
+        {
+            using var stream = typeof(ImpostorSite).Assembly.GetManifestResourceStream("Impostor." + name)
+                               ?? throw new InvalidOperationException("Falta o arquivo do Impostor: " + name);
+            using var reader = new StreamReader(stream, Encoding.UTF8);
+            return reader.ReadToEnd();
+        }
+    }
+
+    /// <summary>Salas e sorteio. Cada aparelho recebe só o próprio nome (ou as dicas, se for o impostor nesse modo).</summary>
+    public sealed class ImpostorGame
+    {
+        public const int MaxPlayers = 15, MaxRooms = 500, RoomsPerHour = 40, WrongCodesPerMinute = 20;
+        private const string Letters = "ABCDEFGHJKLMNPRSTUVXZ";
+
+        private sealed record Group(string Position, string Country, string Detail, string[] Names);
+
+        private sealed class Player
+        {
+            public int Id;
+            public string Token, Name;
+            public double Seen;
+            public bool Online = true;
+        }
+
+        private sealed class Round
+        {
+            public string Right, Other;
+            public Group Group;
+            public bool Hints;
+            public int Impostor;
+            public List<int> Order;
+        }
+
+        private sealed class Room
+        {
+            public string Code, Phase = "sala", Notice = "";
+            public int Version = 1, NextId, Owner, Rounds;
+            public bool Hints;
+            public double Used;
+            public readonly List<Player> Players = new List<Player>();
+            public readonly HashSet<string> Themes = new HashSet<string>();
+            public readonly HashSet<string> Drawn = new HashSet<string>();
+            public Round Round;
+        }
+
+        private sealed class Visitor
+        {
+            public readonly SlidingCounter Rooms = new SlidingCounter(), WrongCodes = new SlidingCounter();
+            public MessageBucket Bucket;
+            public double Seen;
+        }
+
+        private readonly object gate = new object();
+        private readonly List<string> themes = new List<string>();
+        private readonly Dictionary<string, List<Group>> groups = new Dictionary<string, List<Group>>();
+        private readonly Dictionary<string, Room> rooms = new Dictionary<string, Room>();
+        private readonly Dictionary<string, Visitor> visitors = new Dictionary<string, Visitor>();
+        private readonly Func<double> clock;
+        private double lastSweep;
+
+        public ImpostorGame(string playersFile, Func<double> clock = null)
+        {
+            this.clock = clock ?? (() => Environment.TickCount64 / 1000.0);
+            string theme = null;
+            foreach (var raw in playersFile.Split('\n'))
+            {
+                string line = raw.Trim();
+                if (line.Length == 0 || line[0] == '#') continue;
+                if (line[0] == '[')
+                {
+                    theme = line.Trim('[', ']');
+                    themes.Add(theme);
+                    groups[theme] = new List<Group>();
+                    continue;
+                }
+                var parts = line.Split('|');
+                var names = parts.Length == 4 ? parts[3].Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) : null;
+                if (theme == null || names == null || names.Length < 2) throw new FormatException("Linha errada em jogadores.txt: " + line);
+                groups[theme].Add(new Group(parts[0], parts[1], parts[2], names));
+            }
+            if (themes.Count == 0) throw new FormatException("jogadores.txt está vazio.");
+        }
+
+        public int RoomCount { get { lock (gate) return rooms.Count; } }
+
+        public string Handle(Func<string, string> field, string address)
+        {
+            lock (gate)
+            {
+                double now = clock();
+                Sweep(now);
+                if (!visitors.TryGetValue(address, out var visitor))
+                    visitors[address] = visitor = new Visitor { Bucket = new MessageBucket(150, 30f, now) };
+                visitor.Seen = now;
+                if (!visitor.Bucket.Take(now)) return Error("Muitos pedidos. Espere um pouco.");
+                return Act(field, visitor, now);
+            }
+        }
+
+        private string Act(Func<string, string> field, Visitor visitor, double now)
+        {
+            string action = field("a");
+            if (action == "criar")
+            {
+                if (string.IsNullOrWhiteSpace(field("nome"))) return Error("Escreva o seu nome.");
+                if (rooms.Count >= MaxRooms || visitor.Rooms.Count(now, 3600) >= RoomsPerHour) return Error("Muitas salas abertas. Tente mais tarde.");
+                visitor.Rooms.Add(now);
+                string code;
+                do code = new string(Enumerable.Range(0, 4).Select(_ => Letters[Pick(Letters.Length)]).ToArray()); while (rooms.ContainsKey(code));
+                var created = new Room { Code = code, Hints = field("d") == "dica", Used = now };
+                created.Themes.UnionWith(themes);
+                rooms[code] = created;
+                var owner = Join(created, NameFilter.Clean(field("nome")), now);
+                created.Owner = owner.Id;
+                return JsonSerializer.Serialize(new { sala = code, tok = owner.Token });
+            }
+
+            if (visitor.WrongCodes.Count(now, 60) >= WrongCodesPerMinute) return Error("Muitas tentativas. Espere um minuto.");
+            if (!rooms.TryGetValue(field("s").ToUpperInvariant(), out var room))
+            {
+                visitor.WrongCodes.Add(now);
+                return Gone("Essa sala não existe mais.");
+            }
+            room.Used = now;
+
+            if (action == "entrar")
+            {
+                if (string.IsNullOrWhiteSpace(field("nome"))) return Error("Escreva o seu nome.");
+                if (room.Players.Count >= MaxPlayers) return Error("A sala está cheia.");
+                string name = NameFilter.Clean(field("nome"));
+                if (room.Players.Any(p => Plain(p.Name) == Plain(name))) return Error("Já tem alguém com esse nome. Escolha outro.");
+                return JsonSerializer.Serialize(new { sala = room.Code, tok = Join(room, name, now).Token });
+            }
+
+            string token = field("t");
+            var me = token.Length == 0 ? null : room.Players.Find(p => p.Token == token);
+            if (me == null) return Gone("Você não está mais nessa sala.");
+            me.Seen = now;
+            if (!me.Online) { me.Online = true; room.Version++; }
+            int.TryParse(field("id"), out int id);
+
+            if (action == "estado")
+            {
+                if (field("v") == room.Version.ToString()) return JsonSerializer.Serialize(new { v = room.Version });
+            }
+            else if (action == "sair")
+            {
+                Remove(room, me.Id);
+                return "{\"fora\":1}";
+            }
+            else if (room.Owner == me.Id)
+            {
+                string error = OwnerAct(room, action, field, id, me);
+                if (error != null) return Error(error);
+            }
+            return State(room, me);
+        }
+
+        private string OwnerAct(Room room, string action, Func<string, string> field, int id, Player me)
+        {
+            bool playing = room.Phase == "rodada";
+            switch (action)
+            {
+                case "tema" when !playing && id >= 0 && id < themes.Count:
+                    if (!room.Themes.Remove(themes[id])) room.Themes.Add(themes[id]);
+                    else if (room.Themes.Count == 0) room.Themes.Add(themes[id]);
+                    break;
+                case "tipo" when !playing:
+                    room.Hints = field("d") == "dica";
+                    break;
+                case "comecar":
+                    if (room.Players.Count < 3) return "Precisa de pelo menos 3 pessoas.";
+                    // Toque duplo: o segundo pedido ainda fala da rodada anterior e é ignorado.
+                    if (room.Phase != "sala" && field("n") != room.Rounds.ToString()) return null;
+                    room.Rounds++;
+                    Draw(room);
+                    break;
+                case "revelar" when playing:
+                    room.Phase = "fim";
+                    break;
+                case "lobby":
+                    room.Phase = "sala";
+                    room.Round = null;
+                    room.Notice = "";
+                    break;
+                case "tirar" when id != me.Id && room.Players.Any(p => p.Id == id):
+                    Remove(room, id);
+                    return null;
+                default:
+                    return null;
+            }
+            room.Version++;
+            return null;
+        }
+
+        /// <summary>Sorteia um jogador que ainda não saiu nessa sala; depois, outro do mesmo grupo (posição, país e mais um ponto).</summary>
+        private void Draw(Room room)
+        {
+            var open = themes.Where(room.Themes.Contains).SelectMany(t => groups[t]).ToList();
+            List<(Group Group, string Name)> Fresh() => open.SelectMany(g => g.Names.Where(n => !room.Drawn.Contains(n)).Select(n => (g, n))).ToList();
+            var fresh = Fresh();
+            if (fresh.Count == 0) { room.Drawn.Clear(); fresh = Fresh(); }
+            var (group, right) = fresh[Pick(fresh.Count)];
+            var others = group.Names.Where(n => n != right).ToList();
+            var freshOthers = others.Where(n => !room.Drawn.Contains(n)).ToList();
+            if (freshOthers.Count > 0) others = freshOthers;
+            string other = others[Pick(others.Count)];
+            room.Drawn.Add(right);
+            if (!room.Hints) room.Drawn.Add(other);
+
+            var order = room.Players.Select(p => p.Id).ToList();
+            for (int i = order.Count - 1; i > 0; i--) { int j = Pick(i + 1); (order[i], order[j]) = (order[j], order[i]); }
+            room.Round = new Round { Right = right, Other = other, Group = group, Hints = room.Hints, Impostor = order[Pick(order.Count)], Order = order };
+            room.Phase = "rodada";
+            room.Notice = "";
+        }
+
+        private static Player Join(Room room, string name, double now)
+        {
+            var player = new Player { Id = ++room.NextId, Name = name, Seen = now, Token = Convert.ToHexString(RandomNumberGenerator.GetBytes(16)) };
+            room.Players.Add(player);
+            room.Version++;
+            return player;
+        }
+
+        private void Remove(Room room, int id)
+        {
+            room.Players.RemoveAll(p => p.Id == id);
+            room.Version++;
+            if (room.Players.Count == 0) { rooms.Remove(room.Code); return; }
+            if (room.Owner == id) room.Owner = (room.Players.Find(p => p.Online) ?? room.Players[0]).Id;
+            var round = room.Round;
+            if (room.Phase != "rodada" || !round.Order.Remove(id)) return;
+            if (id == round.Impostor || round.Order.Count < 3)
+            {
+                room.Phase = "sala";
+                room.Round = null;
+                room.Notice = "Alguém saiu e a rodada foi cancelada.";
+            }
+        }
+
+        private void Sweep(double now)
+        {
+            if (now - lastSweep < 1) return;
+            lastSweep = now;
+            foreach (var room in rooms.Values.ToList())
+            {
+                if (now - room.Used > 3 * 3600) { rooms.Remove(room.Code); continue; }
+                foreach (var p in room.Players)
+                    if (p.Online && now - p.Seen > 12) { p.Online = false; room.Version++; }
+                // Dono sumiu (celular sem bateria, por exemplo): passa para alguém que está na sala.
+                var owner = room.Players.Find(p => p.Id == room.Owner);
+                var next = room.Players.Find(p => p.Online);
+                if (next != null && (owner == null || now - owner.Seen > 40)) { room.Owner = next.Id; room.Version++; }
+            }
+            if (visitors.Count > 2000)
+                foreach (var key in visitors.Where(v => now - v.Value.Seen > 3600).Select(v => v.Key).ToList()) visitors.Remove(key);
+        }
+
+        private string State(Room room, Player me)
+        {
+            var state = new Dictionary<string, object>
+            {
+                ["v"] = room.Version, ["cod"] = room.Code, ["fase"] = room.Phase, ["eu"] = me.Id, ["dono"] = room.Owner,
+                ["tipo"] = room.Hints ? "dica" : "parecido", ["aviso"] = room.Notice,
+                ["temas"] = themes.Select(t => new object[] { t, room.Themes.Contains(t) ? 1 : 0, groups[t].Sum(g => g.Names.Length) }),
+                ["jog"] = room.Players.Select(p => new { id = p.Id, n = p.Name, on = p.Online ? 1 : 0 })
+            };
+            var round = room.Round;
+            if (round == null || room.Phase == "sala") return JsonSerializer.Serialize(state);
+
+            bool inside = round.Order.Contains(me.Id), impostor = me.Id == round.Impostor;
+            string[] facts = { round.Group.Position, round.Group.Country, round.Group.Detail };
+            var r = new Dictionary<string, object>
+            {
+                ["tipo"] = round.Hints ? "dica" : "parecido", ["comeca"] = round.Order[0], ["num"] = room.Rounds, ["dentro"] = inside ? 1 : 0
+            };
+            // No modo "parecido" nada aqui avisa quem é o impostor: nem ele fica sabendo.
+            if (round.Hints && impostor) { r["souImp"] = 1; r["dica"] = facts; }
+            else if (inside) r["nome"] = impostor ? round.Other : round.Right;
+            if (room.Phase == "fim")
+            {
+                r["imp"] = round.Impostor;
+                r["certa"] = round.Right;
+                r["comum"] = facts;
+                if (!round.Hints) r["outra"] = round.Other;
+            }
+            state["r"] = r;
+            return JsonSerializer.Serialize(state);
+        }
+
+        private static int Pick(int count) => RandomNumberGenerator.GetInt32(count);
+
+        /// <summary>Nome sem acento e sem maiúsculas, para não deixar dois iguais na sala.</summary>
+        private static string Plain(string name)
+        {
+            var sb = new StringBuilder();
+            foreach (char c in name.ToLowerInvariant().Normalize(NormalizationForm.FormD))
+                if (char.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.NonSpacingMark && !char.IsWhiteSpace(c)) sb.Append(c);
+            return sb.ToString();
+        }
+
+        private static string Error(string text) => JsonSerializer.Serialize(new { erro = text });
+        private static string Gone(string text) => JsonSerializer.Serialize(new { erro = text, fora = 1 });
+    }
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c4a29">
+<title>Impostor da Bola</title>
+<style>
+:root { --g1:#11633a; --g2:#0e5832; --fundo:#0a3f24; --placar:#06251a; --branco:#fdfcf3; --amarelo:#ffd52e; --vermelho:#e02b35; --tinta:#10231a;
+  --letra:"DINCondensed-Bold","DIN Condensed","HelveticaNeue-CondensedBlack","Avenir Next Condensed","Arial Narrow",Impact,system-ui,sans-serif; }
+* { box-sizing:border-box; margin:0; -webkit-tap-highlight-color:transparent; }
+html { background:var(--fundo); }
+body { color:var(--branco); font:500 17px/1.4 -apple-system, system-ui, "Segoe UI", sans-serif; -webkit-text-size-adjust:100%; min-height:100vh;
+  background:radial-gradient(120% 70% at 50% 0, rgba(255,255,220,.20), rgba(0,0,0,0) 60%), linear-gradient(rgba(0,0,0,0) 55%, rgba(0,20,10,.5)), repeating-linear-gradient(0deg, var(--g1) 0 74px, var(--g2) 74px 148px); }
+#risco { position:fixed; top:0; left:0; right:0; margin:0 auto; width:100%; max-width:560px; opacity:.2; pointer-events:none; }
+#tela { position:relative; max-width:460px; min-height:100vh; min-height:100dvh; margin:0 auto; display:flex; flex-direction:column; gap:16px;
+  padding:calc(18px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom)); }
+h1, h2, .cod, .rot { font-family:var(--letra); font-weight:700; text-transform:uppercase; line-height:1; }
+h1 { font-size:56px; text-align:center; } h1 em { display:block; font-style:normal; color:var(--amarelo); } h1.medio { font-size:42px; }
+h2 { font-size:25px; }
+p.centro { text-align:center; }
+button, input { font:inherit; color:inherit; border:0; border-radius:12px; }
+button { cursor:pointer; min-height:48px; padding:10px 16px; font-weight:700; background:rgba(3,30,18,.55); box-shadow:inset 0 0 0 1.5px rgba(253,252,243,.45); }
+button:active { transform:translateY(2px); }
+button:focus-visible, input:focus-visible { outline:3px solid var(--branco); outline-offset:3px; }
+button:disabled { opacity:.5; cursor:default; }
+.forte { background:var(--amarelo); color:var(--tinta); box-shadow:0 4px 0 #b98f00; font-size:20px; font-weight:800; min-height:60px; width:100%; }
+.forte:active { box-shadow:0 2px 0 #b98f00; }
+.cheio { width:100%; }
+input { width:100%; min-height:54px; padding:10px 14px; background:var(--branco); color:var(--tinta); font-size:18px; font-weight:600; }
+input::placeholder { color:#5b6b62; opacity:1; }
+#cod { text-transform:uppercase; letter-spacing:6px; text-align:center; font-weight:800; }
+.par { display:grid; grid-template-columns:1fr auto; gap:8px; }
+.topo { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.topo button { min-height:44px; padding:6px 10px; font-size:16px; box-shadow:none; background:none; text-decoration:underline; text-underline-offset:3px; }
+.placar { background:var(--placar); border-radius:16px; padding:16px; text-align:center; display:grid; gap:8px; }
+.cod { font-size:76px; letter-spacing:10px; margin-right:-10px; color:var(--amarelo); }
+ul { list-style:none; padding:0; display:grid; gap:6px; }
+li { display:flex; align-items:center; gap:10px; background:rgba(3,30,18,.55); border-radius:12px; padding:6px 12px; min-height:52px; }
+li svg { width:34px; height:34px; flex:none; } li .nome { flex:1; min-width:0; font-weight:700; overflow-wrap:anywhere; } li small { font-size:15px; opacity:.85; } li.fora { opacity:.55; }
+li button { min-height:44px; min-width:44px; padding:0 8px; box-shadow:none; background:none; font-size:15px; text-decoration:underline; }
+.opc { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.opc button { padding:10px; line-height:1.2; font-size:16px; } .opc small { display:block; font-weight:500; font-size:14px; }
+.opc button:disabled { opacity:1; } .opc button[aria-pressed=false]:disabled { opacity:.5; }
+.opc button[aria-pressed=true] { background:var(--branco); color:var(--tinta); box-shadow:none; }
+.camisa { display:block; width:100%; filter:drop-shadow(0 14px 16px rgba(0,20,10,.45)); }
+.trio { display:flex; justify-content:center; align-items:flex-start; margin:0 -6px; } .trio .camisa { width:38%; margin:0 -2.5%; } .trio .camisa:nth-child(2) { margin-top:22px; position:relative; z-index:1; }
+.grande { max-width:400px; width:calc(100% + 20px); margin:0 -10px; align-self:center; } .entra { animation:entra .45s cubic-bezier(.2,1.2,.4,1); }
+.menor { max-width:190px; }
+@keyframes entra { from { transform:translateY(24px) scale(.94); } }
+.escolha { display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:center; text-align:left; width:100%; padding:14px; border-radius:18px; font-weight:500; line-height:1.35; }
+.escolha .rot { font-size:26px; display:block; margin-bottom:6px; color:var(--amarelo); }
+.duas { display:grid; grid-template-columns:1fr 1fr; gap:4px; text-align:center; } .duas p { font-weight:700; margin-top:6px; }
+.comum { display:grid; gap:6px; background:var(--placar); border-radius:16px; padding:14px 16px; }
+.comum div { display:flex; justify-content:space-between; gap:14px; } .comum span { opacity:.8; } .comum b { text-align:right; }
+.aviso { background:var(--branco); color:var(--tinta); border-radius:12px; padding:12px 14px; font-weight:700; text-align:center; }
+#erro { position:fixed; left:16px; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); max-width:428px; margin:0 auto; background:var(--branco); color:var(--tinta); border-radius:12px; padding:14px; font-weight:700; text-align:center; display:none; z-index:5; box-shadow:0 8px 24px rgba(0,0,0,.4); }
+.fim { margin-top:auto; display:grid; gap:12px; }
+@media (max-height:640px) { .grande { max-width:280px; } .menor { max-width:130px; } h1 { font-size:46px; } }
+@media (prefers-reduced-motion:reduce) { .entra { animation:none; } }
+</style>
+</head>
+<body>
+<svg id="risco" viewBox="0 0 560 420" fill="none" stroke="#fff" stroke-width="4" aria-hidden="true"><circle cx="280" cy="210" r="130"/><path d="M0 210h560"/><circle cx="280" cy="210" r="5" fill="#fff"/></svg>
+<main id="tela"></main><div id="erro" role="alert"></div>
+<script>
+"use strict";
+// No site o jogo fica em /impostor; no Wi-Fi de casa, na raiz.
+var BASE = location.pathname.indexOf("/impostor") === 0 ? "/impostor" : "";
+var E = null, sala = "", tok = "", falhas = 0, chave = "", tempoErro, pedindo = false, entrou = false, ns = 0;
+var AMARELA = { a:"#ffd52e", b:"#f2b705", g:"#0b7a3e", t:"#0d3b26" }, VERMELHA = { a:"#e02b35", b:"#b3141f", g:"#fdfcf3", t:"#fdfcf3" }, PRETA = { a:"#26302b", b:"#121a16", g:"#e02b35", t:"#fdfcf3" };
+var CORES = [["#ffd52e","#0b7a3e"],["#e02b35","#fff"],["#2f7de1","#fff"],["#fdfcf3","#10231a"],["#26302b","#fdfcf3"],["#ff8a1f","#10231a"],["#7b3fc4","#fff"],["#17b3a6","#10231a"],["#e85d9e","#fff"],["#8a1538","#ffd52e"]];
+function le(k) { try { return localStorage.getItem("imp." + k) || ""; } catch (e) { return ""; } }
+function grava(k, v) { try { localStorage.setItem("imp." + k, v); } catch (e) {} }
+function el(tag, p, filhos) { var e = document.createElement(tag); p = p || {};
+  Object.keys(p).forEach(function (k) { if (k === "texto") e.textContent = p[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), p[k]); else e.setAttribute(k, p[k]); });
+  (filhos || []).forEach(function (f) { if (f) e.appendChild(f); }); return e; }
+function bt(t, c, fn) { return el("button", { type:"button", "class":c || "", texto:t, onclick:fn }); }
+function tela(f) { var t = document.getElementById("tela"); t.textContent = ""; f.forEach(function (x) { if (x) t.appendChild(x); }); }
+function erro(t) { var e = document.getElementById("erro"); e.textContent = t; e.style.display = "block"; clearTimeout(tempoErro); tempoErro = setTimeout(function () { e.style.display = "none"; }, 3500); }
+
+// A camisa com o nome nas costas. O tamanho da letra é medido para o nome caber sempre.
+var regua = document.createElement("canvas").getContext("2d"), LETRA = getComputedStyle(document.documentElement).getPropertyValue("--letra");
+function linhas(n) { var p = n.split(" "); if (p.length < 2 || n.length < 9) return [n]; var melhor = null, i; for (i = 1; i < p.length; i++) { var a = p.slice(0, i).join(" "), b = p.slice(i).join(" "), m = Math.max(a.length, b.length); if (!melhor || m < melhor.m) melhor = { m:m, l:[a, b] }; } return melhor.l; }
+function camisa(nome, c, classe) {
+  var l = linhas(nome.toUpperCase()), id = "c" + (++ns); regua.font = "700 100px " + LETRA;
+  var larg = Math.max.apply(null, l.map(function (x) { return regua.measureText(x).width; })), t = Math.min(l.length > 1 ? 58 : 72, 184 / larg * 100), y = 166 - (l.length - 1) * t * .5 + t * .34;
+  var d = el("div", { "class":"camisa " + (classe || ""), role:"img", "aria-label":nome });
+  d.innerHTML = '<svg viewBox="0 0 320 300" width="100%" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" x2="1"><stop offset="0" stop-color="' + c.b + '"/><stop offset=".3" stop-color="' + c.a + '"/><stop offset=".72" stop-color="' + c.a + '"/><stop offset="1" stop-color="' + c.b + '"/></linearGradient></defs>'
+    + '<path d="M112 14 50 36 4 112l46 30 14-16v160c60 12 132 12 192 0V126l14 16 46-30-46-76-62-22c-12 22-84 22-96 0z" fill="url(#' + id + ')"/>'
+    + '<path d="M112 14c12 22 84 22 96 0l11 4c-18 32-100 32-118 0z" fill="' + c.g + '"/><path d="M4 112l46 30 6-9-45-31zM316 112l-46 30-6-9 45-31z" fill="' + c.g + '"/>'
+    + '<path d="M64 126c4-16 3-34-2-46M256 126c-4-16-3-34 2-46M84 262c16-10 24-26 27-44M238 258c-14-8-20-22-23-38" fill="none" stroke="' + c.b + '" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>';
+  var s = d.firstChild; l.forEach(function (x, i) { var e = document.createElementNS("http://www.w3.org/2000/svg", "text"); e.textContent = x; e.setAttribute("x", 160); e.setAttribute("y", y + i * t); e.setAttribute("text-anchor", "middle"); e.setAttribute("fill", c.t); e.setAttribute("style", "font:700 " + t.toFixed(1) + "px " + LETRA.replace(/"/g, "'")); s.appendChild(e); });
+  return d; }
+function mini(i) { var c = CORES[i % CORES.length], d = el("span"); d.innerHTML = '<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M40 6 12 20 2 48l20 8 4-10v58h68V46l4 10 20-8-10-28L80 6c-4 9-36 9-40 0z" fill="' + c[0] + '"/><text x="60" y="80" text-anchor="middle" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="44" fill="' + c[1] + '">' + (i + 1) + '</text></svg>'; return d.firstChild; }
+
+function pede(d, fn) {
+  var x = new XMLHttpRequest(); x.open("POST", BASE + "/api"); x.timeout = 6000; x.setRequestHeader("Content-Type", "application/x-www-form-urlencoded"); x.setRequestHeader("X-Jogo", "1");
+  x.onload = function () { var r = null; try { r = JSON.parse(x.responseText); } catch (e) {} if (r) falhas = 0; fn(r); }; x.onerror = x.ontimeout = function () { fn(null); };
+  x.send(Object.keys(d).map(function (k) { return k + "=" + encodeURIComponent(d[k]); }).join("&")); }
+function manda(a, mais) { var d = mais || {}; d.a = a; d.s = sala; d.t = tok; pede(d, function (r) { if (!r) return erro("Sem conexão com a sala. Tente de novo."); chega(r, true); }); }
+function chega(r, acao) {
+  if (r.fora) { var havia = E; sai(); if (r.erro && (havia || acao)) erro(r.erro); return; }
+  if (r.erro) return erro(r.erro);
+  if (!r.fase || (E && r.v < E.v)) return;
+  var k = r.fase + (r.r ? r.r.num : ""); entrou = k !== chave; if (entrou) { chave = k; window.scrollTo(0, 0); }
+  E = r; ({ sala:lobby, rodada:rodada, fim:fim })[E.fase](); }
+function olha() { if (!tok || pedindo) return; pedindo = true; pede({ a:"estado", s:sala, t:tok, v:E ? E.v : 0 }, function (r) { pedindo = false; if (!r) { if (++falhas === 4) erro(BASE ? "Perdi a conexão. Veja a sua internet." : "Perdi a conexão. Veja se está no mesmo Wi-Fi."); return; } if (tok) chega(r); }); }
+setInterval(olha, 1000); document.addEventListener("visibilitychange", function () { if (!document.hidden) olha(); });
+function entra(r) { if (!r) return erro("Sem conexão. Tente de novo."); if (r.erro) return erro(r.erro); sala = r.sala; tok = r.tok; E = null; chave = ""; grava("sala", sala); grava("tok", tok);
+  try { history.replaceState(null, "", BASE + "/" + sala); } catch (e) {} olha(); }
+function sai() { sala = tok = ""; E = null; chave = ""; grava("sala", ""); grava("tok", ""); try { history.replaceState(null, "", BASE || "/"); } catch (e) {} casa(); }
+
+function casa(convite) {
+  var nome = el("input", { id:"nome", maxlength:"14", placeholder:"Seu nome", "aria-label":"Seu nome", autocomplete:"off", value:le("nome") });
+  var cod = el("input", { id:"cod", maxlength:"4", placeholder:"CÓDIGO", "aria-label":"Código da sala", autocomplete:"off", autocapitalize:"characters", value:convite || "" });
+  function ok() { if (!nome.value.trim()) { nome.focus(); erro("Escreva o seu nome."); return false; } grava("nome", nome.value.trim()); return true; }
+  function entrar() { if (!ok()) return; if (cod.value.trim().length !== 4) return erro("O código tem 4 letras."); pede({ a:"entrar", s:cod.value.trim().toUpperCase(), nome:nome.value }, entra); }
+  function criar() { if (ok()) escolher(); }
+  cod.addEventListener("keydown", function (e) { if (e.key === "Enter") entrar(); });
+  window.scrollTo(0, 0);
+  tela([ el("h1", {}, [ document.createTextNode("Impostor "), el("em", { texto:"da bola" }) ]),
+    el("div", { "class":"trio" }, [ camisa("Ronaldo", AMARELA), camisa("Romário", VERMELHA), camisa("Ronaldo", AMARELA) ]),
+    el("p", { "class":"centro", texto:"Cada um recebe um jogador no celular. Um de vocês é o impostor." }),
+    el("div", { "class":"fim" }, [ nome, convite ? bt("Entrar na sala " + convite, "forte", entrar) : bt("Criar sala", "forte", criar),
+      convite ? bt("Criar outra sala", "cheio", criar) : el("div", { "class":"par" }, [ cod, bt("Entrar", "", entrar) ]) ]) ]); }
+
+function escolher() {
+  function op(c, t, d, tipo) { return el("button", { type:"button", "class":"escolha", onclick:function () { pede({ a:"criar", nome:le("nome") || "Jogador", d:tipo }, entra); } }, [ c, el("span", {}, [ el("span", { "class":"rot", texto:t }), el("span", { texto:d }) ]) ]); }
+  window.scrollTo(0, 0);
+  tela([ el("div", { "class":"topo" }, [ bt("Voltar", "", function () { casa(); }) ]), el("h1", { "class":"medio", texto:"Como vai ser o impostor?" }),
+    op(camisa("Romário", VERMELHA), "Jogador parecido", "Ele recebe outro jogador, parecido com o do grupo. Ninguém sabe quem é o impostor, nem ele.", "parecido"),
+    op(camisa("?", PRETA), "Só as dicas", "Ele sabe que é o impostor e recebe a posição, o país e a época do jogador. Tem que blefar.", "dica") ]); }
+
+function J(id) { return E.jog.filter(function (j) { return j.id === id; })[0] || { n:"Quem saiu", on:0, id:0 }; }
+function souDono() { return E.eu === E.dono; }
+function topo() { return el("div", { "class":"topo" }, [ el("h2", { texto:"Sala " + E.cod }), bt("Sair", "", function () { if (confirm("Sair da sala?")) manda("sair"); }) ]); }
+function proximo(b) { b.disabled = true; manda("comecar", { n:E.r ? E.r.num : 0 }); setTimeout(function () { b.disabled = false; }, 1500); }
+
+function lobby() {
+  var d = souDono(), link = location.host + BASE + "/" + E.cod, falta = 3 - E.jog.length;
+  function opc(l) { return el("div", { "class":"opc" }, l.map(function (o) { var b = bt(o[0], "", o[2]); b.appendChild(el("small", { texto:o[3] })); b.setAttribute("aria-pressed", String(!!o[1])); b.disabled = !d; return b; })); }
+  var go = bt(falta > 1 ? "Faltam " + falta + " para começar" : falta === 1 ? "Falta 1 para começar" : "Começar", "forte", function () { proximo(go); }); go.disabled = falta > 0;
+  tela([ topo(), E.aviso ? el("p", { "class":"aviso", texto:E.aviso }) : null,
+    el("div", { "class":"placar" }, [ el("div", { "class":"cod", texto:E.cod }), el("p", { texto:BASE ? "Os outros abrem" : "No mesmo Wi-Fi, os outros abrem" }), el("p", {}, [ el("b", { texto:link }) ]),
+      bt(navigator.share ? "Mandar o link" : "Copiar o link", "", function () { if (navigator.share) { navigator.share({ title:"Impostor da Bola", text:"Entra na minha sala do Impostor:", url:location.protocol + "//" + link }).catch(function () {}); return; } var t = el("textarea"); t.value = location.protocol + "//" + link; document.body.appendChild(t); t.select(); t.setSelectionRange(0, 99); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.parentNode.removeChild(t); erro(ok ? "Link copiado." : "Copie na mão: " + link); }) ]),
+    el("h2", { texto:"Em campo (" + E.jog.length + ")" }),
+    el("ul", {}, E.jog.map(function (j, i) { return el("li", { "class":j.on ? "" : "fora" }, [ mini(i), el("span", { "class":"nome", texto:j.n + (j.id === E.eu ? " (você)" : "") }), el("small", { texto:j.id === E.dono ? "dono da sala" : j.on ? "" : "sem conexão" }),
+      d && j.id !== E.eu ? bt("Tirar", "", function () { manda("tirar", { id:j.id }); }) : null ]); })),
+    d ? go : el("p", { "class":"aviso", texto:"Esperando " + J(E.dono).n + " começar" }),
+    el("h2", { texto:"O impostor recebe" }), opc([["Jogador parecido", E.tipo === "parecido", function () { manda("tipo", { d:"parecido" }); }, "não sabe que é ele"], ["Só as dicas", E.tipo === "dica", function () { manda("tipo", { d:"dica" }); }, "sabe que é ele"]]),
+    el("h2", { texto:"Jogadores no sorteio" }), opc(E.temas.map(function (t, i) { return [t[0], t[1], function () { manda("tema", { id:i }); }, t[2] + " nomes"]; })) ]); }
+
+function fatos(l) { return ["Posição", "País ou região", "Detalhe"].map(function (n, i) { return el("div", {}, [ el("span", { texto:n }), el("b", { texto:l[i] }) ]); }); }
+
+function rodada() {
+  var d = souDono(), r = E.r, efeito = "grande" + (entrou ? " entra" : ""), meio;
+  if (!r.dentro) meio = [ el("p", { "class":"aviso", texto:"Você entrou no meio. Na próxima você joga." }) ];
+  else if (r.souImp) meio = [ el("h1", { "class":"medio", texto:"Você é o impostor" }), camisa("?", PRETA, efeito + " menor"), el("div", { "class":"comum" }, [ el("h2", { texto:"Dicas do jogador" }) ].concat(fatos(r.dica))) ];
+  else meio = [ camisa(r.nome, AMARELA, efeito) ];
+  var b = bt("Próximo jogador", "forte", function () { proximo(b); });
+  tela([ topo() ].concat(meio, [ el("h2", { style:"text-align:center", texto:J(r.comeca).n + " começa" }),
+    el("div", { "class":"fim" }, d ? [ bt("Revelar o impostor", "cheio", function () { manda("revelar"); }), b ] : [ el("p", { "class":"centro", texto:J(E.dono).n + " revela e passa para o próximo." }) ]) ])); }
+
+function fim() {
+  var d = souDono(), r = E.r, par = r.tipo === "parecido", b = bt("Próximo jogador", "forte", function () { proximo(b); });
+  tela([ topo(), el("h1", { texto:"Era " + J(r.imp).n + "!" }),
+    el("div", { "class":"duas" + (entrou ? " entra" : "") }, [ el("div", {}, [ camisa(r.certa, AMARELA), el("p", { texto:"Grupo" }) ]), el("div", {}, [ camisa(par ? r.outra : "?", par ? VERMELHA : PRETA), el("p", { texto:"Impostor" }) ]) ]),
+    el("div", { "class":"comum" }, [ el("h2", { texto:par ? "Os dois têm em comum" : "O jogador" }) ].concat(fatos(r.comum))),
+    el("div", { "class":"fim" }, d ? [ b, bt("Voltar para a sala", "cheio", function () { manda("lobby"); }) ] : [ el("p", { "class":"centro", texto:"Esperando " + J(E.dono).n + " passar para o próximo." }) ]) ]); }
+
+(function () { var m = location.pathname.slice(BASE.length).match(/^\/([A-Za-z]{4})$/), c = m ? m[1].toUpperCase() : ""; var s = le("sala");
+  casa(c); if (s && le("tok") && (!c || c === s)) { sala = s; tok = le("tok"); olha(); } })();
+</script>
+</body>
+</html>

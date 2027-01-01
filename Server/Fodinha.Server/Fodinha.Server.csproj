@@ -17,6 +17,11 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Fodinha.Server.Tests" />
   </ItemGroup>
+  <!-- Página e nomes do "Impostor da Bola" (/impostor), dentro do programa para não misturar com o site do Fodinha (wwwroot). -->
+  <ItemGroup>
+    <EmbeddedResource Include="Impostor/index.html" LogicalName="Impostor.index.html" />
+    <EmbeddedResource Include="Impostor/jogadores.txt" LogicalName="Impostor.jogadores.txt" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Npgsql" Version="8.0.5" />
   </ItemGroup>
