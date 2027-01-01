@@ -1,8 +1,9 @@
 # Modo "só os famosos": [clube | região | cor da camisa | cor do detalhe | cor da letra]
+# Cada região vira dois filtros na sala: "Recentes" e "Lendas".
 # R = jogou no clube de 2015 para cá; L = lenda, de antes de 2015. Depois: posição | jogadores, do mais famoso para o menos.
 # O jogo sorteia dois da MESMA linha: mesmo clube, mesma posição e mesma época.
 
-[Flamengo|Brasil|#c4161c|#111111|#ffffff]
+[Flamengo|Brasileirão|#c4161c|#111111|#ffffff]
 R|Goleiro|Diego Alves, Agustín Rossi, Hugo Souza, Aderbar Santos
 R|Zagueiro|David Luiz, Rodrigo Caio, Léo Pereira, Léo Ortiz, Pablo Marí, Fabrício Bruno, Réver Alves
 R|Lateral|Filipe Luís, Rafinha, Ayrton Lucas, Wesley França, Guillermo Varela, Alex Sandro, Danilo Luiz, Renê Rodrigues, Mauricio Isla
@@ -14,7 +15,7 @@ L|Lateral|Leovegildo Júnior, Leandro Ferreira, Léo Moura, Jorginho Amorim, Leo
 L|Meio-campista|Zico, Dejan Petković, Ronaldinho Gaúcho, Jorge Luís Andrade, Adílio Gonçalves, Zinho, Djalminha, Renato Augusto
 L|Atacante|Romário Faria, Adriano Imperador, Bebeto Gama, João Nunes, Renato Gaúcho, Edmundo Alves, Sávio Bortolini, Vágner Love, Obina
 
-[Corinthians|Brasil|#f7f7f5|#111111|#111111]
+[Corinthians|Brasileirão|#f7f7f5|#111111|#111111]
 R|Goleiro|Cássio Ramos, Hugo Souza, Walter Capeloza, Carlos Miguel
 R|Zagueiro|Gil, Fabián Balbuena, Pablo Castro, Félix Torres, Gustavo Henrique, Felipe Monteiro
 R|Lateral|Fagner Lemos, Guilherme Arana, Fábio Santos, Uendel Gonçalves, Matheuzinho
@@ -26,7 +27,7 @@ L|Lateral|Roberto Carlos, Wladimir Santos, Zé Maria, Kléber Corrêa, André Sa
 L|Meio-campista|Sócrates Brasileiro, Roberto Rivellino, Marcelinho Carioca, Neto, Vampeta, Ricardinho, Freddy Rincón, Biro-Biro, Zenon Farias, Danilo Andrade, Ralf Teles
 L|Atacante|Ronaldo Nazário, Carlos Tevez, Walter Casagrande, Viola, Edílson Capetinha, Luizão, Emerson Sheik, Paolo Guerrero, Liédson Muniz, Nilmar Honorato, Dentinho
 
-[Palmeiras|Brasil|#12864a|#ffffff|#ffffff]
+[Palmeiras|Brasileirão|#12864a|#ffffff|#ffffff]
 R|Goleiro|Weverton Pereira, Fernando Prass, Jailson Santos, Marcelo Lomba
 R|Zagueiro|Gustavo Gómez, Murilo Cerqueira, Luan Garcia, Vitor Hugo, Edu Dracena, Yerry Mina
 R|Lateral|Joaquín Piquerez, Marcos Rocha, Mayke Rocha, Zé Roberto, Matías Viña, Diogo Barbosa, Egídio Pereira
@@ -38,7 +39,7 @@ L|Lateral|Roberto Carlos, Cafu, Djalma Santos, Francisco Arce, Júnior
 L|Meio-campista|Ademir da Guia, Alex de Souza, Rivaldo Ferreira, Zinho, Djalminha, Jorge Valdivia, César Sampaio, Mazinho, Marcos Assunção
 L|Atacante|Edmundo Alves, Evair Paulino, Paulo Nunes, Vágner Love, Müller, Luizão, Oséas, Kléber Gladiador, Leivinha, Hernán Barcos
 
-[São Paulo|Brasil|#f7f7f5|#d3121f|#111111]
+[São Paulo|Brasileirão|#f7f7f5|#d3121f|#111111]
 R|Goleiro|Rafael Pires, Tiago Volpi, Jandrei Chitolina, Denis Matos
 R|Zagueiro|Robert Arboleda, João Miranda, Diego Lugano, Rodrigo Caio, Alan Franco, Lucas Beraldo, Bruno Alves
 R|Lateral|Reinaldo Manoel, Rafinha, Welington Damascena, Juanfran Torres, Igor Vinícius, Wendell Borges
@@ -50,7 +51,7 @@ L|Lateral|Cafu, Cicinho, Leonardo Araújo, Serginho, Júnior, Juliano Belletti
 L|Meio-campista|Kaká, Raí Oliveira, Anderson Hernanes, Mineiro, Josué Oliveira, Danilo Andrade, Toninho Cerezo, Gérson Nunes, Pedro Rocha, Juninho Paulista, Ricardinho
 L|Atacante|Luís Fabiano, Careca, Müller, Serginho Chulapa, França, Leônidas da Silva, Denílson de Oliveira, Márcio Amoroso, Grafite, Dagoberto Pelentier, Aloísio Chulapa
 
-[Santos|Brasil|#fdfdfb|#c9a24a|#111111]
+[Santos|Brasileirão|#fdfdfb|#c9a24a|#111111]
 R|Goleiro|João Paulo, Vanderlei Farias, Gabriel Brazão, Everson Pires
 R|Zagueiro|Lucas Veríssimo, Gustavo Henrique, Gil, David Braz, Luan Peres
 R|Lateral|Victor Ferraz, Zeca, Felipe Jonatan, Pará, Jorge Moraes, Dodô
@@ -62,7 +63,7 @@ L|Lateral|Carlos Alberto Torres, Léo Bastos, Danilo Luiz, Alex Sandro, Kléber 
 L|Meio-campista|Paulo Henrique Ganso, Diego Ribas, Elano Blumer, Giovanni Silva, Zito, Clodoaldo Santana, Mengálvio Figueiró, Renato Dirnei, Zé Roberto, Arouca, Ricardinho
 L|Atacante|Pelé, Neymar Júnior, Coutinho, Pepe Macia, Edu Américo, Serginho Chulapa, Juary Santos, Viola, Deivid de Souza, Dodô
 
-[Vasco|Brasil|#1a1a1a|#ffffff|#ffffff]
+[Vasco|Brasileirão|#1a1a1a|#ffffff|#ffffff]
 R|Goleiro|Léo Jardim, Martín Silva, Fernando Miguel, Lucão
 R|Zagueiro|Leandro Castan, Gary Medel, João Victor, Breno Borges, Maicon Roque, Ricardo Graça
 R|Lateral|Lucas Piton, Yago Pikachu, Paulo Henrique, Puma Rodríguez
@@ -74,7 +75,7 @@ L|Lateral|Felipe Loureiro, Mazinho, Fagner Lemos, Jorginho Amorim, Gilberto Melo
 L|Meio-campista|Juninho Pernambucano, Juninho Paulista, Pedrinho, Ramon Menezes, Geovani Silva, Dejan Petković, Diego Souza, Philippe Coutinho, Bismarck Faria
 L|Atacante|Romário Faria, Roberto Dinamite, Edmundo Alves, Bebeto Gama, Donizete Pantera, Vavá, Luizão, Euller, Viola, Evair Paulino, Valdir Bigode
 
-[Fluminense|Brasil|#7d1230|#0b6b3a|#ffffff]
+[Fluminense|Brasileirão|#7d1230|#0b6b3a|#ffffff]
 R|Goleiro|Fábio Maciel, Diego Cavalieri, Júlio César, Muriel Becker, Marcos Felipe
 R|Zagueiro|Thiago Silva, Nino, Felipe Melo, Gum, Manoel Messias, Henrique Buss, Luccas Claro
 R|Lateral|Marcelo Vieira, Samuel Xavier, Guga, Egídio Pereira, Renê Rodrigues
@@ -86,7 +87,7 @@ L|Lateral|Branco, Carlos Alberto Torres, Marco Antônio, Mariano Ferreira, Carli
 L|Meio-campista|Darío Conca, Deco, Thiago Neves, Roberto Rivellino, Assis, Didi, Roger Flores, Dejan Petković, Delei
 L|Atacante|Fred Guedes, Romário Faria, Washington Cerqueira, Renato Gaúcho, Edmundo Alves, Magno Alves, Rafael Moura, Telê Santana, Rafael Sóbis, Emerson Sheik, Ézio
 
-[Grêmio|Brasil|#3aa0dc|#111111|#0b1a24]
+[Grêmio|Brasileirão|#3aa0dc|#111111|#0b1a24]
 R|Goleiro|Marcelo Grohe, Agustín Marchesín, Tiago Volpi, Paulo Victor, Vanderlei Farias
 R|Zagueiro|Pedro Geromel, Walter Kannemann, Bruno Alves, Rodrigo Ely, Matheus Bressan, Jemerson Nascimento
 R|Lateral|Rafinha, Edílson Mendes, Bruno Cortez, Léo Moura, Reinaldo Manoel, Vanderson Campos, Diogo Barbosa
@@ -98,7 +99,7 @@ L|Lateral|Francisco Arce, Roger Machado, Everaldo Marques, Paulo Roberto, Anders
 L|Meio-campista|Ronaldinho Gaúcho, Zinho, Dinho, Carlos Miguel, Lucas Leiva, Anderson Oliveira, Tcheco, Valdo Cândido, Zé Roberto, Elano Blumer
 L|Atacante|Renato Gaúcho, Mário Jardel, Paulo Nunes, Jonas Gonçalves, Tarciso, Hernán Barcos, Kléber Gladiador, Maxi López, Marcelo Moreno, Humberlito Borges
 
-[Internacional|Brasil|#d3121f|#ffffff|#ffffff]
+[Internacional|Brasileirão|#d3121f|#ffffff|#ffffff]
 R|Goleiro|Alisson Becker, Sergio Rochet, Marcelo Lomba, Danilo Fernandes
 R|Zagueiro|Victor Cuesta, Vitão, Gabriel Mercado, Rodrigo Moledo, Paulão, Bruno Méndez
 R|Lateral|Renê Rodrigues, Fabricio Bustos, Renzo Saravia, Alexandro Bernabei, Uendel Gonçalves
@@ -110,7 +111,7 @@ L|Lateral|Kléber Corrêa, Ceará, Jorge Wagner, Nei, Luiz Carlos Winck
 L|Meio-campista|Paulo Roberto Falcão, Alex Meschini, Tinga, Oscar Emboaba, Pablo Guiñazú, Paulo César Carpegiani, Dunga, Giuliano de Paula, Edinho, João Batista
 L|Atacante|Fernandão, Nilmar Honorato, Alexandre Pato, Rafael Sóbis, Leandro Damião, Diego Forlán, Iarley, Valdomiro Vaz, Dadá Maravilha, Christian Corrêa
 
-[Cruzeiro|Brasil|#1550b0|#ffffff|#ffffff]
+[Cruzeiro|Brasileirão|#1550b0|#ffffff|#ffffff]
 R|Goleiro|Fábio Maciel, Cássio Ramos, Rafael Cabral
 R|Zagueiro|Dedé, Léo Lacerda, Fabrício Bruno, Lucas Villalba, Murilo Cerqueira, Manoel Messias, Zé Ivaldo
 R|Lateral|William Furtado, Egídio Pereira, Edílson Mendes, Kaiki Bruno, Mayke Rocha, Marlon Xavier, Diogo Barbosa
@@ -122,7 +123,7 @@ L|Lateral|Juan Pablo Sorín, Maicon Sisenando, Nelinho, Nonato, Maurinho, Leandr
 L|Meio-campista|Alex de Souza, Everton Ribeiro, Ricardo Goulart, Dirceu Lopes, Ramires Santos, Walter Montillo, Ricardinho, Wagner Ferreira, Roger Flores, Valdo Cândido, Claudio Maldonado
 L|Atacante|Ronaldo Nazário, Tostão, Fred Guedes, Jairzinho, Marcelo Ramos, Fábio Júnior, Víctor Aristizábal, Kléber Gladiador, Dagoberto Pelentier, Deivid de Souza, Joãozinho
 
-[Atlético Mineiro|Brasil|#1a1a1a|#ffffff|#ffffff]
+[Atlético Mineiro|Brasileirão|#1a1a1a|#ffffff|#ffffff]
 R|Goleiro|Victor Bagy, Everson Pires, Rafael Pires, Cleiton Schwengber
 R|Zagueiro|Réver Alves, Leonardo Silva, Júnior Alonso, Nathan Silva, Lyanco Vojnović, Jemerson Nascimento, Igor Rabello
 R|Lateral|Guilherme Arana, Mariano Ferreira, Marcos Rocha, Fábio Santos, Patric Cabral, Guga, Renzo Saravia, Douglas Santos
@@ -134,7 +135,7 @@ L|Lateral|Cicinho, Nelinho, Dedê, Mancini, Marcos Rocha
 L|Meio-campista|Ronaldinho Gaúcho, Toninho Cerezo, Gilberto Silva, Paulo Isidoro, Lucas Pierre, Ricardinho
 L|Atacante|Reinaldo Lima, Diego Tardelli, Bernard Duarte, Jô, Dadá Maravilha, Éder Aleixo, Marques Abreu, Guilherme Alves, Obina
 
-[Arsenal|Big Six|#d3121f|#ffffff|#ffffff]
+[Arsenal|Premier League|#d3121f|#ffffff|#ffffff]
 R|Goleiro|David Raya, Aaron Ramsdale, Petr Čech, Bernd Leno, David Ospina, Dibu Martínez
 R|Zagueiro|William Saliba, Gabriel Magalhães, David Luiz, Laurent Koscielny, Per Mertesacker, Shkodran Mustafi, Pablo Marí
 R|Lateral|Ben White, Oleksandr Zinchenko, Héctor Bellerín, Jurriën Timber, Riccardo Calafiori, Kieran Tierney, Takehiro Tomiyasu, Nacho Monreal
@@ -146,7 +147,7 @@ L|Lateral|Ashley Cole, Lauren Etame, Gaël Clichy, Bacary Sagna, Sylvinho, Kiera
 L|Meio-campista|Cesc Fàbregas, Patrick Vieira, Robert Pirès, Gilberto Silva, Fredrik Ljungberg, Emmanuel Petit, Tomáš Rosický, Samir Nasri, Alexander Hleb, Mikel Arteta
 L|Atacante|Thierry Henry, Dennis Bergkamp, Robin van Persie, Ian Wright, Emmanuel Adebayor, Nwankwo Kanu, Nicolas Anelka, Marc Overmars, Andrey Arshavin, Júlio Baptista, José Antonio Reyes
 
-[Chelsea|Big Six|#1746b8|#ffffff|#ffffff]
+[Chelsea|Premier League|#1746b8|#ffffff|#ffffff]
 R|Goleiro|Thibaut Courtois, Kepa Arrizabalaga, Édouard Mendy, Robert Sánchez, Willy Caballero
 R|Zagueiro|Thiago Silva, John Terry, Antonio Rüdiger, David Luiz, Gary Cahill, César Azpilicueta, Kalidou Koulibaly, Andreas Christensen, Levi Colwill, Wesley Fofana
 R|Lateral|Reece James, Marc Cucurella, Ben Chilwell, Marcos Alonso, Branislav Ivanović, Malo Gusto, Victor Moses, Emerson Palmieri
@@ -158,7 +159,7 @@ L|Lateral|Ashley Cole, Branislav Ivanović, Paulo Ferreira, Juliano Belletti, Fi
 L|Meio-campista|Frank Lampard, Claude Makélélé, Michael Essien, Michael Ballack, Joe Cole, Deco, Ramires Santos, John Obi Mikel, Juan Mata, Ruud Gullit
 L|Atacante|Didier Drogba, Fernando Torres, Nicolas Anelka, Arjen Robben, Gianfranco Zola, Hernán Crespo, Andriy Shevchenko, Samuel Eto'o, Florent Malouda, Salomon Kalou, Jimmy Floyd Hasselbaink, Eidur Gudjohnsen
 
-[Liverpool|Big Six|#b5121b|#f3d27a|#ffffff]
+[Liverpool|Premier League|#b5121b|#f3d27a|#ffffff]
 R|Goleiro|Alisson Becker, Loris Karius, Simon Mignolet, Caoimhín Kelleher, Adrián San Miguel, Giorgi Mamardashvili
 R|Zagueiro|Virgil van Dijk, Ibrahima Konaté, Joel Matip, Joe Gomez, Dejan Lovren, Martin Škrtel, Mamadou Sakho
 R|Lateral|Trent Alexander-Arnold, Andrew Robertson, Kostas Tsimikas, Jeremie Frimpong, Milos Kerkez, Alberto Moreno, Nathaniel Clyne
@@ -170,7 +171,7 @@ L|Lateral|John Arne Riise, Fábio Aurélio, Glen Johnson, Álvaro Arbeloa, Steve
 L|Meio-campista|Steven Gerrard, Xabi Alonso, Javier Mascherano, Lucas Leiva, Luis García, Dietmar Hamann, Steve McManaman, Joe Cole, Maxi Rodríguez, Graeme Souness
 L|Atacante|Luis Suárez, Fernando Torres, Michael Owen, Robbie Fowler, Kenny Dalglish, Ian Rush, Kevin Keegan, Dirk Kuyt, Peter Crouch, Mario Balotelli, Andy Carroll
 
-[Manchester City|Big Six|#7fc0ec|#ffffff|#0b1a24]
+[Manchester City|Premier League|#7fc0ec|#ffffff|#0b1a24]
 R|Goleiro|Ederson Moraes, Gianluigi Donnarumma, Joe Hart, Claudio Bravo, Ariel Ortega
 R|Zagueiro|Rúben Dias, Vincent Kompany, John Stones, Nicolás Otamendi, Aymeric Laporte, Joško Gvardiol, Nathan Aké, Manuel Akanji, Eliaquim Mangala
 R|Lateral|Kyle Walker, João Cancelo, Oleksandr Zinchenko, Danilo Luiz, Pablo Zabaleta, Aleksandar Kolarov, Rico Lewis
@@ -182,7 +183,7 @@ L|Lateral|Pablo Zabaleta, Aleksandar Kolarov, Maicon Sisenando, Gaël Clichy, Mi
 L|Meio-campista|Yaya Touré, David Silva, Samir Nasri, Gareth Barry, Elano Blumer, Nigel de Jong, Patrick Vieira, James Milner
 L|Atacante|Sergio Agüero, Carlos Tevez, Mario Balotelli, Edin Džeko, Emmanuel Adebayor, Jô, Álvaro Negredo, Stevan Jovetić, Nicolas Anelka, Roque Santa Cruz
 
-[Manchester United|Big Six|#cf1020|#111111|#ffffff]
+[Manchester United|Premier League|#cf1020|#111111|#ffffff]
 R|Goleiro|David de Gea, André Onana, Sergio Romero, Dean Henderson, Altay Bayındır, Senne Lammens
 R|Zagueiro|Harry Maguire, Raphaël Varane, Lisandro Martínez, Matthijs de Ligt, Victor Lindelöf, Chris Smalling, Eric Bailly, Phil Jones, Marcos Rojo, Jonny Evans, Leny Yoro
 R|Lateral|Luke Shaw, Diogo Dalot, Aaron Wan-Bissaka, Ashley Young, Antonio Valencia, Alex Telles, Noussair Mazraoui, Tyrell Malacia, Matteo Darmian
@@ -194,7 +195,7 @@ L|Lateral|Patrice Evra, Gary Neville, Rafael da Silva, Fábio da Silva, Denis Ir
 L|Meio-campista|David Beckham, Paul Scholes, Ryan Giggs, Roy Keane, Michael Carrick, Park Ji-sung, Anderson Oliveira, Luís Nani, Juan Sebastián Verón, Kléberson Pereira, Shinji Kagawa, Owen Hargreaves, Bryan Robson
 L|Atacante|Wayne Rooney, Cristiano Ronaldo, Eric Cantona, Ruud van Nistelrooy, Robin van Persie, Carlos Tevez, Dimitar Berbatov, Ole Gunnar Solskjær, George Best, Andy Cole, Dwight Yorke, Ángel Di María, Radamel Falcao García, Javier Chicharito Hernández, Diego Forlán, Bobby Charlton
 
-[Tottenham|Big Six|#f7f7f5|#12204a|#12204a]
+[Tottenham|Premier League|#f7f7f5|#12204a|#12204a]
 R|Goleiro|Hugo Lloris, Guglielmo Vicario, Paulo Gazzaniga, Michel Vorm, Joe Hart
 R|Zagueiro|Cristian Romero, Micky van de Ven, Toby Alderweireld, Jan Vertonghen, Davinson Sánchez, Eric Dier, Radu Drăgușin
 R|Lateral|Emerson Royal, Pedro Porro, Destiny Udogie, Kyle Walker, Kieran Trippier, Danny Rose, Sergio Reguilón, Serge Aurier, Ben Davies
@@ -206,7 +207,7 @@ L|Lateral|Kyle Walker, Benoît Assou-Ekotto, Danny Rose, Vedran Corluka, Pascal 
 L|Meio-campista|Luka Modrić, Gareth Bale, Rafael van der Vaart, Sandro Raniere, Paulinho Bezerra, Aaron Lennon, Tom Huddlestone, Paul Gascoigne, Michael Carrick, Edgar Davids, Scott Parker, Gylfi Sigurdsson
 L|Atacante|Dimitar Berbatov, Robbie Keane, Jermain Defoe, Peter Crouch, Emmanuel Adebayor, Jürgen Klinsmann, Teddy Sheringham, Gary Lineker, Jimmy Greaves, Frédéric Kanouté, Roberto Soldado
 
-[Real Madrid|Outros da Europa|#fdfdfb|#7b5fb0|#1d2440]
+[Real Madrid|Espanhol|#fdfdfb|#7b5fb0|#1d2440]
 R|Goleiro|Thibaut Courtois, Keylor Navas, Andriy Lunin, Kiko Casilla, Kepa Arrizabalaga
 R|Zagueiro|Sergio Ramos, Raphaël Varane, Éder Militão, Antonio Rüdiger, David Alaba, Pepe, Nacho Fernández, Dean Huijsen, Raúl Asencio
 R|Lateral|Marcelo Vieira, Dani Carvajal, Ferland Mendy, Trent Alexander-Arnold, Lucas Vázquez, Danilo Luiz, Achraf Hakimi, Theo Hernández, Fran García, Fábio Coentrão
@@ -218,7 +219,7 @@ L|Lateral|Roberto Carlos, Míchel Salgado, Marcelo Vieira, Cicinho, Álvaro Arbe
 L|Meio-campista|Zinédine Zidane, David Beckham, Luís Figo, Kaká, Guti Hernández, Fernando Redondo, Claude Makélélé, Clarence Seedorf, Xabi Alonso, Mesut Özil, Wesley Sneijder, Ángel Di María, Sami Khedira, Júlio Baptista, Emerson Ferreira
 L|Atacante|Ronaldo Nazário, Raúl González, Ruud van Nistelrooy, Gonzalo Higuaín, Arjen Robben, Alfredo Di Stéfano, Ferenc Puskás, Hugo Sánchez, Emilio Butragueño, Fernando Morientes, Michael Owen, Davor Suker, Predrag Mijatović, Sávio Bortolini, Klaas-Jan Huntelaar, Emmanuel Adebayor
 
-[Barcelona|Outros da Europa|#8f1640|#1b3a9a|#ffd24a]
+[Barcelona|Espanhol|#8f1640|#1b3a9a|#ffd24a]
 R|Goleiro|Marc-André ter Stegen, Claudio Bravo, Wojciech Szczęsny, Joan García, Jasper Cillessen, Iñaki Peña
 R|Zagueiro|Gerard Piqué, Ronald Araújo, Pau Cubarsí, Jules Koundé, Javier Mascherano, Samuel Umtiti, Andreas Christensen, Iñigo Martínez, Clément Lenglet, Yerry Mina, Eric García
 R|Lateral|Jordi Alba, Alejandro Balde, João Cancelo, Sergi Roberto, Nélson Semedo, Sergiño Dest, Marcos Alonso, Lucas Digne, Adriano Correia
@@ -230,7 +231,7 @@ L|Lateral|Juliano Belletti, Éric Abidal, Jordi Alba, Maxwell Scherrer, Sylvinho
 L|Meio-campista|Xavi Hernández, Andrés Iniesta, Deco, Pep Guardiola, Rivaldo Ferreira, Yaya Touré, Cesc Fàbregas, Diego Maradona, Juan Román Riquelme, Seydou Keita, Thiago Motta, Phillip Cocu, Edgar Davids, Luis Enrique
 L|Atacante|Ronaldinho Gaúcho, Lionel Messi, Romário Faria, Ronaldo Nazário, Samuel Eto'o, Thierry Henry, Zlatan Ibrahimović, David Villa, Hristo Stoichkov, Johan Cruyff, Patrick Kluivert, Alexis Sánchez, Henrik Larsson, Javier Saviola, Luís Figo, Giovanni Silva
 
-[Atlético de Madrid|Outros da Europa|#cb2433|#1b3a8a|#ffffff]
+[Atlético de Madrid|Espanhol|#cb2433|#1b3a8a|#ffffff]
 R|Goleiro|Jan Oblak, Antonio Adán, Juan Musso, Ivo Grbić, Miguel Ángel Moyá
 R|Zagueiro|Diego Godín, José María Giménez, Stefan Savić, Felipe Monteiro, Robin Le Normand, Mario Hermoso, Axel Witsel, Lucas Hernández, Dávid Hancko
 R|Lateral|Filipe Luís, Kieran Trippier, Renan Lodi, Juanfran Torres, Nahuel Molina, César Azpilicueta, Reinildo Mandava, Šime Vrsaljko
@@ -242,7 +243,7 @@ L|Lateral|Filipe Luís, Juanfran Torres, Antonio López, Sergi Barjuán
 L|Meio-campista|Diego Simeone, Arda Turan, Simão Sabrosa, Maniche, Tiago Mendes, Diego Ribas, Gabi Fernández, Juninho Paulista, Maxi Rodríguez, José Antonio Reyes, Raúl García, José Luis Caminero
 L|Atacante|Fernando Torres, Sergio Agüero, Diego Forlán, Radamel Falcao García, Diego Costa, David Villa, Christian Vieri, Hugo Sánchez, Paulo Futre, Mario Mandžukić, Jimmy Floyd Hasselbaink
 
-[PSG|Outros da Europa|#14285a|#d3121f|#ffffff]
+[PSG|Bayern e PSG|#14285a|#d3121f|#ffffff]
 R|Goleiro|Gianluigi Donnarumma, Keylor Navas, Gianluigi Buffon, Alphonse Areola, Kevin Trapp, Lucas Chevalier, Salvatore Sirigu
 R|Zagueiro|Marquinhos Corrêa, Thiago Silva, David Luiz, Sergio Ramos, Presnel Kimpembe, Willian Pacho, Lucas Hernández, Lucas Beraldo, Milan Škriniar
 R|Lateral|Achraf Hakimi, Nuno Mendes, Maxwell Scherrer, Thomas Meunier, Juan Bernat, Layvin Kurzawa, Serge Aurier, Alessandro Florenzi
@@ -254,7 +255,7 @@ L|Lateral|Maxwell Scherrer, Ceará, Christophe Jallet, Sylvain Armand
 L|Meio-campista|Ronaldinho Gaúcho, Raí Oliveira, David Beckham, Leonardo Araújo, Jay-Jay Okocha, Nenê, Claude Makélélé, Javier Pastore, Youri Djorkaeff, Mikel Arteta, Vampeta, Thiago Motta
 L|Atacante|Zlatan Ibrahimović, George Weah, Pedro Pauleta, Nicolas Anelka, David Ginola, Guillaume Hoarau, Ludovic Giuly, Kevin Gameiro, Mateja Kezman
 
-[Bayern de Munique|Outros da Europa|#d3122d|#ffffff|#ffffff]
+[Bayern de Munique|Bayern e PSG|#d3122d|#ffffff|#ffffff]
 R|Goleiro|Manuel Neuer, Sven Ulreich, Alexander Nübel, Jonas Urbig
 R|Zagueiro|Mats Hummels, Jérôme Boateng, David Alaba, Dayot Upamecano, Kim Min-jae, Matthijs de Ligt, Niklas Süle, Lucas Hernández, Jonathan Tah, Medhi Benatia, Eric Dier
 R|Lateral|Alphonso Davies, Philipp Lahm, Benjamin Pavard, João Cancelo, Rafinha, Raphaël Guerreiro, Noussair Mazraoui, Juan Bernat, Josip Stanišić, Sacha Boey
@@ -266,7 +267,7 @@ L|Lateral|Philipp Lahm, Bixente Lizarazu, Willy Sagnol, Paul Breitner, Jorginho 
 L|Meio-campista|Bastian Schweinsteiger, Michael Ballack, Lothar Matthäus, Stefan Effenberg, Zé Roberto, Toni Kroos, Mark van Bommel, Luiz Gustavo, Owen Hargreaves, Mehmet Scholl, Sebastian Deisler
 L|Atacante|Gerd Müller, Arjen Robben, Franck Ribéry, Giovane Élber, Miroslav Klose, Luca Toni, Lukas Podolski, Mario Gómez, Roy Makaay, Mario Mandžukić, Claudio Pizarro, Karl-Heinz Rummenigge, Jürgen Klinsmann, Paulo Sérgio
 
-[Milan|Outros da Europa|#b5121b|#111111|#ffffff]
+[Milan|Italiano|#b5121b|#111111|#ffffff]
 R|Goleiro|Gianluigi Donnarumma, Mike Maignan, Diego López, Pepe Reina, Ciprian Tătărușanu
 R|Zagueiro|Fikayo Tomori, Alessio Romagnoli, Simon Kjær, Leonardo Bonucci, Malick Thiaw, Matteo Gabbia, Pierre Kalulu, Mateo Musacchio, Philippe Mexès
 R|Lateral|Theo Hernández, Davide Calabria, Emerson Royal, Kyle Walker, Ignazio Abate, Diogo Dalot, Alessandro Florenzi, Mattia De Sciglio, Pervis Estupiñán
@@ -278,7 +279,7 @@ L|Lateral|Cafu, Serginho, Gianluca Zambrotta, Mauro Tassotti, Massimo Oddo, Mare
 L|Meio-campista|Kaká, Andrea Pirlo, Clarence Seedorf, Gennaro Gattuso, Ronaldinho Gaúcho, Rui Costa, Frank Rijkaard, Ruud Gullit, Leonardo Araújo, David Beckham, Massimo Ambrosini, Emerson Ferreira, Zvonimir Boban, Demetrio Albertini, Mark van Bommel
 L|Atacante|Ronaldo Nazário, Andriy Shevchenko, Marco van Basten, Filippo Inzaghi, Alexandre Pato, Zlatan Ibrahimović, Rivaldo Ferreira, George Weah, Hernán Crespo, Antonio Cassano, Roberto Baggio, Oliver Bierhoff, Stephan El Shaarawy, Alberto Gilardino, Klaas-Jan Huntelaar
 
-[Inter de Milão|Outros da Europa|#1650b5|#111111|#ffffff]
+[Inter de Milão|Italiano|#1650b5|#111111|#ffffff]
 R|Goleiro|Samir Handanović, André Onana, Yann Sommer, Juan Pablo Carrizo, Josep Martínez
 R|Zagueiro|Alessandro Bastoni, Milan Škriniar, Stefan de Vrij, João Miranda, Francesco Acerbi, Diego Godín, Benjamin Pavard, Manuel Akanji, Yann Aurel Bisseck, Andrea Ranocchia
 R|Lateral|Federico Dimarco, Achraf Hakimi, Denzel Dumfries, João Cancelo, Matteo Darmian, Ashley Young, Alex Telles, Juan Cuadrado, Carlos Augusto, Yuto Nagatomo, Danilo D'Ambrosio

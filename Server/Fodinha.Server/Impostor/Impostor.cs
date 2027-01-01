@@ -103,12 +103,12 @@ namespace Fodinha.Server
 
         private sealed class Room
         {
-            public string Code, Phase = "sala", Notice = "", List = "famosos", Era = "todos";
+            public string Code, Phase = "sala", Notice = "", List = "liga", Era = "todos";
             public int Version = 1, NextId, Owner, Rounds;
-            public bool Hints;
+            public bool Hints, AllNames;
             public double Used;
             public readonly List<Player> Players = new List<Player>();
-            public readonly HashSet<string> Themes = new HashSet<string>();
+            public readonly HashSet<Theme> Themes = new HashSet<Theme>();
             /// <summary>Clubes escolhidos. Vazio = todos.</summary>
             public readonly HashSet<Club> Clubs = new HashSet<Club>();
             public readonly HashSet<string> Drawn = new HashSet<string>();
@@ -123,8 +123,10 @@ namespace Fodinha.Server
         }
 
         private readonly object gate = new object();
-        private readonly List<string> themes = new List<string>();
-        private readonly Dictionary<string, List<Group>> groups = new Dictionary<string, List<Group>>();
+        /// <summary>Um filtro da sala: "Lendas do Brasileirão", "Brasileiros de hoje"... Famous é o corte dos mais conhecidos.</summary>
+        private sealed record Theme(string Name, string Note, bool Recent, bool League, List<Group> All, List<Group> Famous);
+
+        private readonly List<Theme> themes = new List<Theme>();
         private readonly List<Club> clubs = new List<Club>();
         private readonly List<Group> squads = new List<Group>(), famous = new List<Group>();
         private readonly Dictionary<string, Room> rooms = new Dictionary<string, Room>();
@@ -135,25 +137,33 @@ namespace Fodinha.Server
         public ImpostorGame(string playersFile, string clubsFile, Func<double> clock = null)
         {
             this.clock = clock ?? (() => Environment.TickCount64 / 1000.0);
-            string theme = null;
+            ReadClubs(clubsFile);
+            foreach (var region in clubs.GroupBy(c => c.Region))
+                foreach (bool recent in new[] { true, false })
+                {
+                    string of = region.Key == "Premier League" ? " da " : region.Key == "Bayern e PSG" ? " de " : " do ";
+                    string note = region.Key switch { "Premier League" => "Big Six", "Espanhol" => "Real, Barça, Atlético", "Italiano" => "Milan e Inter", "Bayern e PSG" => "Alemanha e França", _ => region.Count() + " clubes" };
+                    bool Mine(Group g) => g.Club.Region == region.Key && g.Recent == recent;
+                    themes.Add(new Theme((recent ? "Recentes" : "Lendas") + of + region.Key, note, recent, true, squads.Where(Mine).ToList(), famous.Where(Mine).ToList()));
+                }
+            List<Group> theme = null;
             foreach (var raw in playersFile.Split('\n'))
             {
                 string line = raw.Trim();
                 if (line.Length == 0 || line[0] == '#') continue;
                 if (line[0] == '[')
                 {
-                    theme = line.Trim('[', ']');
-                    themes.Add(theme);
-                    groups[theme] = new List<Group>();
+                    string name = line.Trim('[', ']');
+                    theme = new List<Group>();
+                    themes.Add(new Theme(name, "de qualquer clube", !name.StartsWith("Lendas"), false, theme, theme));
                     continue;
                 }
                 var parts = line.Split('|');
                 var names = parts.Length == 4 ? parts[3].Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) : null;
                 if (theme == null || names == null || names.Length < 2) throw new FormatException("Linha errada em jogadores.txt: " + line);
-                groups[theme].Add(new Group(parts[..3], names));
+                theme.Add(new Group(parts[..3], names));
             }
-            if (themes.Count == 0) throw new FormatException("jogadores.txt está vazio.");
-            ReadClubs(clubsFile);
+            if (theme == null) throw new FormatException("jogadores.txt está vazio.");
         }
 
         private void ReadClubs(string file)
@@ -180,10 +190,10 @@ namespace Fodinha.Server
             if (clubs.Count == 0) throw new FormatException("clubes.txt está vazio.");
         }
 
-        /// <summary>Grupos que entram no sorteio da sala, conforme a lista, a época e os clubes escolhidos.</summary>
-        private List<Group> Open(Room room) => room.List == "geral"
-            ? themes.Where(room.Themes.Contains).SelectMany(t => groups[t]).ToList()
-            : (room.List == "famosos" ? famous : squads).Where(g => (room.Clubs.Count == 0 || room.Clubs.Contains(g.Club)) &&
+        /// <summary>Grupos que entram no sorteio da sala, conforme os filtros por liga ou os clubes e a época.</summary>
+        private List<Group> Open(Room room) => room.List == "liga"
+            ? room.Themes.SelectMany(t => room.AllNames ? t.All : t.Famous).ToList()
+            : (room.AllNames ? squads : famous).Where(g => (room.Clubs.Count == 0 || room.Clubs.Contains(g.Club)) &&
                 (room.Era == "todos" || g.Recent == (room.Era == "recentes"))).ToList();
 
         public int RoomCount { get { lock (gate) return rooms.Count; } }
@@ -213,7 +223,7 @@ namespace Fodinha.Server
                 string code;
                 do code = new string(Enumerable.Range(0, 4).Select(_ => Letters[Pick(Letters.Length)]).ToArray()); while (rooms.ContainsKey(code));
                 var created = new Room { Code = code, Hints = field("d") == "dica", Used = now };
-                created.Themes.UnionWith(themes);
+                created.Themes.UnionWith(themes.Where(t => t.League));
                 rooms[code] = created;
                 var owner = Join(created, NameFilter.Clean(field("nome")), now);
                 created.Owner = owner.Id;
@@ -268,12 +278,18 @@ namespace Fodinha.Server
             {
                 case "tema" when !playing && id >= 0 && id < themes.Count:
                     if (!room.Themes.Remove(themes[id])) room.Themes.Add(themes[id]);
-                    else if (room.Themes.Count == 0) room.Themes.Add(themes[id]);
                     break;
                 case "tipo" when !playing:
                     room.Hints = field("d") == "dica";
                     break;
-                case "lista" when !playing && field("d") is "famosos" or "clubes" or "geral":
+                case "atalho" when !playing:
+                    room.Themes.Clear();
+                    if (field("d") != "nada") room.Themes.UnionWith(themes.Where(t => field("d") == "tudo" || t.Recent == (field("d") == "recentes")));
+                    break;
+                case "nomes" when !playing:
+                    room.AllNames = field("d") == "todos";
+                    break;
+                case "lista" when !playing && field("d") is "liga" or "clube":
                     room.List = field("d");
                     break;
                 case "era" when !playing && field("d") is "todos" or "recentes" or "lendas":
@@ -292,6 +308,7 @@ namespace Fodinha.Server
                     if (room.Players.Count < 3) return "Precisa de pelo menos 3 pessoas.";
                     // Toque duplo: o segundo pedido ainda fala da rodada anterior e é ignorado.
                     if (room.Phase != "sala" && field("n") != room.Rounds.ToString()) return null;
+                    if (Open(room).Count == 0) return "Escolha pelo menos um filtro de jogadores.";
                     room.Rounds++;
                     Draw(room);
                     break;
@@ -383,9 +400,9 @@ namespace Fodinha.Server
             {
                 ["v"] = room.Version, ["cod"] = room.Code, ["fase"] = room.Phase, ["eu"] = me.Id, ["dono"] = room.Owner,
                 ["tipo"] = room.Hints ? "dica" : "parecido", ["aviso"] = room.Notice,
-                ["lista"] = room.List, ["era"] = room.Era, ["qtd"] = Open(room).SelectMany(g => g.Names).Distinct().Count(),
+                ["lista"] = room.List, ["nomes"] = room.AllNames ? "todos" : "famosos", ["era"] = room.Era, ["qtd"] = Open(room).SelectMany(g => g.Names).Distinct().Count(),
                 ["clubes"] = clubs.Select(c => new object[] { c.Name, room.Clubs.Contains(c) ? 1 : 0, c.Region }),
-                ["temas"] = themes.Select(t => new object[] { t, room.Themes.Contains(t) ? 1 : 0, groups[t].Sum(g => g.Names.Length) }),
+                ["temas"] = themes.Select(t => new object[] { t.Name, room.Themes.Contains(t) ? 1 : 0, t.Note }),
                 ["jog"] = room.Players.Select(p => new { id = p.Id, n = p.Name, on = p.Online ? 1 : 0 })
             };
             var round = room.Round;

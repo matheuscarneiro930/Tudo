@@ -49,7 +49,9 @@ li button { min-height:44px; min-width:44px; padding:0 8px; box-shadow:none; bac
 .menor { max-width:190px; }
 @keyframes entra { from { transform:translateY(24px) scale(.94); } }
 .opc.tres { grid-template-columns:repeat(3,1fr); } .opc.tres button { padding:10px 4px; }
-.chips { display:flex; flex-wrap:wrap; gap:8px; } .chips button { min-height:44px; padding:8px 14px; font-size:16px; } .chips button[aria-pressed=true] { background:var(--branco); color:var(--tinta); box-shadow:none; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; } .chips button { min-height:44px; padding:8px 11px; font-size:16px; } .chips button[aria-pressed=true] { background:var(--branco); color:var(--tinta); box-shadow:none; }
+.fixo { position:sticky; bottom:0; margin:0 -18px calc(-20px - env(safe-area-inset-bottom)); padding:12px 18px calc(16px + env(safe-area-inset-bottom)); background:var(--placar); z-index:2; display:grid; gap:8px; }
+.sorteio { text-align:left; } .sorteio .topo { min-height:0; }
 .reg { display:grid; gap:8px; } .reg .topo { min-height:44px; } .reg b { font-size:18px; }
 .duas .mau { background:var(--vermelho); border-radius:8px; justify-self:center; margin:6px auto 0; width:max-content; padding:1px 12px; }
 .escolha { display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:center; text-align:left; width:100%; padding:14px; border-radius:18px; font-weight:500; line-height:1.35; }
@@ -71,7 +73,7 @@ li button { min-height:44px; min-width:44px; padding:0 8px; box-shadow:none; bac
 "use strict";
 // No site o jogo fica em /impostor; no Wi-Fi de casa, na raiz.
 var BASE = location.pathname.indexOf("/impostor") === 0 ? "/impostor" : "";
-var E = null, sala = "", tok = "", falhas = 0, chave = "", tempoErro, pedindo = false, entrou = false, ns = 0;
+var E = null, sala = "", tok = "", falhas = 0, chave = "", tempoErro, pedindo = false, entrou = false, ns = 0, filtros = false;
 var AMARELA = { a:"#ffd52e", b:"#f2b705", g:"#0b7a3e", t:"#0d3b26" }, VERMELHA = { a:"#e02b35", b:"#b3141f", g:"#fdfcf3", t:"#fdfcf3" }, PRETA = { a:"#26302b", b:"#121a16", g:"#e02b35", t:"#fdfcf3" };
 var CORES = [["#ffd52e","#0b7a3e"],["#e02b35","#fff"],["#2f7de1","#fff"],["#fdfcf3","#10231a"],["#26302b","#fdfcf3"],["#ff8a1f","#10231a"],["#7b3fc4","#fff"],["#17b3a6","#10231a"],["#e85d9e","#fff"],["#8a1538","#ffd52e"]];
 function le(k) { try { return localStorage.getItem("imp." + k) || ""; } catch (e) { return ""; } }
@@ -111,12 +113,12 @@ function chega(r, acao) {
   if (r.erro) return erro(r.erro);
   if (!r.fase || (E && r.v < E.v)) return;
   var k = r.fase + (r.r ? r.r.num : ""); entrou = k !== chave; if (entrou) { chave = k; window.scrollTo(0, 0); }
-  E = r; ({ sala:lobby, rodada:rodada, fim:fim })[E.fase](); }
+  E = r; if (E.fase !== "sala" || !souDono()) filtros = false; ({ sala:filtros ? sorteio : lobby, rodada:rodada, fim:fim })[E.fase](); }
 function olha() { if (!tok || pedindo) return; pedindo = true; pede({ a:"estado", s:sala, t:tok, v:E ? E.v : 0 }, function (r) { pedindo = false; if (!r) { if (++falhas === 4) erro(BASE ? "Perdi a conexão. Veja a sua internet." : "Perdi a conexão. Veja se está no mesmo Wi-Fi."); return; } if (tok) chega(r); }); }
 setInterval(olha, 1000); document.addEventListener("visibilitychange", function () { if (!document.hidden) olha(); });
 function entra(r) { if (!r) return erro("Sem conexão. Tente de novo."); if (r.erro) return erro(r.erro); sala = r.sala; tok = r.tok; E = null; chave = ""; grava("sala", sala); grava("tok", tok);
   try { history.replaceState(null, "", BASE + "/" + sala); } catch (e) {} olha(); }
-function sai() { sala = tok = ""; E = null; chave = ""; grava("sala", ""); grava("tok", ""); try { history.replaceState(null, "", BASE || "/"); } catch (e) {} casa(); }
+function sai() { sala = tok = ""; E = null; filtros = false; chave = ""; grava("sala", ""); grava("tok", ""); try { history.replaceState(null, "", BASE || "/"); } catch (e) {} casa(); }
 
 function casa(convite) {
   var nome = el("input", { id:"nome", maxlength:"14", placeholder:"Seu nome", "aria-label":"Seu nome", autocomplete:"off", value:le("nome") });
@@ -133,7 +135,7 @@ function casa(convite) {
       convite ? bt("Criar outra sala", "cheio", criar) : el("div", { "class":"par" }, [ cod, bt("Entrar", "", entrar) ]) ]) ]); }
 
 function escolher() {
-  function op(c, t, d, tipo) { return el("button", { type:"button", "class":"escolha", onclick:function () { pede({ a:"criar", nome:le("nome") || "Jogador", d:tipo }, entra); } }, [ c, el("span", {}, [ el("span", { "class":"rot", texto:t }), el("span", { texto:d }) ]) ]); }
+  function op(c, t, d, tipo) { return el("button", { type:"button", "class":"escolha", onclick:function () { pede({ a:"criar", nome:le("nome") || "Jogador", d:tipo }, function (r) { filtros = !!(r && r.tok); entra(r); }); } }, [ c, el("span", {}, [ el("span", { "class":"rot", texto:t }), el("span", { texto:d }) ]) ]); }
   window.scrollTo(0, 0);
   tela([ el("div", { "class":"topo" }, [ bt("Voltar", "", function () { casa(); }) ]), el("h1", { "class":"medio", texto:"Como vai ser o impostor?" }),
     op(camisa("Romário", VERMELHA), "Jogador parecido", "Ele recebe outro jogador, parecido com o do grupo. Ninguém sabe quem é o impostor, nem ele.", "parecido"),
@@ -144,36 +146,43 @@ function souDono() { return E.eu === E.dono; }
 function topo() { return el("div", { "class":"topo" }, [ el("h2", { texto:"Sala " + E.cod }), bt("Sair", "", function () { if (confirm("Sair da sala?")) manda("sair"); }) ]); }
 function proximo(b) { b.disabled = true; manda("comecar", { n:E.r ? E.r.num : 0 }); setTimeout(function () { b.disabled = false; }, 1500); }
 
+function opc(l, c) { return el("div", { "class":"opc " + (c || "") }, l.map(function (o) { var b = bt(o[0], "", o[2]); if (o[3]) b.appendChild(el("small", { texto:o[3] })); b.setAttribute("aria-pressed", String(!!o[1])); return b; })); }
 function lobby() {
   var d = souDono(), link = location.host + BASE + "/" + E.cod, falta = 3 - E.jog.length;
-  function opc(l, c) { return el("div", { "class":"opc " + (c || "") }, l.map(function (o) { var b = bt(o[0], "", o[2]); b.appendChild(el("small", { texto:o[3] })); b.setAttribute("aria-pressed", String(!!o[1])); b.disabled = !d; return b; })); }
   var go = bt(falta > 1 ? "Faltam " + falta + " para começar" : falta === 1 ? "Falta 1 para começar" : "Começar", "forte", function () { proximo(go); }); go.disabled = falta > 0;
   tela([ topo(), E.aviso ? el("p", { "class":"aviso", texto:E.aviso }) : null,
     el("div", { "class":"placar" }, [ el("div", { "class":"cod", texto:E.cod }), el("p", { texto:BASE ? "Os outros abrem" : "No mesmo Wi-Fi, os outros abrem" }), el("p", {}, [ el("b", { texto:link }) ]),
       bt(navigator.share ? "Mandar o link" : "Copiar o link", "", function () { if (navigator.share) { navigator.share({ title:"Impostor da Bola", text:"Entra na minha sala do Impostor:", url:location.protocol + "//" + link }).catch(function () {}); return; } var t = el("textarea"); t.value = location.protocol + "//" + link; document.body.appendChild(t); t.select(); t.setSelectionRange(0, 99); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.parentNode.removeChild(t); erro(ok ? "Link copiado." : "Copie na mão: " + link); }) ]),
+    el("div", { "class":"comum sorteio" }, [ el("h2", { texto:"Jogadores no sorteio" }), el("p", { texto:resumo() }), d ? bt("Escolher ligas, lendas e recentes", "cheio", function () { filtros = true; window.scrollTo(0, 0); sorteio(); }) : el("small", { texto:"Quem muda é " + J(E.dono).n + ", o dono da sala." }) ]),
     el("h2", { texto:"Em campo (" + E.jog.length + ")" }),
     el("ul", {}, E.jog.map(function (j, i) { return el("li", { "class":j.on ? "" : "fora" }, [ mini(i), el("span", { "class":"nome", texto:j.n + (j.id === E.eu ? " (você)" : "") }), el("small", { texto:j.id === E.dono ? "dono da sala" : j.on ? "" : "sem conexão" }),
       d && j.id !== E.eu ? bt("Tirar", "", function () { manda("tirar", { id:j.id }); }) : null ]); })),
-    d ? go : el("p", { "class":"aviso", texto:"Esperando " + J(E.dono).n + " começar" }) ].concat(
-    d ? [ el("h2", { texto:"O impostor recebe" }), opc([["Jogador parecido", E.tipo === "parecido", muda("tipo", "parecido"), "não sabe que é ele"], ["Só as dicas", E.tipo === "dica", muda("tipo", "dica"), "sabe que é ele"]]),
-      el("h2", { texto:"Jogadores no sorteio" }), opc([["Só os famosos", E.lista === "famosos", muda("lista", "famosos"), "por clube"], ["Elenco completo", E.lista === "clubes", muda("lista", "clubes"), "por clube"], ["Por país", E.lista === "geral", muda("lista", "geral"), "todos os times"]], "tres") ].concat(
-        E.lista === "geral" ? [ opc(E.temas.map(function (t, i) { return [t[0], t[1], function () { manda("tema", { id:i }); }, t[2] + " nomes"]; })) ] : clubes(opc))
-      : [ el("p", { "class":"centro", texto:resumo() }) ])); }
+    d ? go : el("p", { "class":"aviso", texto:"Esperando " + J(E.dono).n + " começar" }) ]); }
+
+// Tela do dono: o que entra no sorteio. Abre sozinha quando a sala é criada.
+function sorteio() {
+  var liga = E.lista === "liga";
+  tela([ el("div", { "class":"topo" }, [ el("h2", { texto:"Jogadores no sorteio" }) ]),
+    opc([["Por liga", liga, muda("lista", "liga"), "recentes e lendas"], ["Por clube", !liga, muda("lista", "clube"), "escolha os times"]]) ].concat(
+    liga ? [ el("div", { "class":"chips" }, [ bt("Tudo", "", muda("atalho", "tudo")), bt("Só recentes", "", muda("atalho", "recentes")), bt("Só lendas", "", muda("atalho", "lendas")), bt("Limpar", "", muda("atalho", "nada")) ]),
+      opc(E.temas.map(function (t, i) { return [t[0], t[1], function () { manda("tema", { id:i }); }, t[2]]; })) ] : clubes(),
+    [ el("h2", { texto:"Quantos nomes" }), opc([["Só os famosos", E.nomes === "famosos", muda("nomes", "famosos"), "os principais de cada clube"], ["Mais nomes", E.nomes === "todos", muda("nomes", "todos"), "fica mais difícil"]]),
+      el("h2", { texto:"O impostor recebe" }), opc([["Jogador parecido", E.tipo === "parecido", muda("tipo", "parecido"), "não sabe que é ele"], ["Só as dicas", E.tipo === "dica", muda("tipo", "dica"), "sabe que é ele"]]),
+      el("div", { "class":"fixo" }, [ bt(E.qtd ? "Pronto: " + E.qtd + " nomes" : "Marque pelo menos um", "forte", function () { if (!E.qtd) return erro("Marque pelo menos uma opção."); filtros = false; window.scrollTo(0, 0); lobby(); }) ]) ])); }
 function muda(a, v) { return function () { manda(a, { d:v }); }; }
-function clubes(opc) {
+function clubes() {
   var livre = !E.clubes.some(function (c) { return c[1]; }), regs = [];
   E.clubes.forEach(function (c) { if (regs.indexOf(c[2]) < 0) regs.push(c[2]); });
   function chip(t, on, fn) { var b = bt(t, "", fn); b.setAttribute("aria-pressed", String(!!on)); return b; }
   return [ opc([["Todos", E.era === "todos", muda("era", "todos"), "as duas épocas"], ["Recentes", E.era === "recentes", muda("era", "recentes"), "de 2015 para cá"], ["Lendas", E.era === "lendas", muda("era", "lendas"), "antes de 2015"]], "tres"),
-    el("div", { "class":"topo" }, [ el("h2", { texto:"Clubes" }), el("span", { texto:E.qtd + " nomes no sorteio" }) ]), el("div", { "class":"chips" }, [ chip("Todos os clubes", livre, muda("regiao", "")) ])
+    el("div", { "class":"topo" }, [ el("h2", { texto:"Clubes" }), null ]), el("div", { "class":"chips" }, [ chip("Todos os clubes", livre, muda("regiao", "")) ])
   ].concat(regs.map(function (g) { var l = E.clubes.filter(function (c) { return c[2] === g; }), tudo = l.every(function (c) { return c[1]; });
     return el("div", { "class":"reg" }, [ el("div", { "class":"topo" }, [ el("b", { texto:g }), bt(tudo ? "Desmarcar" : "Marcar todos", "", muda("regiao", g)) ]),
       el("div", { "class":"chips" }, l.map(function (c) { return chip(c[0], c[1], function () { manda("clube", { id:E.clubes.indexOf(c) }); }); })) ]); })); }
 function resumo() {
-  var t = E.tipo === "dica" ? "Impostor só com dicas. " : "Impostor com jogador parecido. ";
-  function nomes(l) { return l.filter(function (c) { return c[1]; }).map(function (c) { return c[0]; }).join(", "); }
-  if (E.lista === "geral") return t + "Sorteio: " + nomes(E.temas) + ".";
-  return t + "Sorteio: " + (E.lista === "famosos" ? "só os famosos" : "elenco completo") + (E.era === "todos" ? "" : E.era === "recentes" ? ", recentes" : ", lendas") + ", " + (nomes(E.clubes) || "todos os clubes") + "."; }
+  function nomes(l) { return l.filter(function (c) { return c[1]; }).map(function (c) { return c[0]; }); }
+  var l = nomes(E.temas), t = E.lista === "liga" ? (l.length === E.temas.length ? "Todas as ligas e todos os países, recentes e lendas" : l.length === 10 && E.temas.every(function (c, i) { return !!c[1] === i < 10; }) ? "Todas as ligas, recentes e lendas" : l.join(", ") || "Nada marcado") : (nomes(E.clubes).join(", ") || "Todos os clubes") + (E.era === "todos" ? "" : E.era === "recentes" ? ", só recentes" : ", só lendas");
+  return t + ". " + E.qtd + " nomes. Impostor " + (E.tipo === "dica" ? "só com dicas." : "com jogador parecido."); }
 
 function fatos(l) { return E.r.rot.map(function (n, i) { return el("div", {}, [ el("span", { texto:n }), el("b", { texto:l[i] }) ]); }); }
 
